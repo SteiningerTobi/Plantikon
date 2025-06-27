@@ -7,7 +7,7 @@
   "name": "plantikon",
   "short_name": "plantikon",
   "orientation": "portrait",
-  "description": "PWA for endproject"
+  "description": "PWA for endproject",
   "icons": [
     {
       "src": "img/icons/icon-72.png",
