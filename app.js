@@ -13,6 +13,7 @@ if ("serviceWorker" in navigator){
 // In deiner app.js oder einer neuen router.js
 window.addEventListener('hashchange', handleRoute);
 
+//Route
 function handleRoute() {
     const hash = window.location.hash.substr(2); // Entfernt "#/"
     const container = document.querySelector('.container');
