@@ -1,28 +1,6 @@
-"use strict";
+const scanView = `
+  <h2>Scan deine Pflanze</h2>
+  <p>Hier wird später die Kamera verwendet.</p>
+`;
 
-import KWM_Component from "../core/PLANT_Component.js";
-
-export default class ScansComponent extends PLANT_Component {
-    constructor() {
-        super();
-        this.text =
-            "We are the hottest 🔥 company in the world. Contact us and become part of the team!";
-    }
-
-    template() {
-        return /*html*/ `
-        <section id="main_content">
-            <h1>📨 Contact</h1>
-            <p>${this.text}</p>
-            <address>
-                <a href="https://jakobosterberger.com/">Website</a>
-                <a href="https://github.com/jk-oster">GitHub</a>
-                <a href="https://www.linkedin.com/in/jakob.osterberger/">LinkedIn</a>
-                <a href="https://www.instagram.com/jakobosterberger/">Instagram</a>
-            </address>
-        </section>
-        `;
-    }
-}
-
-customElements.define("scan-component", ScansComponent);
+export default scanView;
