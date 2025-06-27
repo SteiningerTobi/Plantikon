@@ -175,3 +175,21 @@ footer {
     font-size: 25pt;
     text-align: center;
 }
+.fab {
+    background-color: #fff;
+    color: var(--logo-color);
+    border: solid 3px var(--logo-color);
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+}
+
+.fab:hover {
+    background-color: var(--btn-bg-color);
+    color: #fff;
+}
