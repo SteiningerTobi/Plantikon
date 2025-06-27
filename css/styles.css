@@ -191,6 +191,7 @@ footer {
 
 .fab:hover {
     background-color: var(--btn-bg-color);
+    border: solid 3px var(--btn-bg-color);
     color: #fff;
 }
 
