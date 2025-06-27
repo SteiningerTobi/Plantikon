@@ -9,4 +9,4 @@ class ScanView extends PLANT_Component {
     }
 }
 
-customElements.define("my-plants", scanView);
+customElements.define("scan", scanView);
