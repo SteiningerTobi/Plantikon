@@ -25,7 +25,8 @@ export default class Plantikon_Router {
             this.activeRoute = matchedRoute;
             this.activeRoute.displayRoute(this.container);
             this.navigateTo(this.activeRoute.slug);
-        } else {
+        }
+        else {
             this.navigateTo(this.slugNotFound);
         }
     }

@@ -1,3 +1,15 @@
+h1 {
+    color: var(--logo-color);
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 28px;
+}
+
+h2{
+    font-size: 36pt;
+    color: black;
+}
+
 #plantikonJS{
     padding: 20px;
 }
