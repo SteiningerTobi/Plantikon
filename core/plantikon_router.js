@@ -47,8 +47,12 @@ export default class Plantikon_Router {
     init() {
         window.addEventListener("hashchange", this.changeView.bind(this));
 
-        // Ensure the correct view is displayed on initial load
-        this.changeView();
+
+        if (!window.location.hash || window.location.hash === "#" || window.location.hash === "#/") {
+            this.navigateTo(this.slugHome); // leitet auf /plants weiter
+        } else {
+            this.changeView();
+        }
     }
 
 }

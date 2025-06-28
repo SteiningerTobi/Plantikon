@@ -16,7 +16,7 @@ export default class MyPlantsComponent extends Plantikon_Component {
     template() {
         return /*html*/`
         <section id="main_content" class="my-plants-gallery">
-            <h1>My Plant Collection</h1>
+            <h1>My Plants 🪴</h1>
             
             <div class="plants-grid">
                 ${this.plants.map(plant => `

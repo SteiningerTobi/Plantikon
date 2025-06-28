@@ -89,6 +89,7 @@ const myRouter = new Plantikon_Router({
     container: document.getElementById("plantikonJS"),
     routes: [
         new Plantikon_Route({ slug: "/plants", name: "My Plants", component: new MyPlantsComponent() }),
+        new Plantikon_Route({ slug: "/", name: "My Plants", component: new MyPlantsComponent() }),
         new Plantikon_Route({ slug: "/watering", name: "Watering", component: new WateringComponent() }),
         new Plantikon_Route({ slug: "/scanning", name: "Scan new Plants", component: new ScanningComponent() }),
         new Plantikon_Route({ slug: "/404", name: "Not Found", component: new NotFoundComponent() }),
