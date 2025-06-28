@@ -1,7 +1,7 @@
 :root {
     --bg-color-body: #fff;
     --bg-color-footer: #7e9e65;
-    --active-color: #FDFF6F;
+    --active-color: #FDFF6F#FDFF6F;
     --font-color: #000000;
     --nav-icon-size: 25pt;
     --nav-icon-text: 15pt;
