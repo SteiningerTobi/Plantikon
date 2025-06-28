@@ -18,6 +18,10 @@ export default class ScanningComponent extends Plantikon_Component {
             <p>
                 Scan a new plant friend here soon :)
             </p>
+            <div class="container">
+                <img src="logo.png" alt="loading" class="loading-animation"/>
+                <div class="loadingText">Loading<span class="dot-animation"></span></div>
+            </div>
         </section>
         `;
     }

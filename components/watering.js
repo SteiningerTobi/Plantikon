@@ -18,6 +18,10 @@ export default class WateringComponent extends Plantikon_Component {
             <p>
                 Your plant need water too :)
             </p>
+            <div class="container">
+                <img src="logo.png" alt="loading" class="loading-animation"/>
+                <div class="loadingText">Loading<span class="dot-animation"></span></div>
+            </div>
         </section>
         `;
     }

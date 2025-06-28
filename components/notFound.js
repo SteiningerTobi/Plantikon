@@ -13,18 +13,10 @@ export default class NotFoundComponent extends Plantikon_Component {
         return `
         <section id="main_content">
             <h1>❌ ${this.text}</h1>
-            <p>
-            Oh nein! 😢 Die Seite, die du suchst, existiert nicht oder wurde verschoben.
-            <br>
-            <br>
-            <b>Mögliche Gründe:</b>
-            <br>- Der Link ist falsch oder veraltet.
-            <br>- Die Seite wurde entfernt oder umbenannt.
-            <br>- Ein Tippfehler hat sich eingeschlichen.
-            </p>
-            <p><a href="#/contact">Contact us!</a></p>
-            <p><a href="#/i-dont-exist">I lead to a non existent page</a></p>
-            <img src="../404.webp" alt="Seite nicht gefunden" />
+            <div class="container">
+                <img src="logo.png" alt="loading" class="loading-animation"/>
+                <div class="loadingText">Loading<span class="dot-animation"></span></div>
+            </div>
         </section>
         `;
     }
