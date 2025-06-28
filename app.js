@@ -86,7 +86,7 @@ import Plantikon_Router from '/core/plantikon_router.js';
 import Plantikon_Route from "/core/plantikon_route.js";
 
 const myRouter = new Plantikon_Router({
-    container: document.getElementById("kwmJS"),
+    container: document.getElementById("plantikonJS"),
     routes: [
         new Plantikon_Route({ slug: "/plants", name: "My Plants", component: new MyPlantsComponent() }),
         new Plantikon_Route({ slug: "/watering", name: "Watering", component: new WateringComponent() }),

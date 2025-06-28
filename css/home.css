@@ -1,3 +1,7 @@
 body {
     display: unset;
 }
+
+#plantikonJS{
+    padding: 20px;
+}
