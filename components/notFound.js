@@ -13,7 +13,7 @@ export default class NotFoundComponent extends Plantikon_Component {
         <section id="main_content">
             <div class="centralized">
                 <h1>🌩️ ${this.text}<span class="dot-animation"></span></h1>
-                <img src="deadPlant.png" alt="dead plant" class="errorImg"/>
+                <img src="../img/deadPlant.png" alt="dead plant" class="errorImg"/>
                 <a href="/#/plants" class="backToPlants">back to your plants</a>
             </div>
         </section>
