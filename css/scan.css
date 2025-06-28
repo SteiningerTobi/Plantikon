@@ -61,3 +61,31 @@
 .Obutton:hover {
     background-color: #FDFF6F;
 }
+
+.inputfield {
+    border-radius: 8px;
+    padding: 5px;
+}
+
+.information {
+    font-size: 16px;
+}
+
+.further_info {
+    font-size: 14px;
+}
+
+
+.inputfield {
+    display: flex;
+    justify-content: center;}
+
+.textinput{
+    display: block;
+    margin-bottom: 30px;
+}
+
+.felder{
+    display: flex;
+    justify-content: center;
+}
