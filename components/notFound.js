@@ -1,6 +1,6 @@
 'use strict';
 
-import Plantikon_Component from "../core/plantikon_Component";
+import Plantikon_Component from "../core/plantikon_component.js";
 
 export default class NotFoundComponent extends Plantikon_Component {
     constructor() {

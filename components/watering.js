@@ -1,6 +1,6 @@
 'use strict';
 
-import Plantikon_Component from "../core/plantikon_Component.js";
+import Plantikon_Component from "../core/plantikon_component.js";
 
 export default class WateringComponent extends Plantikon_Component {
     constructor() {
