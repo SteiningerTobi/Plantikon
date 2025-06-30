@@ -54,8 +54,11 @@
 .note {
     display: flex;
     justify-content: center;
+    align-items: center;
+    flex-direction: column;
     text-decoration: underline;
 }
+
 
 .info {
     display: flex;
