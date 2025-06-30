@@ -58,7 +58,7 @@ export default class ScanningComponent extends Plantikon_Component {
                   </div>
                   <div class="rightside">
                     <button class="right icon">
-                        <i class="bi bi-hand-index">
+                        <i class="bi bi-hand-index"></i>
                     </button>
                     <p class="iconfont">add manually</p>
                   </div>
