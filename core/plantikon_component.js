@@ -159,7 +159,12 @@ export default class Plantikon_Component extends HTMLElement {
     }
 
     template() {
-        return `<p>template: Override me I am the default</p>`;
+        return `<p>
+            <div class="container">-->
+                <img src="../logo.png" alt="loading" class="loading-animation"/>
+                <div class="loadingText">Loading<span class="dot-animation"></span></div>
+            </div>
+        </p>`;
     }
 
     render(container = null){
@@ -177,6 +182,6 @@ export default class Plantikon_Component extends HTMLElement {
     }
 
     onRender(){
-        console.log("onRender: Override me I am the default");
+        //console.log("onRender: Override me I am the default");
     }
 }
