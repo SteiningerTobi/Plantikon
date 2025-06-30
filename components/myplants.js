@@ -6,17 +6,17 @@ export default class MyPlantsComponent extends Plantikon_Component {
     constructor() {
         super();
         this.plants = [
-            { name: 'Bromelia', owner: 'Jim', image: 'bromelia.jpg'},
-            { name: 'Monstera', owner: 'Lisa', image: 'monstera.jpg'},
-            { name: 'Cactus', owner: 'Monstera', image: 'cactus.jpg' },
-            { name: 'Orchidee', owner: 'Sarah', image: 'orchid.jpg' }
+            { name: 'Bromelia', nickname: 'Jimmy', image: 'bromelia.jpg'},
+            { name: 'Monstera', nickname: 'Monstera', image: 'monstera.jpg'},
+            { name: 'Cactus', nickname: 'Kleiner grüner Kaktus', image: 'cactus.jpg' },
+            { name: 'Orchidee', nickname: 'Susi', image: 'orchid.jpg' }
         ]
     }
 
     template() {
         return /*html*/`
         <section id="main_content" class="my-plants-gallery">
-            <h1>My Plant Collection</h1>
+            <h1>My Plants</h1>
             
             <div class="plants-grid">
                 ${this.plants.map(plant => `
@@ -24,9 +24,8 @@ export default class MyPlantsComponent extends Plantikon_Component {
                         <img src="img/${plant.image}" alt="${plant.name}" class="plant-image" >
                         <div class="plant-info">
                             <div class="plant-name">${plant.name}</div>
-                            <div class="plant-owner">
-                                <i class="bi bi-person-fill owner-icon"></i>
-                                ${plant.owner}
+                            <div class="nickname">
+                                ${plant.nickname}
                             </div>
                         </div>
                     </div>
