@@ -1,6 +1,7 @@
 'use strict';
 
 import Plantikon_Component from "../../core/plantikon_component.js";
+//import ScanningModel from "../../models/scanning_model";
 
 export default class PhotoComponent extends Plantikon_Component {
     constructor() {
@@ -45,7 +46,10 @@ export default class PhotoComponent extends Plantikon_Component {
         let startbutton = this.querySelector("#startbutton");
 
         navigator.mediaDevices
-            .getUserMedia({ video: true, audio: false })
+            .getUserMedia({
+                video: { facingMode: "environment" }, // Rückkamera
+                audio: false
+            })
             .then((stream) => {
                 video.srcObject = stream;
                 video.play();
@@ -122,6 +126,8 @@ export default class PhotoComponent extends Plantikon_Component {
             this.stream.getTracks().forEach(track => track.stop());
         }
     }
+
+
 }
 
 customElements.define('photo-component', PhotoComponent);

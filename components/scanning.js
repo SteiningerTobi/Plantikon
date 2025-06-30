@@ -47,20 +47,20 @@ export default class ScanningComponent extends Plantikon_Component {
                   <h1>Add new Plant &#127793;</h1>
                 </div>
                 <div class="header">
-                  <p id="quest">How you want to add a new plant?</p>
+                  <p id="quest">How do you want to add a new plant?</p>
                 </div>
                 <div class="choice">
                   <div class="leftside">
                     <button class="left icon">
-                        <i class="bi green_icons bi-camera"></i>
+                        <i class="bi green_icons bi-camera left"></i>
                     </i></button>
-                    <p class="iconfont">scan plant</p>
+                    <p class="iconfont left">scan plant</p>
                   </div>
                   <div class="rightside">
                     <button class="right icon">
-                        <i class="bi green_icons bi-hand-index"></i>
+                        <i class="bi green_icons bi-hand-index right"></i>
                     </button>
-                    <p class="iconfont">add manually</p>
+                    <p class="iconfont right">add manually</p>
                   </div>
                 </div>
             `;
