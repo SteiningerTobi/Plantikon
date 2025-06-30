@@ -14,4 +14,3 @@ deploy_to_hetzner:
     - rsync -avz --exclude=".git/" --exclude=".gitlab-ci.yml" ./ lbstig@plantikon.s2310456022.student.kwmhgb.at:/home/public_html/plantikon/
   only:
     - main
-
