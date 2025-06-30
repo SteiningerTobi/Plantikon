@@ -53,13 +53,33 @@ export default class MyPlantsComponent extends Plantikon_Component {
     }
 
     showDetails(plant) {
-        this.selectedPlant = plant;
+        this.selectedPlant = {...plant}; // Kopie erstellen
         this.render();
         this.setupEventListeners();
     }
 
     closeDetails() {
         this.selectedPlant = null;
+        this.render();
+        this.setupEventListeners();
+    }
+
+    waterPlant() {
+        if (!this.selectedPlant) return;
+
+        // Aktuelles Datum im Format YYYY-MM-DD
+        const today = new Date().toISOString().split('T')[0];
+
+        // Update in selectedPlant
+        this.selectedPlant.lastWatered = today;
+
+        // Update in plants-Array
+        const plantIndex = this.plants.findIndex(p => p.name === this.selectedPlant.name);
+        if (plantIndex !== -1) {
+            this.plants[plantIndex].lastWatered = today;
+        }
+
+        // Neu rendern
         this.render();
         this.setupEventListeners();
     }
@@ -73,9 +93,8 @@ export default class MyPlantsComponent extends Plantikon_Component {
                 });
             });
         } else {
-            this.querySelector('.back-btn').addEventListener('click', () => {
-                this.closeDetails();
-            });
+            this.querySelector('.back-btn')?.addEventListener('click', () => this.closeDetails());
+            this.querySelector('.water-now-btn')?.addEventListener('click', () => this.waterPlant());
         }
     }
 
@@ -88,9 +107,67 @@ export default class MyPlantsComponent extends Plantikon_Component {
 
     galleryTemplate() {
         return /*html*/`
-        <style>/* Galerie-Styles */</style>
+        <style>
+            .my-plants-gallery {
+                padding: 20px;
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+            
+            h1 {
+                color: var(--logo-color);
+                text-align: center;
+                margin-bottom: 30px;
+                font-size: 2rem;
+            }
+            
+            .plants-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 20px;
+            }
+            
+            .plant-card {
+                background: white;
+                border-radius: 10px;
+                overflow: hidden;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+                cursor: pointer;
+                transition: transform 0.3s;
+            }
+            
+            .plant-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+            }
+            
+            .plant-image {
+                width: 100%;
+                height: 180px;
+                object-fit: cover;
+                border-bottom: 1px solid #eee;
+            }
+            
+            .plant-info {
+                padding: 15px;
+            }
+            
+            .plant-name {
+                font-weight: bold;
+                color: var(--logo-color);
+                margin-bottom: 5px;
+                font-size: 1.2rem;
+            }
+            
+            .plant-nickname {
+                color: #666;
+                font-style: italic;
+            }
+        </style>
+
         <section id="main_content" class="my-plants-gallery">
             <h1>My Plants</h1>
+            
             <div class="plants-grid">
                 ${this.plants.map(plant => `
                     <div class="plant-card" data-plant='${JSON.stringify(plant)}'>
@@ -109,7 +186,14 @@ export default class MyPlantsComponent extends Plantikon_Component {
     plantDetailTemplate() {
         const p = this.selectedPlant;
         return /*html*/`
-        <style>/* Detail-Styles */</style>
+        <style>
+        /* muss hier sein, weil man auf das anders nicht zugreifen kann*/
+            .last-watered {
+            font-weight: bold;
+            color: ${this.isRecentlyWatered(p.lastWatered) ? '#4CAF50' : '#F44336'};
+        }
+        </style>
+
         <section id="main_content" class="plant-detail">
             <div class="detail-header">
                 <h1 class="detail-title">${p.name} <span class="nickname">"${p.nickname}"</span></h1>
@@ -117,24 +201,29 @@ export default class MyPlantsComponent extends Plantikon_Component {
                     <i class="bi bi-arrow-left"></i> Back
                 </button>
             </div>
+            
             <img src="img/${p.image}" alt="${p.name}" class="detail-image">
+            
             <div class="plant-specs">
                 <div class="spec-row">
                     <span class="spec-label">Type:</span>
                     <span class="spec-value">${p.type}</span>
                 </div>
+                
                 <div class="spec-row">
                     <span class="spec-label">Watering:</span>
                     <span class="spec-value">${p.watering}</span>
                 </div>
+                
                 <div class="spec-row">
                     <span class="spec-label">Light:</span>
                     <span class="spec-value">${p.light}</span>
                 </div>
+                
                 <div class="watering-section">
                     <div class="spec-row">
                         <span class="spec-label">Last watered:</span>
-                        <span class="spec-value">${p.lastWatered}</span>
+                        <span class="spec-value last-watered">${p.lastWatered}</span>
                     </div>
                     <button class="water-now-btn">
                         <i class="bi bi-droplet"></i> Water now
@@ -143,6 +232,15 @@ export default class MyPlantsComponent extends Plantikon_Component {
             </div>
         </section>
         `;
+    }
+
+    //hat KI gemacht idk haha
+    isRecentlyWatered(dateString) {
+        const wateredDate = new Date(dateString);
+        const today = new Date();
+        const diffTime = today - wateredDate;
+        const diffDays = diffTime / (1000 * 60 * 60 * 24);
+        return diffDays < 2;
     }
 }
 
