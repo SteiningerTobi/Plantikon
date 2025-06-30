@@ -25,16 +25,34 @@ export default class Plantikon_Router {
             this.activeRoute = matchedRoute;
             this.activeRoute.displayRoute(this.container);
             this.navigateTo(this.activeRoute.slug);
+            this.markLocation(this.activeRoute.slug);
         } else {
             this.navigateTo(this.slugNotFound);
+        }
+    }
+
+    markLocation(slug){
+        let naviBtns = document.querySelectorAll(".nav-link")
+        for (let naviBtn of naviBtns){
+            if (naviBtn.classList.contains("active")){
+                naviBtn.classList.remove("active")
+            }
+            if (naviBtn.id === slug) {
+                naviBtn.classList.add("active");
+            }
+
         }
     }
 
     init() {
         window.addEventListener("hashchange", this.changeView.bind(this));
 
-        // Ensure the correct view is displayed on initial load
-        this.changeView();
+
+        if (!window.location.hash || window.location.hash === "#" || window.location.hash === "#/") {
+            this.navigateTo(this.slugHome); // leitet auf /plants weiter
+        } else {
+            this.changeView();
+        }
     }
 
 }

@@ -1,20 +1,28 @@
 
 const CACHE_NAME = "kwm-cache-v3";
 const CACHED_URLS = [
-    "css/materialize.min.css",
-    "css/styles.css",
-    "https://fonts.googleapis.com/icon?family=Material+Icons",
-    "https://fonts.gstatic.com/s/materialicons/v143/flUhRq6tzZclQEJ-Vdg-IuiaDsNc.woff2",
-    "/img/icons/icon-144.png",
-    "img/kwmcontacts.png",
-    "js/app.js",
-    "js/common.js",
-    "js/materialize.min.js",
-    "pages/about.html",
-    "index.html",
     "/",
+    "index.html",
+    "app.js",
+    "app.css",
     "manifest.webmanifest",
     "favicon.ico",
+
+    "img/icons/icon-72.png",
+    "img/icons/icon-96.png",
+    "img/icons/icon-128.png",
+    "img/icons/icon-144.png",
+    "img/icons/icon-152.png",
+    "img/icons/icon-192.png",
+    "img/icons/icon-384.png",
+    "img/icons/icon-512.png",
+
+    "img/deadplant.png",
+    "logo.png",
+
+    "https://fonts.googleapis.com/css2?family=Quicksand:wdth,wght@75..100,300..700&display=swap",
+    "https://fonts.googleapis.com/icon?family=Material+Icons",
+    "https://fonts.gstatic.com/s/materialicons/v143/flUhRq6tzZclQEJ-Vdg-IuiaDsNc.woff2",
 ];
 
 self.addEventListener("install", function(event) {

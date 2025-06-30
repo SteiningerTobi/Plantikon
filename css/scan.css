@@ -1,0 +1,91 @@
+#quest {
+    text-decoration: underline;
+    font-size: 18px;
+}
+
+.header {
+    display: flex;
+    justify-content: center;
+}
+
+.choice {
+    display: flex;
+    justify-content: center;
+}
+
+.icon {
+    display: flex;
+    justify-content: center;
+}
+
+.icon {
+    font-size: 80px;
+    background-color: #ffffff;
+    border: none;
+    border-radius: 10px;
+}
+
+.icon:hover {
+    background-color: #f1fbef;
+}
+
+.iconfont {
+    font-size: 30px;
+    color: #7e9e65;
+
+}
+
+.rightside {
+    margin-left: 40px;
+}
+
+.note {
+    display: flex;
+    justify-content: center;
+    text-decoration: underline;
+}
+
+.info {
+    display: flex;
+    justify-content: center;
+}
+
+.Obutton {
+    color: #7e9e65;
+    border: 2px solid #7e9e65;
+    background-color: white;
+    padding: 10px 70px 10px 70px;
+    font-size: 16px;
+}
+
+.Obutton:hover {
+    background-color: #FDFF6F;
+}
+
+.inputfield {
+    border-radius: 8px;
+    padding: 5px;
+}
+
+.information {
+    font-size: 16px;
+}
+
+.further_info {
+    font-size: 14px;
+}
+
+
+.inputfield {
+    display: flex;
+    justify-content: center;}
+
+.textinput{
+    display: block;
+    margin-bottom: 30px;
+}
+
+.felder{
+    display: flex;
+    justify-content: center;
+}

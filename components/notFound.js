@@ -5,17 +5,16 @@ import Plantikon_Component from "../core/plantikon_component.js";
 export default class NotFoundComponent extends Plantikon_Component {
     constructor() {
         super();
-
-        this.text = 'Die gewünschte Seite ist nicht verfügbar... ';
+        this.text = 'It seems that you have gotten lost ';
     }
 
     template() {
         return `
         <section id="main_content">
-            <h1>❌ ${this.text}</h1>
-            <div class="container">
-                <img src="logo.png" alt="loading" class="loading-animation"/>
-                <div class="loadingText">Loading<span class="dot-animation"></span></div>
+            <div class="centralized">
+                <h1>🌩️ ${this.text}<span class="dot-animation"></span></h1>
+                <img src="../img/deadPlant.png" alt="dead plant" class="errorImg"/>
+                <a href="/#/plants" class="backToPlants">back to your plants</a>
             </div>
         </section>
         `;
