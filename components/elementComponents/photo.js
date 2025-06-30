@@ -49,7 +49,7 @@ export default class PhotoComponent extends Plantikon_Component {
             .then((stream) => {
                 video.srcObject = stream;
                 video.play();
-                this.stream = stream; // merken, damit wir später stoppen können
+                this.stream = stream;
             })
             .catch((err) => {
                 console.error(`An error occurred: ${err}`);
