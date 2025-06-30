@@ -6,32 +6,141 @@ export default class MyPlantsComponent extends Plantikon_Component {
     constructor() {
         super();
         this.plants = [
-            { name: 'Bromelia', nickname: 'Jimmy', image: 'bromelia.jpg'},
-            { name: 'Monstera', nickname: 'Liselotte', image: 'monstera.jpg'},
-            { name: 'Cactus', nickname: 'Mein kleiner grüner Kaktus', image: 'cactus.jpg' },
-            { name: 'Orchidee', nickname: 'Sarah', image: 'orchid.jpg' }
-        ]
+            {
+                name: 'Bromelia',
+                nickname: 'Jimmy',
+                type: 'cactus',
+                watering: '1/week',
+                light: 'high',
+                image: 'bromelia.jpg',
+                lastWatered: '2023-06-20'
+            },
+            {
+                name: 'Monstera',
+                nickname: 'Liselotte',
+                type: 'tropical',
+                watering: '2/week',
+                light: 'medium',
+                image: 'monstera.jpg',
+                lastWatered: '2023-06-18'
+            },
+            {
+                name: 'Cactus',
+                nickname: 'Mein kleiner grüner Kaktus',
+                type: 'desert',
+                watering: '1/month',
+                light: 'high',
+                image: 'cactus.jpg',
+                lastWatered: '2023-06-01'
+            },
+            {
+                name: 'Orchidee',
+                nickname: 'Sarah',
+                type: 'epiphyte',
+                watering: '1/week',
+                light: 'medium',
+                image: 'orchid.jpg',
+                lastWatered: '2023-06-19'
+            }
+        ];
+        this.selectedPlant = null;
+    }
+
+    connectedCallback() {
+        super.connectedCallback();
+        this.render();
+        this.setupEventListeners();
+    }
+
+    showDetails(plant) {
+        this.selectedPlant = plant;
+        this.render();
+        this.setupEventListeners();
+    }
+
+    closeDetails() {
+        this.selectedPlant = null;
+        this.render();
+        this.setupEventListeners();
+    }
+
+    setupEventListeners() {
+        if (!this.selectedPlant) {
+            this.querySelectorAll('.plant-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const plantData = JSON.parse(card.dataset.plant);
+                    this.showDetails(plantData);
+                });
+            });
+        } else {
+            this.querySelector('.back-btn').addEventListener('click', () => {
+                this.closeDetails();
+            });
+        }
     }
 
     template() {
+        if (this.selectedPlant) {
+            return this.plantDetailTemplate();
+        }
+        return this.galleryTemplate();
+    }
+
+    galleryTemplate() {
         return /*html*/`
+        <style>/* Galerie-Styles */</style>
         <section id="main_content" class="my-plants-gallery">
             <h1>My Plants</h1>
-            
             <div class="plants-grid">
                 ${this.plants.map(plant => `
-                    <div class="plant-card">
-                        <img src="img/${plant.image}" alt="${plant.name}" class="plant-image" >
+                    <div class="plant-card" data-plant='${JSON.stringify(plant)}'>
+                        <img src="img/${plant.image}" alt="${plant.name}" class="plant-image">
                         <div class="plant-info">
                             <div class="plant-name">${plant.name}</div>
-                            <div class="plant-nickname">
-                                ${plant.nickname}
-                            </div>
+                            <div class="plant-nickname">${plant.nickname}</div>
                         </div>
                     </div>
                 `).join('')}
             </div>
-           
+        </section>
+        `;
+    }
+
+    plantDetailTemplate() {
+        const p = this.selectedPlant;
+        return /*html*/`
+        <style>/* Detail-Styles */</style>
+        <section id="main_content" class="plant-detail">
+            <div class="detail-header">
+                <h1 class="detail-title">${p.name} <span class="nickname">"${p.nickname}"</span></h1>
+                <button class="back-btn">
+                    <i class="bi bi-arrow-left"></i> Back
+                </button>
+            </div>
+            <img src="img/${p.image}" alt="${p.name}" class="detail-image">
+            <div class="plant-specs">
+                <div class="spec-row">
+                    <span class="spec-label">Type:</span>
+                    <span class="spec-value">${p.type}</span>
+                </div>
+                <div class="spec-row">
+                    <span class="spec-label">Watering:</span>
+                    <span class="spec-value">${p.watering}</span>
+                </div>
+                <div class="spec-row">
+                    <span class="spec-label">Light:</span>
+                    <span class="spec-value">${p.light}</span>
+                </div>
+                <div class="watering-section">
+                    <div class="spec-row">
+                        <span class="spec-label">Last watered:</span>
+                        <span class="spec-value">${p.lastWatered}</span>
+                    </div>
+                    <button class="water-now-btn">
+                        <i class="bi bi-droplet"></i> Water now
+                    </button>
+                </div>
+            </div>
         </section>
         `;
     }
