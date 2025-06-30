@@ -11,6 +11,17 @@
 .choice {
     display: flex;
     justify-content: center;
+    text-align: center;
+}
+
+.leftside,
+.rightside {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5vw;
 }
 
 .icon {
@@ -30,13 +41,14 @@
 }
 
 .iconfont {
-    font-size: 30px;
+    font-size: 25px;
     color: #7e9e65;
-
+    margin-block-start: 0;
+    margin-block-end: 0;
 }
 
-.rightside {
-    margin-left: 40px;
+.green_icons {
+    color: #7e9e65;
 }
 
 .note {

@@ -52,13 +52,13 @@ export default class ScanningComponent extends Plantikon_Component {
                 <div class="choice">
                   <div class="leftside">
                     <button class="left icon">
-                        <i class="bi bi-camera"></i>
+                        <i class="bi green_icons bi-camera"></i>
                     </i></button>
                     <p class="iconfont">scan plant</p>
                   </div>
                   <div class="rightside">
                     <button class="right icon">
-                        <i class="bi bi-hand-index"></i>
+                        <i class="bi green_icons bi-hand-index"></i>
                     </button>
                     <p class="iconfont">add manually</p>
                   </div>
