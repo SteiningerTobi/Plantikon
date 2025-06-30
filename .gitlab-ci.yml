@@ -11,6 +11,6 @@ deploy_to_hetzner:
     - chmod 600 ~/.ssh/id_ed25519
     - ssh-keyscan plantikon.s2310456022.student.kwmhgb.at >> ~/.ssh/known_hosts
   script:
-    - scp -r * lbstig@yourdomain.com:/home/public_html/plantikon/
+    - scp -r * lbstig@plantikon.s2310456022.student.kwmhgb.at:/home/public_html/plantikon/
   only:
     - main
