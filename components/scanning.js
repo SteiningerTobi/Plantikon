@@ -75,3 +75,4 @@ export default class ScanningComponent extends Plantikon_Component {
 }
 
 customElements.define('scanning-component', ScanningComponent);
+

@@ -125,3 +125,4 @@ export default class PhotoComponent extends Plantikon_Component {
 }
 
 customElements.define('photo-component', PhotoComponent);
+

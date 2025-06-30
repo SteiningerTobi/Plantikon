@@ -47,3 +47,4 @@ export default class ImportantInfo extends Plantikon_Component {
 }
 
 customElements.define('important-info', ImportantInfo);
+
