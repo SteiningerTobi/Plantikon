@@ -1,0 +1,16 @@
+stages:
+  - deploy
+
+deploy_to_hetzner:
+  stage: deploy
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache openssh rsync
+    - mkdir -p ~/.ssh
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_ed25519
+    - chmod 600 ~/.ssh/id_ed25519
+    - echo -e "Host *\n\tStrictHostKeyChecking no\n" > ~/.ssh/config
+  script:
+    - rsync -avz --exclude=".git/" --exclude=".gitlab-ci.yml" -e "ssh -i ~/.ssh/id_ed25519" ./ lbstig@plantikon.s2310456022.student.kwmhgb.at:/home/public_html/plantikon/
+  only:
+    - main
