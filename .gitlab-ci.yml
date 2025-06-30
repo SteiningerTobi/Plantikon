@@ -9,9 +9,8 @@ deploy_to_hetzner:
     - mkdir -p ~/.ssh
     - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_ed25519
     - chmod 600 ~/.ssh/id_ed25519
-    - ssh-keyscan plantikon.s2310456022.student.kwmhgb.at >> ~/.ssh/known_hosts
+    - echo -e "Host *\n\tStrictHostKeyChecking no\n" > ~/.ssh/config
   script:
-    - rsync -avz --exclude=".git/" --exclude=".gitlab-ci.yml" ./ lbstig@plantikon.s2310456022.student.kwmhgb.at:/home/public_html/plantikon/
+    - rsync -avz --exclude=".git/" --exclude=".gitlab-ci.yml" -e "ssh -i ~/.ssh/id_ed25519" ./ lbstig@plantikon.s2310456022.student.kwmhgb.at:/home/public_html/plantikon/
   only:
     - main
-
