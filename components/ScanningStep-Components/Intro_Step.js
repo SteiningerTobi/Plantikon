@@ -2,7 +2,7 @@
 
 import Plantikon_Component from "../../core/plantikon_component.js";
 
-export default class InputInfo extends Plantikon_Component {
+export default class Intro_Step extends Plantikon_Component {
     constructor() {
         super();
         this.savedInput = null; // Hier speichern wir die Daten
@@ -10,32 +10,25 @@ export default class InputInfo extends Plantikon_Component {
 
     template() {
         return /*html*/`
-            <div>
-                <button class="Obutton back-btn">Back</button>
+            <div class="header">
+              <h1>Add new Plant &#127793;</h1>
             </div>
             <div class="header">
-                <h1 class="note">Plant Details</h1>
+              <p id="quest">How do you want to add a new plant?</p>
             </div>
-
-            <div class="input">
-                <div class="felder">
-                    <div class="namefield">
-                        <label for="fplant">Please enter the official name of the Plant:</label>
-                        <input class="inputfield" type="text" id="fplant" name="fplant" placeholder="z.B. Monstera"><br><br>
-                    </div>
-                </div>
-
-                <div class="felder">
-                    <div class="textinput">
-                        <label for="fplanttext">Further Details of the plant:</label>
-                        <p class="further_info">(should be filled in if plant could not be found by name)</p>
-                        <textarea class="inputfield" id="fplanttext" name="fplanttext" rows="5" cols="33" placeholder="z.B. Large leaves with different colors"></textarea>
-                    </div>
-                </div>
-            </div>
-
-            <div class="info">
-                <button class="Obutton next-btn">Weiter</button>
+            <div class="choice">
+              <div class="leftside">
+                <button class="left icon">
+                    <i class="bi green_icons bi-camera left"></i>
+                </i></button>
+                <p class="iconfont left">scan plant</p>
+              </div>
+              <div class="rightside">
+                <button class="right icon">
+                    <i class="bi green_icons bi-hand-index right"></i>
+                </button>
+                <p class="iconfont right">add manually</p>
+              </div>
             </div>
         `;
     }
@@ -47,9 +40,9 @@ export default class InputInfo extends Plantikon_Component {
         const textInput = this.querySelector("#fplanttext");
         const nextButton = this.querySelector(".next-btn");
 
-        this.querySelector(".back-btn").addEventListener("click", () => {
-            this.dispatchEvent(new CustomEvent('goBack', { bubbles: true }));
-        });
+        // this.querySelector(".back-btn").addEventListener("click", () => {
+        //     this.dispatchEvent(new CustomEvent('goBack', { bubbles: true }));
+        // });
 
         nextButton.addEventListener("click", () => {
             const nameValue = nameInput.value.trim();
@@ -80,4 +73,4 @@ export default class InputInfo extends Plantikon_Component {
     }
 }
 
-customElements.define('input-info', InputInfo);
+customElements.define('intro-step', Intro_Step);

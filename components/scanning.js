@@ -1,10 +1,10 @@
 'use strict';
 
 import Plantikon_Component from "../core/plantikon_component.js";
-import './elementComponents/importantInfo.js';
-import './elementComponents/Intro_Step.js';
-import './elementComponents/inputInfo.js';
-import './elementComponents/photo.js';
+import './ScanningStep-Components/importantInfo.js';
+import './ScanningStep-Components/Intro_Step.js';
+import './ScanningStep-Components/inputInfo.js';
+import './ScanningStep-Components/photo.js';
 
 export default class ScanningComponent extends Plantikon_Component {
     constructor() {
@@ -25,22 +25,22 @@ export default class ScanningComponent extends Plantikon_Component {
     addEventListeners() {
         this.addEventListener('click', (e) => {
             if (e.target.classList.contains('left')) {
-                this.state.view = 'important';
+                this.state.step = 'info';
                 this.render();
             }
             if (e.target.classList.contains('right')) {
-                this.state.view = 'input';
+                this.state.step = 'input';
                 this.render();
             }
         });
 
         this.addEventListener('goBack', () => {
-            this.state.view = 'choice';
+            this.state.step = 'choice';
             this.render();
         });
 
         this.addEventListener('goPhoto', () => {
-            this.state.view = 'photo';
+            this.state.step = 'photo';
             this.render();
         });
     }
@@ -48,13 +48,13 @@ export default class ScanningComponent extends Plantikon_Component {
     template() {
         switch (this.state.step) {
             case 'intro': return `<intro-step></intro-step>`;
-            case 'info': return `<step-info></step-info>`;
-            case 'photo': return `<step-photo></step-photo>`;
-            case 'confirm': return `<step-confirm photo="${this.state.photoData}"></step-confirm>`;
-            case 'loading': return `<step-loading></step-loading>`;
-            case 'result': return `<step-result data='${JSON.stringify(this.state.scanResult)}'></step-result>`;
-            case 'input': return `<step-input></step-input>`;
-            case 'nickname': return `<step-nickname></step-nickname>`;
+            case 'info': return `<important-info></important-info>`;
+            case 'photo': return `<photo-component></photo-component>`;
+            //case 'confirm': return `<step-confirm photo="${this.state.photoData}"></step-confirm>`;
+            //case 'loading': return `<step-loading></step-loading>`;
+            case 'result': return `<result-plant data='${JSON.stringify(this.state.scanResult)}'></result-plant>`;
+            case 'input': return `<input-info></input-info>`;
+            //case 'nickname': return `<step-nickname></step-nickname>`;
             default: return `<div>Unknown Step</div>`;
         }
     }
