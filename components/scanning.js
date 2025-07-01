@@ -27,12 +27,10 @@ export default class ScanningComponent extends Plantikon_Component {
         this.addEventListener('click', (e) => {
             if (e.target.classList.contains('left')) {
                 this.state.step = 'info';
-                this.state.prev = 'intro'
                 this.render();
             }
             if (e.target.classList.contains('right')) {
                 this.state.step = 'input';
-                this.state.prev = 'intro'
                 this.render();
             }
         });
@@ -44,22 +42,32 @@ export default class ScanningComponent extends Plantikon_Component {
 
         this.addEventListener('goPhoto', () => {
             this.state.step = 'photo';
-            this.state.prev = 'info'
             this.render();
         });
     }
 
     template() {
         switch (this.state.step) {
-            case 'intro': return `<intro-step></intro-step>`;
-            case 'info': return `<important-info></important-info>`;
-            case 'photo': return `<photo-component></photo-component>`;
+            case 'intro':
+                this.state.prev = '';
+                return `<intro-step></intro-step>`;
+            case 'info':
+                this.state.prev = 'intro';
+                return `<important-info></important-info>`;
+            case 'photo':
+                this.state.prev = 'info';
+                return `<photo-component></photo-component>`;
             //case 'confirm': return `<step-confirm photo="${this.state.photoData}"></step-confirm>`;
             //case 'loading': return `<step-loading></step-loading>`;
-            case 'result': return `<result-plant data='${JSON.stringify(this.state.scanResult)}'></result-plant>`;
-            case 'input': return `<input-info></input-info>`;
+            case 'result':
+                //was kommt zuerst?
+                return `<result-plant data='${JSON.stringify(this.state.scanResult)}'></result-plant>`;
+            case 'input':
+                this.state.prev = 'info';
+                return `<input-info></input-info>`;
             //case 'nickname': return `<step-nickname></step-nickname>`;
-            default: return `<div>Unknown Step</div>`;
+            default:
+                location.hash = '#/404';
         }
     }
 
