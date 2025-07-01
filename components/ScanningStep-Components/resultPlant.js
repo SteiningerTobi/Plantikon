@@ -1,11 +1,11 @@
 'use strict';
 
 import Plantikon_Component from "../../core/plantikon_component.js";
+import "../../components/scanningStep-Components/PlantNickname.js";
 
 export default class ResultPlant extends Plantikon_Component {
     constructor() {
         super();
-
     }
 
     template() {
@@ -23,12 +23,9 @@ export default class ResultPlant extends Plantikon_Component {
                         <label for="fplant">Please check if this plant is the correct one!</label>
                     </div>
                 </div>
-                //TODO: API infos here
-                  
-                //Name of the plant
-                //other Infos we get 
-                
-
+                <!-- TODO: API infos here -->
+                <!-- Name of the plant -->
+                <!-- other Infos we get -->
             </div>
 
             <div class="info">
@@ -37,6 +34,18 @@ export default class ResultPlant extends Plantikon_Component {
         `;
     }
 
+    connectedCallback() {
+        this.innerHTML = this.template();
+
+        this.querySelector(".back-btn").addEventListener("click", () => {
+            this.dispatchEvent(new CustomEvent('goBack', { bubbles: true }));
+        });
+
+        this.querySelector(".next-btn").addEventListener("click", () => {
+            // change component nickname
+            this.innerHTML = `<nickname-plant></nickname-plant>`;
+        });
+    }
 }
 
 customElements.define('result-plant', ResultPlant);

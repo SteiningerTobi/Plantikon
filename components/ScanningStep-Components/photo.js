@@ -2,6 +2,8 @@
 
 import Plantikon_Component from "../../core/plantikon_component.js";
 //import ScanningModel from "../../models/scanning_model";
+import "../../components/scanningStep-Components/loadingAnimation.js";
+import "../../components/scanningStep-Components/resultPlant.js";
 
 export default class PhotoComponent extends Plantikon_Component {
     constructor() {
@@ -47,7 +49,7 @@ export default class PhotoComponent extends Plantikon_Component {
 
         navigator.mediaDevices
             .getUserMedia({
-                video: { facingMode: "environment" }, // Rückkamera
+                video: { facingMode: "environment" },// Rückkamera
                 audio: false
             })
             .then((stream) => {
@@ -109,13 +111,13 @@ export default class PhotoComponent extends Plantikon_Component {
             // Kamera stoppen
             this.stopCamera();
 
-            // Event dispatchen
-            this.dispatchEvent(new CustomEvent('photoSaved', {
-                bubbles: true,
-                detail: {
-                    photoData: this.savedPhoto
-                }
-            }));
+            // Zuerst Loading Animation anzeigen
+            this.innerHTML = `<loading-animation></loading-animation>`;
+
+            // Nach 5 Sekunden Result anzeigen
+            setTimeout(() => {
+                this.innerHTML = `<result-plant></result-plant>`;
+            }, 5000);
         } else {
             this.clearPhoto(canvas, photo, width, height);
         }
@@ -126,9 +128,6 @@ export default class PhotoComponent extends Plantikon_Component {
             this.stream.getTracks().forEach(track => track.stop());
         }
     }
-
-
 }
 
 customElements.define('photo-component', PhotoComponent);
-
