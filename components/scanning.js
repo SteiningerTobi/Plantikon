@@ -11,6 +11,7 @@ export default class ScanningComponent extends Plantikon_Component {
         super();
         this.state = {
             step: 'intro',
+            prev: '',
             photoData: null,
             scanResult: null,
             inputData: null,
@@ -26,21 +27,24 @@ export default class ScanningComponent extends Plantikon_Component {
         this.addEventListener('click', (e) => {
             if (e.target.classList.contains('left')) {
                 this.state.step = 'info';
+                this.state.prev = 'intro'
                 this.render();
             }
             if (e.target.classList.contains('right')) {
                 this.state.step = 'input';
+                this.state.prev = 'intro'
                 this.render();
             }
         });
 
         this.addEventListener('goBack', () => {
-            this.state.step = 'choice';
+            this.state.step = this.state.prev;
             this.render();
         });
 
         this.addEventListener('goPhoto', () => {
             this.state.step = 'photo';
+            this.state.prev = 'info'
             this.render();
         });
     }
