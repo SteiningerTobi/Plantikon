@@ -1,4 +1,8 @@
 'use strict';
+import myPlantikon from "./classes/MyPlantikon.js";
+window.plantikon = new myPlantikon();
+
+
 import MyPlantsComponent from "/components/myplants.js";
 import WateringComponent from "/components/watering.js";
 import ScanningComponent from "/components/scanning.js";
@@ -6,7 +10,6 @@ import NotFoundComponent from "/components/notFound.js";
 
 import Plantikon_Router from '/core/plantikon_router.js';
 import Plantikon_Route from "/core/plantikon_route.js";
-import myPlantikon from "./classes/MyPlantikon.js";
 
 const myRouter = new Plantikon_Router({
     container: document.getElementById("plantikonJS"),

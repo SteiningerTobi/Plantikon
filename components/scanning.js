@@ -5,6 +5,7 @@ import './ScanningStep-Components/importantInfo.js';
 import './ScanningStep-Components/Intro_Step.js';
 import './ScanningStep-Components/inputInfo.js';
 import './ScanningStep-Components/photo.js';
+import './ScanningStep-Components/PlantNickname.js'
 
 export default class ScanningComponent extends Plantikon_Component {
     constructor() {
@@ -20,6 +21,7 @@ export default class ScanningComponent extends Plantikon_Component {
         this.addEventListener('identificationComplete', (e) => {
             this.state.photoData = e.detail.photoData;
             this.state.scanResult = e.detail.scanResult;
+            console.log(this.state.scanResult);
             this.state.step = 'result';
             this.state.prev = 'photo';
             this.render();
@@ -35,11 +37,41 @@ export default class ScanningComponent extends Plantikon_Component {
             }, 0);
         });
 
-        this.addEventListener('identificationConfirm', (e) => {
-            this.state.step = 'nickname';
-            this.state.prev = 'result';
+        this.addEventListener("plantAdded", (e) => {
+            const plant = e.detail.plant;
+
+            // Speichern im globalen Singleton
+            if (window.plantikon) {
+                window.plantikon.addPlant(plant);
+            }
+
+            this.state.step = 'intro';
+            this.state.prev = '';
+            this.state.scanResult = null;
+            this.state.inputData = null;
+            this.state.nickname = '';
+            this.state.photoData = null;
             this.render();
+            alert("Pflanze hinzugefügt")
         });
+
+
+
+        // this.addEventListener('identificationConfirm', (e) => {
+        //     this.state.prev = 'result';
+        //     this.state.step = 'nickname';
+        //     console.log(this.state.step)
+        //     this.render();
+        //
+        //     setTimeout(() => {
+        //         const resultElement = this.querySelector('result-plant');
+        //         if (resultElement) {
+        //             resultElement.result = this.state.scanResult;
+        //         } else {
+        //             console.warn("result-plant not found after render.");
+        //         }
+        //     }, 0);
+        // });
 
     }
 
@@ -68,6 +100,12 @@ export default class ScanningComponent extends Plantikon_Component {
             this.state.step = 'photo';
             this.render();
         });
+
+        this.addEventListener('identificationConfirm',() => {
+            this.state.prev = 'result';
+            this.state.step = 'nickname';
+            this.render();
+        });
     }
 
     template() {
@@ -86,12 +124,15 @@ export default class ScanningComponent extends Plantikon_Component {
             case 'result':
                 return `<result-plant photo="${this.state.photoData}"></result-plant>`;
             case 'nickname':
-                this.state.prev = 'result'
-                return `<step-nickname photo="${this.state.photoData}"></step-nickname>`;
+                this.state.prev = 'result';
+                console.log(this.state.step);
+                return `<nickname-plant photo="${this.state.photoData}" result='${JSON.stringify(this.state.scanResult)}'></nickname-plant>`;
             case 'input':
                 this.state.prev = 'intro';
                 return `<input-info></input-info>`;
-            //case 'nickname': return `<step-nickname></step-nickname>`;
+            case 'addedPlant':
+                this.state.prev = 'intro';
+                return `<added-plant-overview photo="${this.state.photoData}"></added-plant-overview>`;
             default:
                 location.hash = '#/404';
         }

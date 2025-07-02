@@ -5,7 +5,7 @@ import Plantikon_Component from "../core/plantikon_component.js";
 export default class MyPlantsComponent extends Plantikon_Component {
     constructor() {
         super();
-        this.plants = [
+        this.TEMPplants = [
             {
                 name: 'Bromelia',
                 nickname: 'Jimmy',
@@ -43,6 +43,11 @@ export default class MyPlantsComponent extends Plantikon_Component {
                 lastWatered: '2023-06-19'
             }
         ];
+        this.plants = [
+            ...this.TEMPplants,
+            ...window.plantikon.plants
+        ];
+
         this.selectedPlant = null;
         this.isEditing = false;
     }
