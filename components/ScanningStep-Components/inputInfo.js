@@ -69,13 +69,13 @@ export default class Info_Step extends Plantikon_Component {
 
             console.log("Saved input:", this.savedInput);
 
-            // Event dispatchen
-            this.dispatchEvent(new CustomEvent('inputSaved', {
-                bubbles: true,
-                detail: {
-                    plantData: this.savedInput
-                }
-            }));
+            // Zuerst Loading Animation anzeigen
+            this.innerHTML = `<loading-animation></loading-animation>`;
+
+            // Nach 5 Sekunden Result anzeigen
+            setTimeout(() => {
+                this.innerHTML = `<result-plant></result-plant>`;
+            }, 5000);
         });
     }
 }
