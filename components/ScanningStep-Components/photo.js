@@ -2,8 +2,8 @@
 
 import Plantikon_Component from "../../core/plantikon_component.js";
 //import ScanningModel from "../../models/scanning_model";
-import "../../components/scanningStep-Components/loadingAnimation.js";
-import "../../components/scanningStep-Components/resultPlant.js";
+import "./loadingAnimation.js";
+import "./resultPlant.js";
 
 export default class PhotoComponent extends Plantikon_Component {
     constructor() {
@@ -114,10 +114,49 @@ export default class PhotoComponent extends Plantikon_Component {
             // Zuerst Loading Animation anzeigen
             this.innerHTML = `<loading-animation></loading-animation>`;
 
-            // Nach 5 Sekunden Result anzeigen
-            setTimeout(() => {
-                this.innerHTML = `<result-plant></result-plant>`;
-            }, 5000);
+            // 1. Bild als Base64 vorbereiten
+            const base64 = data.replace(/^data:image\/(png|jpeg);base64,/, '');
+
+            // 2. Request-Daten vorbereiten
+            const payload = {
+                api_key: "CqQ6n4PCyItrv5x48Ts7m0TEo1BXDY70kvZTvouwnnYMaRetuR",
+                images: [base64],
+                modifiers: ["crops_fast", "similar_images"],
+                plant_language: "en",
+                plant_details: [
+                    "common_names",
+                    "url",
+                    "name_authority",
+                    "wiki_description",
+                    "taxonomy",
+                    "synonyms"
+                ]
+            };
+
+            // 3. Fetch-Request senden
+            fetch('https://api.plant.id/v2/identify', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            })
+                .then(response => response.json())
+                .then(result => {
+                    console.log('Plant ID Result:', result);
+
+                    this.dispatchEvent(new CustomEvent('identificationComplete', {
+                        bubbles: true,
+                        detail: {
+                            photoData: this.savedPhoto,
+                            scanResult: result
+                        }
+                    }));
+
+                })
+                .catch(error => {
+                    console.error('Plant ID Error:', error);
+                });
         } else {
             this.clearPhoto(canvas, photo, width, height);
         }

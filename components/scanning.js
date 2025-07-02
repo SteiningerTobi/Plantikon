@@ -17,6 +17,23 @@ export default class ScanningComponent extends Plantikon_Component {
             inputData: null,
             nickname: '',
         };
+        this.addEventListener('identificationComplete', (e) => {
+            this.state.photoData = e.detail.photoData;
+            this.state.scanResult = e.detail.scanResult;
+            this.state.step = 'result';
+            this.render();
+
+            // Gib dem DOM Zeit, <result-plant> zu rendern
+            setTimeout(() => {
+                const resultElement = this.querySelector('result-plant');
+                if (resultElement) {
+                    resultElement.result = this.state.scanResult;
+                } else {
+                    console.warn("result-plant not found after render.");
+                }
+            }, 0);
+        });
+
     }
 
     connectedCallback() {
@@ -60,8 +77,8 @@ export default class ScanningComponent extends Plantikon_Component {
             //case 'confirm': return `<step-confirm photo="${this.state.photoData}"></step-confirm>`;
             //case 'loading': return `<step-loading></step-loading>`;
             case 'result':
-                //was kommt zuerst?
-                return `<result-plant data='${JSON.stringify(this.state.scanResult)}'></result-plant>`;
+                this.state.prev = 'photo';
+                return `<result-plant photo="${this.state.photoData}"></result-plant>`;
             case 'input':
                 this.state.prev = 'info';
                 return `<input-info></input-info>`;
@@ -72,7 +89,10 @@ export default class ScanningComponent extends Plantikon_Component {
     }
 
 
-    // template() {
+
+
+
+// template() {
     //     if (this.state.view === 'choice') {
     //         return /*html*/`
     //             <div class="header">

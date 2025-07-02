@@ -1,8 +1,6 @@
 'use strict';
 
 import Plantikon_Component from "../../core/plantikon_component.js";
-import "../../components/scanningStep-Components/loadingAnimation.js";
-import "../../components/scanningStep-Components/resultPlant.js";
 
 export default class Info_Step extends Plantikon_Component {
     constructor() {
