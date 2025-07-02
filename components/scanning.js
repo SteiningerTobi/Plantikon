@@ -79,8 +79,11 @@ export default class ScanningComponent extends Plantikon_Component {
             case 'result':
                 this.state.prev = 'photo';
                 return `<result-plant photo="${this.state.photoData}"></result-plant>`;
+            case 'nickname':
+                this.state.prev = 'result'
+                return `<step-nickname photo="${this.state.photoData}></step-nickname>`;
             case 'input':
-                this.state.prev = 'info';
+                this.state.prev = 'intro';
                 return `<input-info></input-info>`;
             //case 'nickname': return `<step-nickname></step-nickname>`;
             default:

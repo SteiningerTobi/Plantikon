@@ -1,8 +1,8 @@
 export default class Plant{
     constructor(id, name, nickname, image, type, lastWater, light, watering) {
         this.id = id || crypto.randomUUID();
-        this.name = name || '';
-        this.nickname = nickname || name || '';
+        this.name = name || 'myPlant';
+        this.nickname = nickname || name || 'myPlant';
         this.image = image || '';
         this.type = type || 'type unknown';
         this.lastWater = lastWater ? new Date(lastWater) : null;
