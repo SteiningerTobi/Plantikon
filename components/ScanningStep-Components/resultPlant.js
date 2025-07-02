@@ -58,7 +58,7 @@ export default class ResultPlant extends Plantikon_Component {
             </div>
 
             <div class="info">
-                <button class="Obutton next-btn">Weiter</button>
+                <button class="Obutton next-btn">Continue</button>
             </div>
         `;
     }
