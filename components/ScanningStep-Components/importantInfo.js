@@ -9,9 +9,9 @@ export default class ImportantInfo extends Plantikon_Component {
 
     template() {
         return /*html*/`
-            <div class="backdiv">
-              <button class="Obutton back-btn">Back</button>
-            </div>
+             <button class="back-btn">
+                    <i class="bi bi-arrow-left"></i> Back
+             </button>
             <div class="header">
               <h1 class="note">Important</h1>
             </div>

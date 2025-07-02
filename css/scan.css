@@ -96,7 +96,6 @@
 
 .textinput{
     display: block;
-    margin-bottom: 30px;
 }
 
 .felder{
@@ -111,4 +110,10 @@
 .buttons {
     display: flex;
     justify-content: center;
+}
+
+#preview {
+    margin-top: 10px;
+    max-width: 300px;
+
 }

@@ -42,9 +42,9 @@ export default class ResultPlant extends Plantikon_Component {
 
     template() {
         return /*html*/`
-            <div>
-                <button class="Obutton back-btn">Back</button>
-            </div>
+             <button class="back-btn">
+                    <i class="bi bi-arrow-left"></i> Back
+             </button>
             <div class="header">
                 <h1 class="note">Plant Details</h1>
             </div>
@@ -58,7 +58,9 @@ export default class ResultPlant extends Plantikon_Component {
             </div>
 
             <div class="info">
-                <button class="Obutton next-btn">Weiter</button>
+                <button class="Obutton next-btn identificationConfirm">
+                    Continue <i class="bi bi-arrow-right"></i>
+                </button>
             </div>
         `;
     }
@@ -71,9 +73,10 @@ export default class ResultPlant extends Plantikon_Component {
             this.dispatchEvent(new CustomEvent('goBack', { bubbles: true }));
         });
 
-        this.querySelector(".next-btn").addEventListener("click", () => {
-            // change component nickname
-            this.innerHTML = `<nickname-plant></nickname-plant>`;
+        this.querySelector(".identificationConfirm").addEventListener("click", () => {
+            this.dispatchEvent(new CustomEvent('identificationConfirm', {
+                bubbles: true
+            }));
         });
     }
 }

@@ -21,6 +21,7 @@ export default class ScanningComponent extends Plantikon_Component {
             this.state.photoData = e.detail.photoData;
             this.state.scanResult = e.detail.scanResult;
             this.state.step = 'result';
+            this.state.prev = 'photo';
             this.render();
 
             // Gib dem DOM Zeit, <result-plant> zu rendern
@@ -32,6 +33,12 @@ export default class ScanningComponent extends Plantikon_Component {
                     console.warn("result-plant not found after render.");
                 }
             }, 0);
+        });
+
+        this.addEventListener('identificationConfirm', (e) => {
+            this.state.step = 'nickname';
+            this.state.prev = 'result';
+            this.render();
         });
 
     }
@@ -77,10 +84,12 @@ export default class ScanningComponent extends Plantikon_Component {
             //case 'confirm': return `<step-confirm photo="${this.state.photoData}"></step-confirm>`;
             //case 'loading': return `<step-loading></step-loading>`;
             case 'result':
-                this.state.prev = 'photo';
                 return `<result-plant photo="${this.state.photoData}"></result-plant>`;
+            case 'nickname':
+                this.state.prev = 'result'
+                return `<step-nickname photo="${this.state.photoData}"></step-nickname>`;
             case 'input':
-                this.state.prev = 'info';
+                this.state.prev = 'intro';
                 return `<input-info></input-info>`;
             //case 'nickname': return `<step-nickname></step-nickname>`;
             default:
