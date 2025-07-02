@@ -42,6 +42,7 @@ export default class NicknamePlant extends Plantikon_Component {
                 null         // watering
             );
             console.log(newPlant);
+            console.log(window.plantikon.plants);
 
             this.dispatchEvent(new CustomEvent("plantAdded", {
                 bubbles: true,

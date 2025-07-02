@@ -39,11 +39,16 @@ export default class ScanningComponent extends Plantikon_Component {
 
         this.addEventListener("plantAdded", (e) => {
             const plant = e.detail.plant;
+            console.log("Neues Plant-Objekt:", e.detail.plant);
+
 
             // Speichern im globalen Singleton
             if (window.plantikon) {
                 window.plantikon.addPlant(plant);
             }
+
+            console.log(window.plantikon.plants)
+
 
             this.state.step = 'intro';
             this.state.prev = '';

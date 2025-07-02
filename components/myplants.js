@@ -5,48 +5,10 @@ import Plantikon_Component from "../core/plantikon_component.js";
 export default class MyPlantsComponent extends Plantikon_Component {
     constructor() {
         super();
-        this.TEMPplants = [
-            {
-                name: 'Bromelia',
-                nickname: 'Jimmy',
-                type: 'cactus',
-                watering: '1/week',
-                light: 'high',
-                image: 'bromelia.jpg',
-                lastWatered: '2023-06-20'
-            },
-            {
-                name: 'Monstera',
-                nickname: 'Liselotte',
-                type: 'tropical',
-                watering: '2/week',
-                light: 'medium',
-                image: 'monstera.jpg',
-                lastWatered: '2023-06-18'
-            },
-            {
-                name: 'Cactus',
-                nickname: 'Mein kleiner grüner Kaktus',
-                type: 'desert',
-                watering: '1/month',
-                light: 'high',
-                image: 'cactus.jpg',
-                lastWatered: '2023-06-01'
-            },
-            {
-                name: 'Orchidee',
-                nickname: 'Sarah',
-                type: 'epiphyte',
-                watering: '1/week',
-                light: 'medium',
-                image: 'orchid.jpg',
-                lastWatered: '2023-06-19'
-            }
-        ];
-        this.plants = [
-            ...this.TEMPplants,
-            ...window.plantikon.plants
-        ];
+
+        // for (const plant of this.plants) {
+        //     window.plantikon.addPlant(plant);
+        // }
 
         this.selectedPlant = null;
         this.isEditing = false;
@@ -55,6 +17,7 @@ export default class MyPlantsComponent extends Plantikon_Component {
     connectedCallback() {
         super.connectedCallback();
         this.render();
+        console.log(window.plantikon.plants)
         this.setupEventListeners();
     }
 
@@ -140,14 +103,16 @@ export default class MyPlantsComponent extends Plantikon_Component {
     }
 
     galleryTemplate() {
-        return /*html*/`
+        console.log(this.plants);
+        return `
                <section id="main_content" class="my-plants-gallery">
             <h1>My Plants</h1>
             
             <div class="plants-grid">
-                ${this.plants.map(plant => `
+                ${window.plantikon.plants.map(plant => `
                     <div class="plant-card" data-plant='${JSON.stringify(plant)}'>
-                        <img src="img/${plant.image}" alt="${plant.name}" class="plant-image">
+                        <img src="${plant.image.startsWith('data:') ? plant.image : 
+                            'img/' + plant.image}" alt="${plant.name}" class="plant-image">
                         <div class="plant-info">
                             <div class="plant-name">${plant.name}</div>
                             <div class="plant-nickname">${plant.nickname}</div>
@@ -182,7 +147,8 @@ export default class MyPlantsComponent extends Plantikon_Component {
             </button>
         </div>
         
-        <img src="img/${p.image}" alt="${p.name}" class="detail-image">
+        <img src="${p.image.startsWith('data:') ? p.image : 'img/' + p.image}" 
+            alt="${p.name}" class="detail-image">
         
         <div class="plant-specs">
             <div class="spec-row">

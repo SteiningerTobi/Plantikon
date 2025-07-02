@@ -1,7 +1,19 @@
 'use strict';
 import myPlantikon from "./classes/MyPlantikon.js";
-window.plantikon = new myPlantikon();
+import Plant from "./classes/Plant.js";
 
+const tplants = [
+    new Plant(null, 'Bromelia', 'Jimmy', 'bromelia.jpg', 'cactus', '2023-06-20', 'high', '1/week'),
+    new Plant(null, 'Monstera', 'Liselotte', 'monstera.jpg', 'tropical', '2023-06-18', 'medium', '2/week'),
+    new Plant(null, 'Cactus', 'Mein kleiner grüner Kaktus', 'cactus.jpg', 'desert', '2023-06-01', 'high', '1/month'),
+    new Plant(null, 'Orchidee', 'Sarah', 'orchid.jpg', 'epiphyte', '2023-06-19', 'medium', '1/week')
+];
+
+
+window.plantikon = new myPlantikon();
+for (const plant of tplants){
+    window.plantikon.addPlant(plant);
+}
 
 import MyPlantsComponent from "/components/myplants.js";
 import WateringComponent from "/components/watering.js";
@@ -33,9 +45,6 @@ if ("serviceWorker" in navigator){
         )
         .catch( err=> {console.log("Service Worker registration failed: ", err);});
 }
-
-window.plantikon = new myPlantikon();
-
 
 /* In deiner app.js oder einer neuen router.js
 window.addEventListener('hashchange', handleRoute);
