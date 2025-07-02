@@ -35,6 +35,12 @@ export default class ScanningComponent extends Plantikon_Component {
             }, 0);
         });
 
+        this.addEventListener('identificationConfirm', (e) => {
+            this.state.step = 'nickname';
+            this.state.prev = 'result';
+            this.render();
+        });
+
     }
 
     connectedCallback() {
@@ -81,7 +87,7 @@ export default class ScanningComponent extends Plantikon_Component {
                 return `<result-plant photo="${this.state.photoData}"></result-plant>`;
             case 'nickname':
                 this.state.prev = 'result'
-                return `<step-nickname photo="${this.state.photoData}></step-nickname>`;
+                return `<step-nickname photo="${this.state.photoData}"></step-nickname>`;
             case 'input':
                 this.state.prev = 'intro';
                 return `<input-info></input-info>`;
