@@ -4,22 +4,31 @@
     margin: 0 auto;
 }
 
+h1 {
+    color: #0E6838FF;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2rem;
+}
+
 .plants-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
     gap: 20px;
-    padding: 10px;
 }
 
 .plant-card {
     background: white;
+    border-radius: 10px;
     overflow: hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.3s;
 }
 
 .plant-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
 }
 
 .plant-image {
@@ -34,53 +43,16 @@
 }
 
 .plant-name {
-    font-size: 18px;
     font-weight: bold;
-    color: var(--logo-color);
+    color: #0E6838FF;
     margin-bottom: 5px;
+    font-size: 1.2rem;
 }
 
-.plant-owner {
-    font-size: 14px;
+.plant-nickname {
     color: #666;
-    display: flex;
-    align-items: center;
-    gap: 5px;
+    font-style: italic;
 }
-
-.owner-icon {
-    color: #7e9e65;
-}
-
-.add-plant-btn {
-    position: fixed;
-    bottom: 120px;
-    right: 20px;
-    background: var(--logo-color);
-    color: white;
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 24px;
-    z-index: 100;
-    border: none;
-    cursor: pointer;
-}
-
-@media (max-width: 600px) {
-    .plants-grid {
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    }
-
-    .plant-image {
-        height: 120px;
-    }
-}
-
-
 
 /* detailview*/
 .plant-detail {
@@ -97,7 +69,7 @@
 }
 
 .detail-title {
-    color: var(--logo-color);
+    color: #0E6838FF;
     font-size: 1.8rem;
     margin: 0;
 }
@@ -110,19 +82,86 @@
 }
 
 .back-btn {
-    background: var(--logo-color);
+    color: #7e9e65;
+    border: 2px solid #7e9e65;
+    background-color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 5px;
+}
+.edit-btn{
+    color: #7e9e65;
+    border: none;
+    background-color: white;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 5px;
+}
+.detail-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.plant-specs {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.spec-row {
+    display: flex;
+    margin-bottom: 15px;
+    align-items: center;
+}
+
+.spec-label {
+    font-weight: bold;
+    width: 120px;
+    color: var(--logo-color);
+}
+
+.spec-value {
+    flex: 1;
+}
+
+.edit-input {
+    width: 100%;
+    padding: 5px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: inherit;
+}
+
+.watering-section {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+
+.cancel-btn {
+    background: #f44336;
     color: white;
     border: none;
-    padding: 8px 16px;
-    cursor: pointer;
+}
+.save-btn{
+    background: #0E6838;
+    color: white;
+    border: none;
+}
+.action-buttons {
     display: flex;
-    align-items: center;
-    gap: 8px;
-    transition: all 0.3s;
+    gap: 10px;
+    margin-top: 20px;
 }
 
 .back-btn:hover {
-    background: var(--btn-bg-color);
+    background-color: #FDFF6F;
 }
 
 .detail-image {
@@ -148,7 +187,7 @@
 .spec-label {
     font-weight: bold;
     width: 120px;
-    color: var(--logo-color);
+    color: #0E6838FF;
 }
 
 .spec-value {
@@ -162,7 +201,7 @@
 }
 
 .water-now-btn {
-    background: var(--logo-color);
+    background: #0E6838FF;
     color: white;
     border: none;
     padding: 8px 16px;
@@ -175,6 +214,17 @@
 }
 
 .water-now-btn:hover {
-    background: var(--btn-bg-color);
+    background: #0E6838FF;
 }
 
+.nickname-input {
+    font-style: italic;
+    font-weight: normal;
+    font-size: 1rem;
+    color: #666;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 2px 5px;
+    width: 80%;
+    background: #f9f9f9;
+}
