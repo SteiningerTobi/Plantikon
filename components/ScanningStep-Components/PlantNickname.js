@@ -10,7 +10,9 @@ export default class NicknamePlant extends Plantikon_Component {
 
     template() {
         return /*html*/`
-           
+            <button class="back-btn">
+                    <i class="bi bi-arrow-left"></i> Back
+            </button>
             <div class="header">
                 <h1 class="note">Plant Name</h1>
             </div>
@@ -37,7 +39,9 @@ export default class NicknamePlant extends Plantikon_Component {
                 <button class="Obutton next-btn">Skip</button> //not used yet
             </div>
             <div class="info">
-                <button class="Obutton next-btn">Weiter</button> //not used
+                <button class="Obutton next-btn">
+                    Continue <i class="bi bi-arrow-right"></i>
+                </button>
             </div>
         `;
     }

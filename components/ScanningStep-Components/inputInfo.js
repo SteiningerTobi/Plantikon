@@ -10,9 +10,9 @@ export default class Info_Step extends Plantikon_Component {
 
     template() {
         return /*html*/`
-            <div>
-                <button class="Obutton back-btn">Back</button>
-            </div>
+                <button class="back-btn">
+                    <i class="bi bi-arrow-left"></i> Back
+                </button>
             <div class="header">
                 <h1 class="note">Plant Details</h1>
             </div>
@@ -35,7 +35,9 @@ export default class Info_Step extends Plantikon_Component {
             </div>
 
             <div class="info">
-                <button class="Obutton next-btn">Continue</button>
+                <button class="Obutton next-btn">
+                    Continue <i class="bi bi-arrow-right"></i>
+                </button>
             </div>
         `;
     }

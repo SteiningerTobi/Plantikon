@@ -13,9 +13,9 @@ export default class PhotoComponent extends Plantikon_Component {
 
     template() {
         return /*html*/`
-            <div>
-                <button class="Obutton back-btn">Back</button>
-            </div>
+             <button class="back-btn">
+                    <i class="bi bi-arrow-left"></i> Back
+             </button>
             <div class="contentarea">
                 <h1 class="note">Take Photo</h1>
                 <div class="note">
