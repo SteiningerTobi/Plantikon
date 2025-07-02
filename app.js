@@ -34,7 +34,6 @@ if ("serviceWorker" in navigator){
 window.plantikon = new myPlantikon();
 
 
-
 /* In deiner app.js oder einer neuen router.js
 window.addEventListener('hashchange', handleRoute);
 

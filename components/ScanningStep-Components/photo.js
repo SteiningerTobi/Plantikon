@@ -9,6 +9,7 @@ export default class PhotoComponent extends Plantikon_Component {
     constructor() {
         super();
         this.savedPhoto = null; // Hier speichern wir das Foto
+
     }
 
     template() {
@@ -117,46 +118,98 @@ export default class PhotoComponent extends Plantikon_Component {
             // 1. Bild als Base64 vorbereiten
             const base64 = data.replace(/^data:image\/(png|jpeg);base64,/, '');
 
-            // 2. Request-Daten vorbereiten
-            const payload = {
-                api_key: "CqQ6n4PCyItrv5x48Ts7m0TEo1BXDY70kvZTvouwnnYMaRetuR",
-                images: [base64],
-                modifiers: ["crops_fast", "similar_images"],
-                plant_language: "en",
-                plant_details: [
-                    "common_names",
-                    "url",
-                    "name_authority",
-                    "wiki_description",
-                    "taxonomy",
-                    "synonyms"
+            // DAS IST DIE EIGENTLICHE FETCH LOGIK!, ANDERER BLOCK AuS DEV_GRÜNDEN
+            // // 2. Request-Daten vorbereiten
+            // const payload = {
+            //     api_key: "CqQ6n4PCyItrv5x48Ts7m0TEo1BXDY70kvZTvouwnnYMaRetuR",
+            //     images: [base64],
+            //     modifiers: ["crops_fast", "similar_images"],
+            //     plant_language: "en",
+            //     plant_details: [
+            //         "common_names",
+            //         "url",
+            //         "name_authority",
+            //         "wiki_description",
+            //         "taxonomy",
+            //         "synonyms"
+            //     ]
+            // };
+            //
+            // // 3. Fetch-Request senden
+            // fetch('https://api.plant.id/v2/identify', {
+            //     method: 'POST',
+            //     headers: {
+            //         'Content-Type': 'application/json'
+            //     },
+            //     body: JSON.stringify(payload)
+            // })
+            //     .then(response => response.json())
+            //     .then(result => {
+            //         console.log('Plant ID Result:', result);
+            //
+            //         this.dispatchEvent(new CustomEvent('identificationComplete', {
+            //             bubbles: true,
+            //             detail: {
+            //                 photoData: this.savedPhoto,
+            //                 scanResult: result
+            //             }
+            //         }));
+            //
+            //     })
+            //     .catch(error => {
+            //         console.error('Plant ID Error:', error);
+            //     });
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////TESTING////////////////////////////////////////////////////
+            const USE_MOCK_DATA = true; // Für Entwicklung auf true setzen
+
+            const MOCK_RESULT = {
+                suggestions: [
+                    {
+                        id: "urn:lsid:ipni.org:names:65769-1",
+                        plant_name: "Leucojum vernum",
+                        plant_details: {
+                            common_names: ["Spring Snowflake"],
+                            taxonomy: {
+                                class: "Liliopsida",
+                                genus: "Leucojum",
+                                order: "Asparagales",
+                                family: "Amaryllidaceae",
+                                phylum: "Tracheophyta",
+                                kingdom: "Plantae"
+                            },
+                            structured_name:{
+                                genus: "Soletti Salzstange"
+                            },
+                            wiki_description: {
+                                value: "Leucojum vernum, called the spring snowflake, is a species of flowering plant in the family Amaryllidaceae...",
+                                citation: "https://en.wikipedia.org/wiki/Leucojum_vernum",
+                                license_name: "CC BY-SA 3.0",
+                                license_url: "https://creativecommons.org/licenses/by-sa/3.0/"
+                            },
+                            image: {
+                                value: "https://plant-id.ams3.cdn.digitaloceanspaces.com/knowledge_base/wikidata/d60/d603f30aac9292c673126a720eb7a48e01a9210e.jpg"
+                            }
+                        }
+                    }
                 ]
             };
 
-            // 3. Fetch-Request senden
-            fetch('https://api.plant.id/v2/identify', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(payload)
-            })
-                .then(response => response.json())
-                .then(result => {
-                    console.log('Plant ID Result:', result);
+            if (USE_MOCK_DATA) {
+                console.log("⚠️ MOCK-DATA active – skipping real API");
 
+                setTimeout(() => {
                     this.dispatchEvent(new CustomEvent('identificationComplete', {
                         bubbles: true,
                         detail: {
                             photoData: this.savedPhoto,
-                            scanResult: result
+                            scanResult: { suggestions: MOCK_RESULT.suggestions }
                         }
                     }));
-
-                })
-                .catch(error => {
-                    console.error('Plant ID Error:', error);
-                });
+                }, 1000);
+            }
+///////////////////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////////////////
         } else {
             this.clearPhoto(canvas, photo, width, height);
         }

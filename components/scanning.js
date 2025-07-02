@@ -21,6 +21,7 @@ export default class ScanningComponent extends Plantikon_Component {
             this.state.photoData = e.detail.photoData;
             this.state.scanResult = e.detail.scanResult;
             this.state.step = 'result';
+            this.state.prev = 'photo';
             this.render();
 
             // Gib dem DOM Zeit, <result-plant> zu rendern
@@ -77,7 +78,6 @@ export default class ScanningComponent extends Plantikon_Component {
             //case 'confirm': return `<step-confirm photo="${this.state.photoData}"></step-confirm>`;
             //case 'loading': return `<step-loading></step-loading>`;
             case 'result':
-                this.state.prev = 'photo';
                 return `<result-plant photo="${this.state.photoData}"></result-plant>`;
             case 'nickname':
                 this.state.prev = 'result'
