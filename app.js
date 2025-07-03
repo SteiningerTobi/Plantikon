@@ -3,10 +3,10 @@ import myPlantikon from "./classes/MyPlantikon.js";
 import Plant from "./classes/Plant.js";
 
 const tplants = [
-    new Plant(null, 'Bromelia', 'Jimmy', 'bromelia.jpg', 'cactus', '2023-06-20', 'high', '1/week'),
-    new Plant(null, 'Monstera', 'Liselotte', 'monstera.jpg', 'tropical', '2023-06-18', 'medium', '2/week'),
-    new Plant(null, 'Cactus', 'Mein kleiner grüner Kaktus', 'cactus.jpg', 'desert', '2023-06-01', 'high', '1/month'),
-    new Plant(null, 'Orchidee', 'Sarah', 'orchid.jpg', 'epiphyte', '2023-06-19', 'medium', '1/week')
+    new Plant(null, 'Bromelia', 'Jimmy', 'bromelia.jpg', 'cactus', '2023-06-20', 'high', '7'),
+    new Plant(null, 'Monstera', 'Liselotte', 'monstera.jpg', 'tropical', '2023-06-18', 'medium', '4'),
+    new Plant(null, 'Cactus', 'Mein kleiner grüner Kaktus', 'cactus.jpg', 'desert', '2023-06-01', 'high', '20'),
+    new Plant(null, 'Orchidee', 'Sarah', 'orchid.jpg', 'epiphyte', '2023-06-19', 'medium', '7')
 ];
 
 

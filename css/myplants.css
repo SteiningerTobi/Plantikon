@@ -124,9 +124,9 @@ h1 {
     color: var(--logo-color);
 }
 
-.spec-value {
-    flex: 1;
-}
+/*.spec-value {*/
+/*    flex: 1;*/
+/*}*/
 
 .edit-input {
     width: 100%;
@@ -190,9 +190,10 @@ h1 {
     color: #0E6838FF;
 }
 
-.spec-value {
-    flex: 1;
-}
+
+/*.spec-value {*/
+/*    flex: 1;*/
+/*}*/
 
 .watering-section {
     margin-top: 20px;
