@@ -33,12 +33,20 @@ export default class Info_Step extends Plantikon_Component {
                         <input class="inputfield" type="text" id="ftype" name="ftype" placeholder="z.B. cactus"><br><br>
                     </div>
                     <div>
-                        <label for="fwater">Please enter how often the plant needs to be watered: </label>
-                        <input class="inputfield" type="text" id="fwater" name="fwater" placeholder="z.B. 1/week"><br><br>
+                        <label for="fwater">Please enter the number of days between watering: </label>
+                        <input class="inputfield" min="1" max="unset" type="number" id="fwater" name="fwater" 
+                        placeholder="days between watering"><br><br>
                     </div>
                     <div>
                         <label for="flight">Please enter how bright the place where the plant stands should be: </label>
-                        <input class="inputfield" type="text" id="flight" name="flight" placeholder="z.B. full sun"><br><br>
+<!--                        <input class="inputfield" type="number" id="flight" name="flight" placeholder="z.B. full sun"><br><br>-->
+                        <select class="inputfield" id="flight" name="flight">
+                            <option value="">-- Please select --</option>
+                            <option value="low">Low light</option>
+                            <option value="medium">Medium light</option>
+                            <option value="bright">Bright light</option>
+                            <option value="full sun">Full sun</option>
+                        </select><br><br>
                     </div>
                     <div>
                         <button class="upload-btn Obutton" id="uploadButton">Bild hochladen</button>
