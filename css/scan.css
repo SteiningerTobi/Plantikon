@@ -31,7 +31,7 @@
 
 .icon {
     font-size: 80px;
-    background-color: #ffffff;
+    background-color: var(--bg-color-body);
     border: none;
     border-radius: 10px;
 }
@@ -42,13 +42,13 @@
 
 .iconfont {
     font-size: 25px;
-    color: #7e9e65;
+    color: var(--bg-color-footer);
     margin-block-start: 0;
     margin-block-end: 0;
 }
 
 .green_icons {
-    color: #7e9e65;
+    color: var(--bg-color-footer);
 }
 
 .note {
@@ -65,30 +65,21 @@
 }
 
 .Obutton {
-    color: #7e9e65;
-    border: 2px solid #7e9e65;
-    background-color: white;
+    color: var(--bg-color-footer);
+    border: 2px solid var(--bg-color-footer);
+    background-color: var(--bg-color-body);
     padding: 10px 70px 10px 70px;
     font-size: 16px;
 }
 
 .Obutton:hover {
-    background-color: #FDFF6F;
+    background-color: var(--active-color);
 }
 
 .inputfield {
     border-radius: 8px;
     padding: 5px;
 }
-
-.information {
-    font-size: 16px;
-}
-
-.further_info {
-    font-size: 14px;
-}
-
 
 .inputfield {
     display: flex;
@@ -116,4 +107,8 @@
     margin-top: 10px;
     max-width: 300px;
 
+}
+
+.next-btn {
+    margin-top: 30px;
 }
