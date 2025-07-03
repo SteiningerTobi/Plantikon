@@ -5,7 +5,7 @@ export default class Plant{
         this.nickname = nickname || name || 'myPlant';
         this.image = image || '';
         this.type = type || 'type unknown';
-        this.lastWater = lastWater ? new Date(lastWater) : null;
+        this.lastWater = lastWater ? new Date(lastWater) : new Date();
         this.light = light || null;
         this.watering = watering || null;
     }
