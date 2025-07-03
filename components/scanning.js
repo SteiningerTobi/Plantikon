@@ -6,6 +6,8 @@ import './ScanningStep-Components/Intro_Step.js';
 import './ScanningStep-Components/inputInfo.js';
 import './ScanningStep-Components/photo.js';
 import './ScanningStep-Components/PlantNickname.js'
+import './ScanningStep-Components/outro.js'
+
 
 export default class ScanningComponent extends Plantikon_Component {
     constructor() {
@@ -41,25 +43,19 @@ export default class ScanningComponent extends Plantikon_Component {
             const plant = e.detail.plant;
             console.log("Neues Plant-Objekt:", e.detail.plant);
 
-
-            // Speichern im globalen Singleton
             if (window.plantikon) {
                 window.plantikon.addPlant(plant);
             }
+            console.log(window.plantikon.plants);
 
-            console.log(window.plantikon.plants)
-
-
-            this.state.step = 'intro';
+            this.state.step = 'outro';
             this.state.prev = '';
             this.state.scanResult = null;
             this.state.inputData = null;
             this.state.nickname = '';
             this.state.photoData = null;
             this.render();
-            alert("Pflanze hinzugefügt")
         });
-
 
 
         // this.addEventListener('identificationConfirm', (e) => {
@@ -111,6 +107,15 @@ export default class ScanningComponent extends Plantikon_Component {
             this.state.step = 'nickname';
             this.render();
         });
+
+        this.addEventListener("goIntro", () => {
+            this.state.step = 'intro';
+            this.render();
+        });
+
+        this.addEventListener("goMyPlants", () => {
+            location.hash = '#/plants';
+        });
     }
 
     template() {
@@ -138,6 +143,8 @@ export default class ScanningComponent extends Plantikon_Component {
             case 'addedPlant':
                 this.state.prev = 'intro';
                 return `<added-plant-overview photo="${this.state.photoData}"></added-plant-overview>`;
+            case 'outro':
+                return `<outro-step></outro-step>`;
             default:
                 location.hash = '#/404';
         }
