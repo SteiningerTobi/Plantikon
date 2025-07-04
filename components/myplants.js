@@ -73,9 +73,9 @@ export default class MyPlantsComponent extends Plantikon_Component {
         const today = new Date().toISOString().split('T')[0];
         this.selectedPlant.lastWatered = today;
 
-        const plantIndex = this.plants.findIndex(p => p.name === this.selectedPlant.name);
+        const plantIndex = window.plantikon.plants.findIndex(p => p.name === this.selectedPlant.name);
         if (plantIndex !== -1) {
-            this.plants[plantIndex].lastWatered = today;
+            window.plantikon.plants[plantIndex].lastWatered = today;
         }
 
         this.render();
@@ -96,9 +96,9 @@ export default class MyPlantsComponent extends Plantikon_Component {
             this.selectedPlant[field] = input.value;
         });
 
-        const plantIndex = this.plants.findIndex(p => p.name === this.selectedPlant.name);
+        const plantIndex = window.plantikon.plants.findIndex(p => p.name === this.selectedPlant.name);
         if (plantIndex !== -1) {
-            this.plants[plantIndex] = {...this.selectedPlant};
+            window.plantikon.plants[plantIndex] = {...this.selectedPlant};
         }
 
         this.isEditing = false;
@@ -140,9 +140,9 @@ export default class MyPlantsComponent extends Plantikon_Component {
             <h1>My Plants :)</h1>
             
             <div class="plants-grid">
-                ${this.plants.map(plant => `
+                ${window.plantikon.plants.map(plant => `
                     <div class="plant-card" data-plant='${JSON.stringify(plant)}'>
-                        <img src="img/${plant.image}" alt="${plant.name}" class="plant-image">
+                    <img src="${plant.image.startsWith('data:') ? plant.image : 'img/' + plant.image}" alt="${plant.name}" class="plant-image">
                         <div class="plant-info">
                             <div class="plant-name">${plant.name}</div>
                             <div class="plant-nickname">${plant.nickname}</div>
@@ -177,7 +177,7 @@ export default class MyPlantsComponent extends Plantikon_Component {
             </button>
         </div>
         
-        <img src="img/${p.image}" alt="${p.name}" class="detail-image">
+        <img src="${p.image.startsWith('data:') ? p.image : 'img/' + p.image}" alt="${p.name}" class="detail-image">
         
         <div class="plant-specs">
             <div class="spec-row">
