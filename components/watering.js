@@ -8,10 +8,8 @@ export default class WateringComponent extends Plantikon_Component {
         this.text = 'Watering';
         this.currentDate = new Date();
         this.wateredToday = {
-            'Lady': false,
-            'Jim Jr.': false,
-            'Charlie': false,
-            'Bob': false
+            'Liselotte': false,
+            'Jimmy': false
         };
     }
 
