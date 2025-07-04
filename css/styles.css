@@ -18,6 +18,7 @@ body {
     font-family: var(--font) !important;
     background: #ffffff;
     margin: 0;
+    font-size: 15pt;
     padding: 0;
     color: #3e653c;
     display: flex;
