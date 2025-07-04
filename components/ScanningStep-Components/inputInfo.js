@@ -6,56 +6,55 @@ import Plant from "../../classes/Plant.js";
 export default class Info_Step extends Plantikon_Component {
     constructor() {
         super();
-        this.savedInput = null; // Hier speichern wir die Daten
     }
 
     template() {
         return /*html*/`
-                <button class="back-btn">
-                    <i class="bi bi-arrow-left"></i> Back
-                </button>
+            <button class="back-btn">
+                <i class="bi bi-arrow-left"></i> Back
+            </button>
+            
             <div class="header">
                 <h1 class="note">Plant Details</h1>
             </div>
             
             <div class="input felder">
-
-                <div>
-                    <div class="textinput">
+               <div class="textinput">
+                    <div>
                         <label for="fplant">Please enter the official name of the Plant: </label>
                         <input class="inputfield" type="text" id="fplant" name="fplant" placeholder="z.B. Monstera"><br><br>
                     </div>
-    
                     <div>
-                        <label for="fname">Please enter the nickname you want to gibe the Plant: </label>
+                        <label for="fname">Please enter the nickname you want to give the Plant: </label>
                         <input class="inputfield" type="text" id="fname" name="fname" placeholder="z.B. Ben"><br><br>
                     </div>
-    
                     <div>
                         <label for="ftype">Please enter the plant type: </label>
                         <input class="inputfield" type="text" id="ftype" name="ftype" placeholder="z.B. cactus"><br><br>
                     </div>
-                    
                     <div>
-                        <label for="fwater">Please enter how often the plant needs to be watered: </label>
-                        <input class="inputfield" type="text" id="fwater" name="fwater" placeholder="z.B. 1/week"><br><br>
+                        <label for="fwater">Please enter the number of days between watering: </label>
+                        <input class="inputfield" min="0" max="unset" type="number" id="fwater" name="fwater" 
+                        placeholder="days between watering"><br><br>
                     </div>
-    
                     <div>
                         <label for="flight">Please enter how bright the place where the plant stands should be: </label>
-                        <input class="inputfield" type="text" id="flight" name="flight" placeholder="z.B. full sun"><br><br>
+<!--                        <input class="inputfield" type="number" id="flight" name="flight" placeholder="z.B. full sun"><br><br>-->
+                        <select class="inputfield" id="flight" name="flight">
+                            <option value="low">Low light</option>
+                            <option value="medium">Medium light</option>
+                            <option value="high">Bright light</option>
+                        </select><br><br>
                     </div>
-    
                     <div>
-                        <button class="upload-btn" id="uploadButton">Bild hochladen</button>
+                        <button class="upload-btn Obutton" id="uploadButton">Bild hochladen</button>
                         <input type="file" id="fileInput" accept="image/*" style="display: none;" />
                         <div>
-                            <img id="preview" src="" alt="Vorschau" />
+                            <img id="preview" src="" alt="Preview" />
                         </div>
                     </div>
-                </div>
+              </div>
             </div>
-
 
             <div class="info">
                 <button class="Obutton next-btn">
@@ -67,9 +66,6 @@ export default class Info_Step extends Plantikon_Component {
 
     connectedCallback() {
         this.innerHTML = this.template();
-
-        const nameInput = this.querySelector("#fplant");
-        const nextButton = this.querySelector(".next-btn");
 
         this.querySelector(".back-btn").addEventListener("click", () => {
             this.dispatchEvent(new CustomEvent('goBack', { bubbles: true }));
@@ -94,13 +90,12 @@ export default class Info_Step extends Plantikon_Component {
             }
         });
 
-        nextButton.addEventListener("click", () => {
-            const nameValue = nameInput.value.trim();
+        this.querySelector(".next-btn").addEventListener("click", () => {
+            const nameValue = this.querySelector("#fplant").value.trim();
             const nicknameValue = this.querySelector("#fname").value.trim();
             const typeValue = this.querySelector("#ftype").value.trim();
             const waterValue = this.querySelector("#fwater").value.trim();
             const lightValue = this.querySelector("#flight").value.trim();
-            const fileInput = this.querySelector("#fileInput");
             const preview = this.querySelector("#preview");
 
             if (!nameValue) {
@@ -112,7 +107,7 @@ export default class Info_Step extends Plantikon_Component {
 
             let imageName = "default.jpg";
             if (preview && preview.src && preview.src.startsWith("data:")) {
-                imageName = "uploaded_image.jpg";
+                imageName = preview.src;
             }
 
             const newPlant = new Plant(
@@ -128,9 +123,11 @@ export default class Info_Step extends Plantikon_Component {
 
             console.log("New Plant object:", newPlant);
 
+            this.dispatchEvent(new CustomEvent("plantAdded", {
+                bubbles: true,
+                detail: { plant: newPlant }
+            }));
         });
-
-
     }
 }
 

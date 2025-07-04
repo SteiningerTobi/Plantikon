@@ -1,5 +1,6 @@
 export default class myPlantikon{
     constructor(plants, id) {
+
         this.plants = plants ?? [];
         this.id = id ?? crypto.randomUUID();
     }

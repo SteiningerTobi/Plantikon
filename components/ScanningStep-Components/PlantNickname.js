@@ -1,6 +1,7 @@
 'use strict';
 
 import Plantikon_Component from "../../core/plantikon_component.js";
+import Plant from "../../classes/Plant.js";
 
 export default class NicknamePlant extends Plantikon_Component {
     constructor() {
@@ -8,8 +9,51 @@ export default class NicknamePlant extends Plantikon_Component {
 
     }
 
+    connectedCallback() {
+        console.log("i am a nickname component")
+        this.innerHTML = this.template();
+
+        this.photo = this.getAttribute("photo");
+        this.result = JSON.parse(this.getAttribute("result") || "{}");
+
+        this.querySelector(".back-btn")?.addEventListener("click", () => {
+            this.dispatchEvent(new CustomEvent("goBack", { bubbles: true }));
+        });
+
+        this.querySelector(".next-btn")?.addEventListener("click", () => {
+            const input = this.querySelector("#fplant")?.value?.trim();
+            const nickname = input || "";
+
+            const plantSuggestion = this.result?.suggestions?.[0] || {};
+            const details = plantSuggestion.plant_details || {};
+
+            const name = plantSuggestion.plant_name || "Unknown";
+            const image = this.photo || "";
+            const type = details?.taxonomy?.genus || "type unknown";
+
+            const newPlant = new Plant(
+                null,        // id wird generiert
+                name,
+                nickname,
+                image,
+                type,
+                null,        // lastWater
+                null,        // light
+                null         // watering
+            );
+            console.log(newPlant);
+            console.log(window.plantikon.plants);
+
+            this.dispatchEvent(new CustomEvent("plantAdded", {
+                bubbles: true,
+                detail: { plant: newPlant }
+            }));
+        });
+    }
+
+
     template() {
-        return /*html*/`
+        return `
             <button class="back-btn">
                     <i class="bi bi-arrow-left"></i> Back
             </button>
@@ -32,11 +76,6 @@ export default class NicknamePlant extends Plantikon_Component {
                         </div>
                     </div>
                 </div>
-                
-
-            </div>
-            <div class="info">
-                <button class="Obutton next-btn">Skip</button> //not used yet
             </div>
             <div class="info">
                 <button class="Obutton next-btn">

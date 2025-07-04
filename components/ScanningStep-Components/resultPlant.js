@@ -10,6 +10,11 @@ export default class ResultPlant extends Plantikon_Component {
 
     set result(data) {
         this._result = data;
+        this.querySelector(".identificationConfirm").addEventListener("click", () => {
+            this.dispatchEvent(new CustomEvent('identificationConfirm', {
+                bubbles: true
+            }));
+        });
         this.renderResult();
     }
 
@@ -73,11 +78,6 @@ export default class ResultPlant extends Plantikon_Component {
             this.dispatchEvent(new CustomEvent('goBack', { bubbles: true }));
         });
 
-        this.querySelector(".identificationConfirm").addEventListener("click", () => {
-            this.dispatchEvent(new CustomEvent('identificationConfirm', {
-                bubbles: true
-            }));
-        });
     }
 }
 

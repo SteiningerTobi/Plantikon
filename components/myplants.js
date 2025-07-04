@@ -22,7 +22,7 @@ export default class MyPlantsComponent extends Plantikon_Component {
                 watering: '2/week',
                 light: 'medium',
                 image: 'monstera.jpg',
-                lastWatered: '2025-06-18'
+                lastWatered: '2023-06-18'
             },
             {
                 name: 'Cactus',
@@ -31,7 +31,7 @@ export default class MyPlantsComponent extends Plantikon_Component {
                 watering: '1/month',
                 light: 'high',
                 image: 'cactus.jpg',
-                lastWatered: '2025-06-01'
+                lastWatered: '2023-06-01'
             },
             {
                 name: 'Orchidee',
@@ -40,7 +40,7 @@ export default class MyPlantsComponent extends Plantikon_Component {
                 watering: '1/week',
                 light: 'medium',
                 image: 'orchid.jpg',
-                lastWatered: '2025-06-19'
+                lastWatered: '2023-06-19'
             }
         ];
         this.selectedPlant = null;

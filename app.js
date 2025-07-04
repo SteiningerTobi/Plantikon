@@ -1,4 +1,20 @@
 'use strict';
+import myPlantikon from "./classes/MyPlantikon.js";
+import Plant from "./classes/Plant.js";
+
+const tplants = [
+    new Plant(null, 'Bromelia', 'Jimmy', 'bromelia.jpg', 'cactus', '2023-06-20', 'high', '7'),
+    new Plant(null, 'Monstera', 'Liselotte', 'monstera.jpg', 'tropical', '2023-06-18', 'medium', '4'),
+    new Plant(null, 'Cactus', 'Mein kleiner grüner Kaktus', 'cactus.jpg', 'desert', '2023-06-01', 'high', '20'),
+    new Plant(null, 'Orchidee', 'Sarah', 'orchid.jpg', 'epiphyte', '2023-06-19', 'medium', '7')
+];
+
+
+window.plantikon = new myPlantikon();
+for (const plant of tplants){
+    window.plantikon.addPlant(plant);
+}
+
 import MyPlantsComponent from "/components/myplants.js";
 import WateringComponent from "/components/watering.js";
 import ScanningComponent from "/components/scanning.js";
@@ -6,7 +22,6 @@ import NotFoundComponent from "/components/notFound.js";
 
 import Plantikon_Router from '/core/plantikon_router.js';
 import Plantikon_Route from "/core/plantikon_route.js";
-import myPlantikon from "./classes/MyPlantikon.js";
 
 const myRouter = new Plantikon_Router({
     container: document.getElementById("plantikonJS"),
@@ -30,9 +45,6 @@ if ("serviceWorker" in navigator){
         )
         .catch( err=> {console.log("Service Worker registration failed: ", err);});
 }
-
-window.plantikon = new myPlantikon();
-
 
 /* In deiner app.js oder einer neuen router.js
 window.addEventListener('hashchange', handleRoute);
