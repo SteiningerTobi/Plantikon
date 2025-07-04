@@ -7,7 +7,7 @@ import './ScanningStep-Components/inputInfo.js';
 import './ScanningStep-Components/photo.js';
 import './ScanningStep-Components/PlantNickname.js'
 import './ScanningStep-Components/outro.js'
-import {savePlantToFirestore} from "../js/db";
+import {savePlantToFirebase} from "../js/db.js";
 
 
 export default class ScanningComponent extends Plantikon_Component {
@@ -48,7 +48,7 @@ export default class ScanningComponent extends Plantikon_Component {
                 window.plantikon.addPlant(plant);
             }
 
-            await savePlantToFirestore(plant.toJSON());
+            await savePlantToFirebase(plant.toJSON());
             console.log("Speichern fertig!");
 
             // Weiter mit UI

@@ -19,9 +19,9 @@ h1 {
 
 .plant-card {
     background: white;
-    border-radius: 10px;
+    /*border-radius: 10px;*/
     overflow: hidden;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    /*box-shadow: 0 2px 5px rgba(0,0,0,0.1);*/
     cursor: pointer;
     transition: transform 0.3s;
 }
@@ -39,7 +39,13 @@ h1 {
 }
 
 .plant-info {
-    padding: 15px;
+    padding-bottom: 15px;
+    padding-top: 7px !important;
+}
+
+.plant-names {
+    display: flex;
+    justify-content: start;
 }
 
 .plant-name {
@@ -72,12 +78,13 @@ h1 {
     color: #0E6838FF;
     font-size: 1.8rem;
     margin: 0;
+    text-align: start;
 }
 
 .nickname {
     font-style: italic;
     font-weight: normal;
-    font-size: 1rem;
+    font-size: 14pt;
     color: #666;
 }
 
@@ -97,19 +104,25 @@ h1 {
     font-size: 1.2rem;
     padding: 5px;
 }
+
+.delete-btn{
+font-size: 1.2rem;
+}
+
 .detail-image {
     width: 100%;
     height: 250px;
     object-fit: cover;
-    border-radius: 10px;
-    margin-bottom: 20px;
+    /*border-radius: 10px;*/
+    /*margin-bottom: 20px;*/
 }
 
 .plant-specs {
     background: white;
-    border-radius: 10px;
-    padding: 20px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    /*border-radius: 10px;*/
+    padding-top: 20px;
+    padding-bottom: 20px;
+    /*box-shadow: 0 2px 5px rgba(0,0,0,0.1);*/
 }
 
 .spec-row {
@@ -122,19 +135,26 @@ h1 {
     font-weight: bold;
     width: 120px;
     color: var(--logo-color);
+    flex: 1;
 }
 
 .spec-value {
+    text-align: end;
     flex: 1;
 }
 
 .edit-input {
-    width: 100%;
+    width: 80%;
     padding: 5px;
-    border: 1px solid #ddd;
-    border-radius: 4px;
+    text-align: end;
+    /*border: 1px solid #ddd;*/
+    /*border-radius: 4px;*/
     font-family: inherit;
-    font-size: inherit;
+    font-size: 1rem;
+    color: #666;
+    border: 1px solid #ddd;
+    /*border-radius: 4px;*/
+    background: #f9f9f9;
 }
 
 .watering-section {
@@ -145,9 +165,9 @@ h1 {
 
 
 .cancel-btn {
-    background: #f44336;
-    color: white;
-    border: none;
+    background: #ffffff;
+    color: #E9A795;
+    border: #E9A795 2px solid;
 }
 .save-btn{
     background: #0E6838;
@@ -156,8 +176,9 @@ h1 {
 }
 .action-buttons {
     display: flex;
+    flex-direction: column;
+    justify-content: end;
     gap: 10px;
-    margin-top: 20px;
 }
 
 .back-btn:hover {
@@ -168,14 +189,14 @@ h1 {
     width: 100%;
     height: 250px;
     object-fit: cover;
-    border-radius: 10px;
-    margin-bottom: 20px;
+    /*border-radius: 10px;*/
+    /*margin-bottom: 20px;*/
 }
 
 .plant-specs {
     background: white;
-    border-radius: 10px;
-    padding: 20px;
+    /*border-radius: 10px;*/
+    /*padding: 20px;*/
     /*box-shadow: 0 2px 5px rgba(0,0,0,0.1);*/
 }
 
@@ -204,13 +225,16 @@ h1 {
 .water-now-btn {
     background: #0E6838FF;
     color: white;
+    font-size: 1.2rem;
+    margin-left: auto;
+    margin-right: auto;
     border: none;
     padding: 8px 16px;
     cursor: pointer;
     display: flex;
     align-items: center;
     gap: 5px;
-    margin-top: 10px;
+    margin-top: 25px;
     transition: all 0.3s;
 }
 
@@ -223,9 +247,14 @@ h1 {
     font-weight: normal;
     font-size: 1rem;
     color: #666;
+    width: calc(100% - 10px);
     border: 1px solid #ddd;
-    border-radius: 4px;
-    padding: 2px 5px;
-    width: 80%;
+    /*border-radius: 4px;*/
+    padding: 5px;
     background: #f9f9f9;
+}
+
+.save-cancel-delete{
+    padding: 5px;
+    font-size: 1.2rem;
 }

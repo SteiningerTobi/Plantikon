@@ -62,7 +62,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-export async function savePlantToFirestore(plant) {
+export async function savePlantToFirebase(plant) {
     try {
         const docRef = await addDoc(collection(db, "plants"), plant);
         console.log("Pflanze gespeichert mit ID:", docRef.id);
@@ -72,7 +72,7 @@ export async function savePlantToFirestore(plant) {
 }
 
 
-export async function loadPlantsFromFirestore() {
+export async function loadPlantsFromFirebase() {
     const querySnapshot = await getDocs(collection(db, "plants"));
     const plants = [];
     querySnapshot.forEach((doc) => {
