@@ -21,7 +21,7 @@ h1 {
     background: white;
     /*border-radius: 10px;*/
     overflow: hidden;
-    /*box-shadow: 0 2px 5px rgba(0,0,0,0.1);*/
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
     cursor: pointer;
     transition: transform 0.3s;
 }
@@ -39,8 +39,10 @@ h1 {
 }
 
 .plant-info {
-    padding-bottom: 15px;
-    padding-top: 7px !important;
+    padding-bottom: 10px;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 10px !important;
 }
 
 .plant-names {
