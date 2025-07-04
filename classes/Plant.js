@@ -1,12 +1,18 @@
-
-export default class Plant{
+export default class Plant {
     constructor(id, name, nickname, image, type, lastWater, light, watering) {
         this.id = id || crypto.randomUUID();
         this.name = name || 'myPlant';
         this.nickname = nickname || name || 'myPlant';
         this.image = image || '';
         this.type = type || 'type unknown';
-        this.lastWater = lastWater ? new Date(lastWater) : new Date();
+
+        if (lastWater) {
+            const parsedDate = new Date(lastWater);
+            this.lastWater = isNaN(parsedDate.getTime()) ? new Date() : parsedDate;
+        } else {
+            this.lastWater = new Date();
+        }
+
         this.light = light || null;
         this.watering = watering || null;
     }
@@ -18,7 +24,7 @@ export default class Plant{
             nickname: this.nickname,
             image: this.image,
             type: this.type,
-            lastWater: this.lastWater ? this.lastWater.toISOString() : null,
+            lastWater: (this.lastWater && !isNaN(this.lastWater.getTime())) ? this.lastWater.toISOString() : null,
             light: this.light,
             watering: this.watering
         };

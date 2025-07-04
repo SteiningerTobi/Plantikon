@@ -47,7 +47,7 @@ export async function savePlantToFirestore(plant) {
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-app.js";
 import { getFirestore, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-firestore.js";
 
-import Plant from '../classes/plant.js';
+import Plant from '../classes/Plant.js';
 
 const firebaseConfig = {
     apiKey: "AIzaSyAHhVq2wbofMFT-uWunKSL1RY3-Q3psnjo",

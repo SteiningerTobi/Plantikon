@@ -1,6 +1,7 @@
 'use strict';
 import myPlantikon from "./classes/MyPlantikon.js";
 import Plant from "./classes/Plant.js";
+import { loadPlantsFromFirestore } from "./js/db.js";
 
 const tplants = [
     new Plant(null, 'Bromelia', 'Jimmy', 'bromelia.jpg', 'cactus', '2023-06-20', 'high', '7'),
@@ -10,10 +11,28 @@ const tplants = [
 ];
 
 
+
 window.plantikon = new myPlantikon();
 for (const plant of tplants){
     window.plantikon.addPlant(plant);
 }
+
+//gehört das hier ihn?????
+//Plants aus firestore datenbank load
+loadPlantsFromFirestore().then(firestorePlants => {
+    for (const plant of firestorePlants){
+        window.plantikon.addPlant(plant);
+    }
+
+    const container = document.getElementById("plantikonJS");
+    if (container) {
+        container.innerHTML = "";
+        myRouter.changeView();
+    }
+}).catch(err => {
+    console.error("Fehler beim Laden aus Firestore:", err);
+});
+
 
 import MyPlantsComponent from "/components/myplants.js";
 import WateringComponent from "/components/watering.js";
