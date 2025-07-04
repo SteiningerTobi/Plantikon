@@ -106,7 +106,7 @@ export default class MyPlantsComponent extends Plantikon_Component {
         console.log(this.plants);
         return `
                <section id="main_content" class="my-plants-gallery">
-            <h1>My Plants</h1>
+            <h1>My Plants :)</h1>
             
             <div class="plants-grid">
                 ${window.plantikon.plants.map(plant => `
