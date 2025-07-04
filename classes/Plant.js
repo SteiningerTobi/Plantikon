@@ -1,3 +1,4 @@
+
 export default class Plant{
     constructor(id, name, nickname, image, type, lastWater, light, watering) {
         this.id = id || crypto.randomUUID();

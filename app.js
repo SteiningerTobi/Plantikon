@@ -23,6 +23,7 @@ import NotFoundComponent from "/components/notFound.js";
 import Plantikon_Router from '/core/plantikon_router.js';
 import Plantikon_Route from "/core/plantikon_route.js";
 
+
 const myRouter = new Plantikon_Router({
     container: document.getElementById("plantikonJS"),
     routes: [

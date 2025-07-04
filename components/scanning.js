@@ -7,6 +7,7 @@ import './ScanningStep-Components/inputInfo.js';
 import './ScanningStep-Components/photo.js';
 import './ScanningStep-Components/PlantNickname.js'
 import './ScanningStep-Components/outro.js'
+import {savePlantToFirestore} from "../js/db";
 
 
 export default class ScanningComponent extends Plantikon_Component {
@@ -39,15 +40,18 @@ export default class ScanningComponent extends Plantikon_Component {
             }, 0);
         });
 
-        this.addEventListener("plantAdded", (e) => {
+        this.addEventListener("plantAdded", async (e) => {
             const plant = e.detail.plant;
-            console.log("Neues Plant-Objekt:", e.detail.plant);
+            console.log("Neues Plant-Objekt:", plant);
 
             if (window.plantikon) {
                 window.plantikon.addPlant(plant);
             }
-            console.log(window.plantikon.plants);
 
+            await savePlantToFirestore(plant.toJSON());
+            console.log("Speichern fertig!");
+
+            // Weiter mit UI
             this.state.step = 'outro';
             this.state.prev = '';
             this.state.scanResult = null;
@@ -56,6 +60,8 @@ export default class ScanningComponent extends Plantikon_Component {
             this.state.photoData = null;
             this.render();
         });
+
+
 
 
         // this.addEventListener('identificationConfirm', (e) => {
