@@ -76,6 +76,22 @@ export default class ScanningComponent extends Plantikon_Component {
 
     }
 
+    onRouteEnter() {
+        console.log(" :;")
+    }
+
+    onRouteLeave() {
+        console.log("Leaving ScanningComponent");
+        this.state = {
+             step: 'intro',
+        //     prev: '',
+        //     photoData: null,
+        //     scanResult: null,
+        //     inputData: null,
+        //     nickname: '',
+        };
+    }
+
     connectedCallback() {
         this.addEventListeners();
     }
@@ -93,7 +109,7 @@ export default class ScanningComponent extends Plantikon_Component {
         });
 
         this.addEventListener('goBack', () => {
-            this.state.step = this.state.prev;
+            this.state.step = 'intro';
             this.render();
         });
 
@@ -119,6 +135,13 @@ export default class ScanningComponent extends Plantikon_Component {
     }
 
     template() {
+        if (this.state.prev === 'photo') {
+            const photoComp = this.querySelector('photo-component');
+            if (photoComp?.stopCamera) {
+                photoComp.stopCamera();
+            }
+        }
+
         switch (this.state.step) {
             case 'intro':
                 this.state.prev = '';

@@ -84,6 +84,13 @@ export default class PhotoComponent extends Plantikon_Component {
             this.stopCamera();
             this.dispatchEvent(new CustomEvent('goBack', { bubbles: true }));
         });
+
+        this.querySelectorAll(".nav-link").forEach(el => {
+            el.addEventListener("click", () => {
+                this.stopCamera();
+            });
+        });
+
     }
 
     clearPhoto(canvas, photo, width, height) {
@@ -216,9 +223,7 @@ export default class PhotoComponent extends Plantikon_Component {
     }
 
     stopCamera() {
-        if (this.stream) {
-            this.stream.getTracks().forEach(track => track.stop());
-        }
+        this.stream.getTracks().forEach(track => track.stop());
     }
 }
 
