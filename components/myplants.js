@@ -5,11 +5,44 @@ import Plantikon_Component from "../core/plantikon_component.js";
 export default class MyPlantsComponent extends Plantikon_Component {
     constructor() {
         super();
-
-        // for (const plant of this.plants) {
-        //     window.plantikon.addPlant(plant);
-        // }
-
+        this.plants = [
+            {
+                name: 'Bromelia',
+                nickname: 'Jimmy',
+                type: 'cactus',
+                watering: '1/week',
+                light: 'high',
+                image: 'bromelia.jpg',
+                lastWatered: '2023-06-20'
+            },
+            {
+                name: 'Monstera',
+                nickname: 'Liselotte',
+                type: 'tropical',
+                watering: '2/week',
+                light: 'medium',
+                image: 'monstera.jpg',
+                lastWatered: '2023-06-18'
+            },
+            {
+                name: 'Cactus',
+                nickname: 'Mein kleiner grüner Kaktus',
+                type: 'desert',
+                watering: '1/month',
+                light: 'high',
+                image: 'cactus.jpg',
+                lastWatered: '2023-06-01'
+            },
+            {
+                name: 'Orchidee',
+                nickname: 'Sarah',
+                type: 'epiphyte',
+                watering: '1/week',
+                light: 'medium',
+                image: 'orchid.jpg',
+                lastWatered: '2023-06-19'
+            }
+        ];
         this.selectedPlant = null;
         this.isEditing = false;
     }
@@ -17,7 +50,6 @@ export default class MyPlantsComponent extends Plantikon_Component {
     connectedCallback() {
         super.connectedCallback();
         this.render();
-        console.log(window.plantikon.plants)
         this.setupEventListeners();
     }
 
@@ -103,16 +135,14 @@ export default class MyPlantsComponent extends Plantikon_Component {
     }
 
     galleryTemplate() {
-        console.log(this.plants);
-        return `
+        return /*html*/`
                <section id="main_content" class="my-plants-gallery">
-            <h1>My Plants</h1>
+            <h1>My Plants :)</h1>
             
             <div class="plants-grid">
-                ${window.plantikon.plants.map(plant => `
+                ${this.plants.map(plant => `
                     <div class="plant-card" data-plant='${JSON.stringify(plant)}'>
-                        <img src="${plant.image.startsWith('data:') ? plant.image : 
-                            'img/' + plant.image}" alt="${plant.name}" class="plant-image">
+                        <img src="img/${plant.image}" alt="${plant.name}" class="plant-image">
                         <div class="plant-info">
                             <div class="plant-name">${plant.name}</div>
                             <div class="plant-nickname">${plant.nickname}</div>
@@ -147,8 +177,7 @@ export default class MyPlantsComponent extends Plantikon_Component {
             </button>
         </div>
         
-        <img src="${p.image.startsWith('data:') ? p.image : 'img/' + p.image}" 
-            alt="${p.name}" class="detail-image">
+        <img src="img/${p.image}" alt="${p.name}" class="detail-image">
         
         <div class="plant-specs">
             <div class="spec-row">
@@ -164,8 +193,8 @@ export default class MyPlantsComponent extends Plantikon_Component {
                 <span class="spec-label">Watering:</span>
                 <span class="spec-value">
                     ${this.isEditing ?
-            `<input class="edit-input" type="number" min="0" value="${p.watering}" data-field="watering">` :
-            "every " + p.watering + " days"}
+            `<input class="edit-input" value="${p.watering}" data-field="watering">` :
+            p.watering}
                 </span>
             </div>
             
@@ -173,11 +202,7 @@ export default class MyPlantsComponent extends Plantikon_Component {
                 <span class="spec-label">Light:</span>
                 <span class="spec-value">
                     ${this.isEditing ?
-            `<select class="edit-input" id="editLightLevel" data-field="light">
-               <option value="low" ${p.light === 'low' ? 'selected' : ''}>Low light</option>
-               <option value="medium" ${p.light === 'medium' ? 'selected' : ''}>Medium light</option>
-               <option value="high" ${p.light === 'high' ? 'selected' : ''}>Bright light</option>
-            </select>` :
+            `<input class="edit-input" value="${p.light}" data-field="light">` :
             p.light}
                 </span>
             </div>
