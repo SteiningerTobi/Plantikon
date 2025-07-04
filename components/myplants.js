@@ -6,42 +6,6 @@ export default class MyPlantsComponent extends Plantikon_Component {
     constructor() {
         super();
         this.plants = [
-            {
-                name: 'Bromelia',
-                nickname: 'Jimmy',
-                type: 'cactus',
-                watering: '1/week',
-                light: 'high',
-                image: 'bromelia.jpg',
-                lastWatered: '2023-06-20'
-            },
-            {
-                name: 'Monstera',
-                nickname: 'Liselotte',
-                type: 'tropical',
-                watering: '2/week',
-                light: 'medium',
-                image: 'monstera.jpg',
-                lastWatered: '2023-06-18'
-            },
-            {
-                name: 'Cactus',
-                nickname: 'Mein kleiner grüner Kaktus',
-                type: 'desert',
-                watering: '1/month',
-                light: 'high',
-                image: 'cactus.jpg',
-                lastWatered: '2023-06-01'
-            },
-            {
-                name: 'Orchidee',
-                nickname: 'Sarah',
-                type: 'epiphyte',
-                watering: '1/week',
-                light: 'medium',
-                image: 'orchid.jpg',
-                lastWatered: '2023-06-19'
-            }
         ];
         this.selectedPlant = null;
         this.isEditing = false;
