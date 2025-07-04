@@ -5,68 +5,93 @@ import Plantikon_Component from "../core/plantikon_component.js";
 export default class WateringComponent extends Plantikon_Component {
     constructor() {
         super();
-        this.text = 'Watering Schedule';
-        this.days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        this.text = 'Watering';
         this.currentDate = new Date();
-        this.wateringDays = {
-            'Bromelia': [1, 3], // Montag, Mittwoch
-            'Monstera': [2, 5],  // Dienstag, Freitag
-            'Cactus': [0],       // Sonntag
-            'Orchidee': [1, 4]   // Montag, Donnerstag
+        this.wateredToday = {
+            'Liselotte': false,
+            'Jimmy': false
         };
+    }
+
+    getWateringStatus(lastWatered) {
+        const [day, month] = lastWatered.split('.');
+        const lastDate = new Date(this.currentDate.getFullYear(), month - 1, day);
+        const diffDays = Math.floor((this.currentDate - lastDate) / (1000 * 60 * 60 * 24));
+
+        // Für "overdue" immer rot, für "Water today" immer grün
+        return 'good'; // Wir überschreiben die Logik für diese spezielle Anforderung
+    }
+
+    waterPlant(plantName) {
+        this.wateredToday[plantName] = true;
+        this.render();
+        this.setupEventListeners();
+    }
+
+    setupEventListeners() {
+        document.querySelectorAll('.water-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const plantName = e.target.dataset.plant;
+                this.waterPlant(plantName);
+            });
+        });
     }
 
     template() {
         return /*html*/`
-        
         <section id="main_content" class="watering-container">
             <h1>${this.text}</h1>
-            <p>Keep track of your plants' watering needs</p>
             
-            <div class="calendar">
-                ${this.days.map((day, index) => `
-                    <div class="day-header">${day}</div>
-                    <div class="day-cell ${this.isToday(index) ? 'today' : ''} ${this.isWateringDay(index) ? 'watering-day' : ''}">
-                        ${this.getPlantsForDay(index).map(plant => `
-                            <div class="plant-badge">${plant}</div>
-                        `).join('')}
-                    </div>
-                `).join('')}
+            <div class="overdue-section">
+                <h2>overdue</h2>
+                <ul>
+                    <li class="status-overdue">
+                        <div class="status-indicator"></div>
+                        <div class="plant-info">
+                            Sarah (Orchidee)<br>
+                            <span class="due-date">due since: 30.6</span>
+                        </div>
+                    </li>
+                    <li class="status-overdue">
+                        <div class="status-indicator"></div>
+                        <div class="plant-info">
+                            Mein kleiner grüner Kaktus (Cactus)<br>
+                            <span class="due-date">due since: 27.6</span>
+                        </div>
+                    </li>
+                </ul>
             </div>
             
-            <div class="current-day-view">
-                <h3>Today's Watering</h3>
-                <div class="mobile-day today">
-                    ${this.getPlantsForDay(this.currentDate.getDay()).length > 0 ?
-            this.getPlantsForDay(this.currentDate.getDay()).map(plant => `
-                            <div class="plant-badge">${plant}</div>
-                        `).join('') :
-            '<p>No plants to water today</p>'}
-                </div>
+            <div class="today-section">
+                <h2>Water today</h2>
+                <ul>
+                    <li class="status-today ${this.wateredToday['Jim Jr.'] ? 'watered' : ''}">
+                        <div class="status-indicator"></div>
+                        <div class="plant-info">
+                            Liselotte (Monstera)<br>
+                            <span class="last-watered">last watered: 12.6</span>
+                        </div>
+                        <button class="water-btn" data-plant="Jim Jr.">
+                            <i class="bi bi-droplet"></i> Water
+                        </button>
+                    </li>
+                    <li class="status-today ${this.wateredToday['Charlie'] ? 'watered' : ''}">
+                        <div class="status-indicator"></div>
+                        <div class="plant-info">
+                            Jimmy (Bromelia)<br>
+                            <span class="last-watered">last watered: 17.6</span>
+                        </div>
+                        <button class="water-btn" data-plant="Charlie">
+                            <i class="bi bi-droplet"></i> Water
+                        </button>
+                    </li>
+                   
+                </ul>
             </div>
         </section>
         `;
     }
-
-    isToday(dayIndex) {
-        return dayIndex === this.currentDate.getDay();
-    }
-
-    isWateringDay(dayIndex) {
-        return Object.values(this.wateringDays).some(days => days.includes(dayIndex));
-    }
-
-    getPlantsForDay(dayIndex) {
-        return Object.entries(this.wateringDays)
-            .filter(([plant, days]) => days.includes(dayIndex))
-            .map(([plant]) => plant);
-    }
 }
 
 customElements.define('watering-component', WateringComponent);
-
-
-/*<div class="container">
-                <img src="logo.png" alt="loading" class="loading-animation"/>
-                <div class="loadingText">Loading<span class="dot-animation"></span></div>
-            </div>*/
