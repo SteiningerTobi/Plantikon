@@ -34,12 +34,10 @@ export default class Info_Step extends Plantikon_Component {
                     </div>
                     <div>
                         <label for="fwater">Please enter the number of days between watering: </label>
-                        <input class="inputfield" min="0" max="unset" type="number" id="fwater" name="fwater" 
-                        placeholder="days between watering"><br><br>
+                        <input class="inputfield" min="0" max="unset" type="number" id="fwater" name="fwater" placeholder="days between watering"><br><br>
                     </div>
                     <div>
                         <label for="flight">Please enter how bright the place where the plant stands should be: </label>
-<!--                        <input class="inputfield" type="number" id="flight" name="flight" placeholder="z.B. full sun"><br><br>-->
                         <select class="inputfield" id="flight" name="flight">
                             <option value="low">Low light</option>
                             <option value="medium">Medium light</option>
@@ -79,14 +77,12 @@ export default class Info_Step extends Plantikon_Component {
             fileInput.click();
         });
 
-        fileInput.addEventListener("change", () => {
+        fileInput.addEventListener("change", async () => {
             const file = fileInput.files[0];
             if (file) {
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    preview.src = e.target.result;
-                };
-                reader.readAsDataURL(file);
+                // Verkleinern & komprimieren
+                const resizedBase64 = await this.resizeImage(file, 300, 300, 0.7);
+                preview.src = resizedBase64;
             }
         });
 
@@ -127,6 +123,44 @@ export default class Info_Step extends Plantikon_Component {
                 bubbles: true,
                 detail: { plant: newPlant }
             }));
+        });
+    }
+
+    async resizeImage(file, maxWidth = 300, maxHeight = 300, quality = 0.7) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement("canvas");
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height) {
+                        if (width > maxWidth) {
+                            height = Math.round(height * (maxWidth / width));
+                            width = maxWidth;
+                        }
+                    } else {
+                        if (height > maxHeight) {
+                            width = Math.round(width * (maxHeight / height));
+                            height = maxHeight;
+                        }
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    const dataUrl = canvas.toDataURL("image/jpeg", quality);
+                    resolve(dataUrl);
+                };
+                img.onerror = reject;
+                img.src = e.target.result;
+            };
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
         });
     }
 }
