@@ -36,7 +36,7 @@ export default class MyPlantsComponent extends Plantikon_Component {
         this.setupEventListeners();
     }
 
-    waterPlant() {
+    async waterPlant() {
         if (!this.selectedPlant) return;
 
         const today = new Date().toISOString().split('T')[0];
@@ -46,6 +46,14 @@ export default class MyPlantsComponent extends Plantikon_Component {
         && this.selectedPlant.nickname === p.nickname);
         if (plantIndex !== -1) {
             window.plantikon.plants[plantIndex].updateLastWater(today);
+
+            // 🔥 Firebase-Update hinzufügen:
+            try {
+                await updatePlantInFirebase(window.plantikon.plants[plantIndex]);
+                console.log("Wasser-Datum erfolgreich in Firestore aktualisiert.");
+            } catch (error) {
+                console.error("Fehler beim Aktualisieren in Firestore:", error);
+            }
         }
 
         this.render();
