@@ -28,6 +28,8 @@ export default class ResultPlant extends Plantikon_Component {
         const desc = details?.wiki_description?.value || "No description available.";
         const common = details?.common_names?.join(', ') || "—";
         const genus = details?.structured_name?.genus || "—";
+        const water = details?.water || null
+        const light = details?.light || "Unknown"
 
         const resultBox = this.querySelector("#resultBox");
         if (!resultBox) return;

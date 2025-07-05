@@ -30,6 +30,9 @@ export default class NicknamePlant extends Plantikon_Component {
             const name = plantSuggestion.plant_name || "Unknown";
             const image = this.photo || "";
             const type = details?.taxonomy?.genus || "type unknown";
+            const water = details?.water || "Unknown"
+            const light = details?.light || "Unknown"
+            const lastWater = new Date();
 
             const newPlant = new Plant(
                 null,        // id wird generiert
@@ -37,9 +40,9 @@ export default class NicknamePlant extends Plantikon_Component {
                 nickname,
                 image,
                 type,
-                null,        // lastWater
-                null,        // light
-                null         // watering
+                lastWater,        // lastWater
+                light,        // light
+                water         // watering
             );
             console.log(newPlant);
             console.log(window.plantikon.plants);

@@ -196,7 +196,9 @@ export default class PhotoComponent extends Plantikon_Component {
                             },
                             image: {
                                 value: "https://plant-id.ams3.cdn.digitaloceanspaces.com/knowledge_base/wikidata/d60/d603f30aac9292c673126a720eb7a48e01a9210e.jpg"
-                            }
+                            },
+                            water: 14,
+                            light: "medium",
                         }
                     }
                 ]
