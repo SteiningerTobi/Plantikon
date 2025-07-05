@@ -12,6 +12,12 @@
     display: flex;
     justify-content: center;
     text-align: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.myPlantHeading{
+    margin-top: 0;
 }
 
 .leftside,
@@ -21,7 +27,10 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 5vw;
+    gap: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    padding-top: 10px;
+    padding-bottom: 10px;
 }
 
 .icon {
@@ -97,6 +106,10 @@
 /*#video {*/
 /*    margin-right: 10px;*/
 /*}*/
+
+.choice > * {
+    max-width: 200px;
+}
 
 .buttons {
     display: flex;
