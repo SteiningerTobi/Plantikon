@@ -1,8 +1,9 @@
 'use strict';
 
 import Plantikon_Component from "../core/plantikon_component.js";
-import { updatePlant } from "../js/db.js";
-import Plant from "../classes/plant.js";
+//import { updatePlant } from "../js/db.js";
+import Plant from "../classes/Plant.js";
+import {updatePlantInFirebase} from "../js/db.js";
 
 export default class MyPlantsComponent extends Plantikon_Component {
     constructor() {
@@ -72,12 +73,12 @@ export default class MyPlantsComponent extends Plantikon_Component {
         const plantIndex = window.plantikon.plants.findIndex(p => p.name === this.selectedPlant.name);
         if (plantIndex !== -1) {
             window.plantikon.plants[plantIndex] = Plant.fromJSON(this.selectedPlant);
-            await updatePlant(window.plantikon.plants[plantIndex]);
+            await updatePlantInFirebase(window.plantikon.plants[plantIndex]);
         }
 
 
         try {
-            await updatePlant(window.plantikon.plants[plantIndex]);
+            await updatePlantInFirebase(window.plantikon.plants[plantIndex]);
             console.log("Änderungen erfolgreich gespeichert!");
         } catch (error) {
             console.error("Fehler beim Speichern in Firestore:", error);
