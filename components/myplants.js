@@ -3,7 +3,7 @@
 import Plantikon_Component from "../core/plantikon_component.js";
 //import { updatePlant } from "../js/db.js";
 import Plant from "../classes/Plant.js";
-import {updatePlantInFirebase} from "../js/db.js";
+import {updatePlantInFirebase, deletePlantFromFirebase } from "../js/db.js";
 
 export default class MyPlantsComponent extends Plantikon_Component {
     constructor() {
@@ -130,7 +130,7 @@ export default class MyPlantsComponent extends Plantikon_Component {
         return this.galleryTemplate();
     }
 
-    deletePlant() {
+    async deletePlant() {
         if (!this.selectedPlant) return;
 
         if (confirm(`Möchten Sie "${this.selectedPlant.nickname}" wirklich löschen?`)) {
@@ -140,13 +140,19 @@ export default class MyPlantsComponent extends Plantikon_Component {
             );
 
             if (plantIndex !== -1) {
+                try {
+                    await deletePlantFromFirebase(window.plantikon.plants[plantIndex].id);
+                    console.log("Pflanze in Firestore gelöscht");
+                } catch (error) {
+                    console.error("Fehler beim Löschen aus Firestore:", error);
+                }
+
                 window.plantikon.plants.splice(plantIndex, 1);
                 this.closeDetails();
-
-                // Update global plants array if exists
             }
         }
     }
+
 
     galleryTemplate() {
         return /*html*/`

@@ -45,7 +45,7 @@ export async function savePlantToFirestore(plant) {
 
 // db.js
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-app.js";
-import { getFirestore, collection, addDoc, getDocs, setDoc, doc } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-firestore.js";
+import { getFirestore, collection, addDoc, getDocs, setDoc, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-firestore.js";
 
 import Plant from '../classes/Plant.js';
 
@@ -65,9 +65,9 @@ const db = getFirestore(app);
 export async function savePlantToFirebase(plant) {
     try {
         const docRef = await addDoc(collection(db, "plants"), plant);
-        console.log("Pflanze gespeichert mit ID:", docRef.id);
+        console.log("DB: Pflanze gespeichert mit ID:", docRef.id);
     } catch (e) {
-        console.error("Fehler beim Speichern in Firestore:", e);
+        console.error("DB: Fehler beim Speichern in Firestore:", e);
     }
 }
 
@@ -85,16 +85,30 @@ export async function loadPlantsFromFirebase() {
 
 export async function updatePlantInFirebase(plant) {
     if (!plant.id) {
-        console.error("Kein Plant-ID vorhanden – Update nicht möglich");
+        console.error("DB: Kein Plant-ID vorhanden – Update nicht möglich");
         return;
     }
 
     try {
         const docRef = doc(db, "plants", plant.id);
         await setDoc(docRef, plant.toJSON());
-        console.log("Pflanze aktualisiert in Firestore");
+        console.log("DB: Pflanze aktualisiert in Firestore");
     } catch (error) {
-        console.error("Fehler beim Aktualisieren:", error);
+        console.error("DB: Fehler beim Aktualisieren:", error);
     }
 }
 
+export async function deletePlantFromFirebase(plantId) {
+    if (!plantId) {
+        console.error("DB: Kein Plant-ID vorhanden – Löschen nicht möglich");
+        return;
+    }
+
+    try {
+        const docRef = doc(db, "plants", plantId);
+        await deleteDoc(docRef);
+        console.log("DB: Pflanze erfolgreich aus Firestore gelöscht");
+    } catch (error) {
+        console.error("DB: Fehler beim Löschen aus Firestore:", error);
+    }
+}
