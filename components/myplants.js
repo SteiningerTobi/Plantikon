@@ -1,6 +1,8 @@
 'use strict';
 
 import Plantikon_Component from "../core/plantikon_component.js";
+import { updatePlant } from "../js/db.js";
+import Plant from "../classes/plant.js";
 
 export default class MyPlantsComponent extends Plantikon_Component {
     constructor() {
@@ -52,7 +54,7 @@ export default class MyPlantsComponent extends Plantikon_Component {
         this.setupEventListeners();
     }
 
-    saveChanges() {
+    async saveChanges() {
         if (!this.selectedPlant) return;
 
         this.querySelectorAll('[data-field]').forEach(input => {
@@ -62,13 +64,24 @@ export default class MyPlantsComponent extends Plantikon_Component {
 
         const plantIndex = window.plantikon.plants.findIndex(p => p.name === this.selectedPlant.name);
         if (plantIndex !== -1) {
-            window.plantikon.plants[plantIndex] = {...this.selectedPlant};
+            window.plantikon.plants[plantIndex] = Plant.fromJSON(this.selectedPlant);
+            await updatePlant(window.plantikon.plants[plantIndex]);
+        }
+
+
+        try {
+            await updatePlant(window.plantikon.plants[plantIndex]);
+            console.log("Änderungen erfolgreich gespeichert!");
+        } catch (error) {
+            console.error("Fehler beim Speichern in Firestore:", error);
         }
 
         this.isEditing = false;
         this.render();
         this.setupEventListeners();
     }
+
+
 
     setupEventListeners() {
         if (!this.selectedPlant) {

@@ -45,7 +45,7 @@ export async function savePlantToFirestore(plant) {
 
 // db.js
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-app.js";
-import { getFirestore, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-firestore.js";
+import { getFirestore, collection, addDoc, getDocs, setDoc, doc } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-firestore.js";
 
 import Plant from '../classes/Plant.js';
 
@@ -81,5 +81,15 @@ export async function loadPlantsFromFirestore() {
         plants.push(Plant.fromJSON(data));
     });
     return plants;
+}
+
+export async function updatePlant(plant) {
+    try {
+        const docRef = doc(db, "plants", plant.id);
+        await setDoc(docRef, plant.toJSON());
+        console.log("Pflanze aktualisiert in Firestore");
+    } catch (error) {
+        console.error("Fehler beim Aktualisieren:", error);
+    }
 }
 
