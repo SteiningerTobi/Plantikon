@@ -101,7 +101,7 @@ export default class Info_Step extends Plantikon_Component {
 
             const today = new Date();
 
-            let imageName = "default.jpg";
+            let imageName = "../../img/cactus.png";
             if (preview && preview.src && preview.src.startsWith("data:")) {
                 imageName = preview.src;
             }

@@ -1,15 +1,21 @@
 import PhotoComponent from "./photo.js";
 
-export default class LoadingAnimation{
+export default class LoadingAnimation extends HTMLElement {
     constructor() {
+        super();
+    }
+
+    connectedCallback() {
+        this.innerHTML = this.template();
     }
 
     template(){
         return `
-        <div class="container"> <img src="../../logo.png" alt="loading" class="loading-animation"/>  
-            <div class="loadingText">Loading<span class="dot-animation"></span>
+            <div class="container">
+                <img src="../../logo.png" alt="loading" class="loading-animation"/>  
+                <div class="loadingText">Loading<span class="dot-animation"></span></div>
             </div>
-        </div>`;
+        `;
     }
 }
 

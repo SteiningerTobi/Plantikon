@@ -7,6 +7,7 @@ import './ScanningStep-Components/inputInfo.js';
 import './ScanningStep-Components/photo.js';
 import './ScanningStep-Components/PlantNickname.js'
 import './ScanningStep-Components/outro.js'
+import './ScanningStep-Components/loadingAnimation.js';
 import {savePlantToFirebase} from "../js/db.js";
 
 
@@ -25,19 +26,24 @@ export default class ScanningComponent extends Plantikon_Component {
             this.state.photoData = e.detail.photoData;
             this.state.scanResult = e.detail.scanResult;
             console.log(this.state.scanResult);
-            this.state.step = 'result';
-            this.state.prev = 'photo';
+
+            this.state.step = 'loading';
             this.render();
 
-            // Gib dem DOM Zeit, <result-plant> zu rendern
             setTimeout(() => {
-                const resultElement = this.querySelector('result-plant');
-                if (resultElement) {
-                    resultElement.result = this.state.scanResult;
-                } else {
-                    console.warn("result-plant not found after render.");
-                }
-            }, 0);
+                this.state.step = 'result';
+                this.state.prev = 'photo';
+                this.render();
+
+                setTimeout(() => {
+                    const resultElement = this.querySelector('result-plant');
+                    if (resultElement) {
+                        resultElement.result = this.state.scanResult;
+                    } else {
+                        console.warn("result-plant not found after render.");
+                    }
+                }, 0);
+            }, 2000);
         });
 
         this.addEventListener("plantAdded", async (e) => {
@@ -60,6 +66,7 @@ export default class ScanningComponent extends Plantikon_Component {
             this.state.photoData = null;
             this.render();
         });
+
 
 
 
@@ -159,7 +166,8 @@ export default class ScanningComponent extends Plantikon_Component {
                 this.state.prev = 'info';
                 return `<photo-component></photo-component>`;
             //case 'confirm': return `<step-confirm photo="${this.state.photoData}"></step-confirm>`;
-            //case 'loading': return `<step-loading></step-loading>`;
+            case 'loading':
+                return `<loading-animation></loading-animation>`;
             case 'result':
                 return `<result-plant photo="${this.state.photoData}"></result-plant>`;
             case 'nickname':

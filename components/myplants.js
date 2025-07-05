@@ -63,7 +63,7 @@ export default class MyPlantsComponent extends Plantikon_Component {
         this.querySelectorAll('[data-field]').forEach(input => {
             const field = input.dataset.field;
             if (field === 'lastWater') {
-                this.selectedPlant.updateLastWater(input.value); // ✅ Stelle sicher, es ist ein Date
+                this.selectedPlant.updateLastWater(input.value);
             } else {
                 this.selectedPlant[field] = input.value;
             }
