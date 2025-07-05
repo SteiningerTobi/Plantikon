@@ -202,12 +202,12 @@ export default class MyPlantsComponent extends Plantikon_Component {
                 <span class="spec-value">
                     ${this.isEditing ?
             `<input class="edit-input" value="${p.watering}" data-field="watering">` :
-            p.watering}
+            "every " + p.watering + " days"}
                 </span>
             </div>
             
             <div class="spec-row">
-                <span class="spec-label">Light:</span>
+                <span class="spec-label">Light level:</span>
                 <span class="spec-value">
                     ${this.isEditing ?
             `<input class="edit-input" value="${p.light}" data-field="light">` :
