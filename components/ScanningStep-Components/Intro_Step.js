@@ -17,13 +17,13 @@ export default class Intro_Step extends Plantikon_Component {
               <p id="quest">How do you want to add a new plant?</p>
             </div>
             <div class="choice">
-              <div class="leftside">
+              <div class="leftside left">
                 <button class="left icon">
                     <i class="bi green_icons bi-camera left"></i>
                 </i></button>
                 <p class="iconfont left">scan plant</p>
               </div>
-              <div class="rightside">
+              <div class="rightside right">
                 <button class="right icon">
                     <i class="bi green_icons bi-hand-index right"></i>
                 </button>
