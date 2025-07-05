@@ -30,7 +30,7 @@ export default class Plant {
         };
     }
 
-    updateLastWater(lastWater){
+    async updateLastWater(lastWater){
         const date = new Date(lastWater);
         this.lastWater = isNaN(date.getTime()) ? new Date() : date;
     }
