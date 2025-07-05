@@ -75,9 +75,9 @@ export async function savePlantToFirebase(plant) {
 export async function loadPlantsFromFirebase() {
     const querySnapshot = await getDocs(collection(db, "plants"));
     const plants = [];
-    querySnapshot.forEach((doc) => {
-        const data = doc.data();
-        // Plant-Objekt aus JSON erzeugen
+    querySnapshot.forEach((docSnap) => {
+        const data = docSnap.data();
+        data.id = docSnap.id;
         plants.push(Plant.fromJSON(data));
     });
     return plants;
