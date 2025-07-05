@@ -155,98 +155,99 @@ export default class MyPlantsComponent extends Plantikon_Component {
     plantDetailTemplate() {
         const p = this.selectedPlant;
         if (!p) return this.galleryTemplate();
+        console.log("DEBUG DATE", p.lastWater, this.formatDate(p.lastWater));
         return /*html*/`
-    <section id="main_content" class="plant-detail">
-        <!-- Back Button oben -->
-        <div style="margin-bottom: 20px;">
-            <button class="back-btn" style="background: none;
-             border: none; cursor: pointer;">
-                <i class="bi bi-arrow-left"></i> Back
-            </button>
-        </div>
-
-        <!-- Name und Bearbeiten-Button in einer Zeile -->
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-            <h1 class="detail-title">${p.name} 
-                ${this.isEditing ?
-            `<input class="nickname-input" value="${p.nickname}" data-field="nickname">` :
-            `</h1>
-            <div>
-                <button class="edit-btn" style="margin-right: 10px; background: none;
+        <section id="main_content" class="plant-detail">
+            <!-- Back Button oben -->
+            <div style="margin-bottom: 20px;">
+                <button class="back-btn" style="background: none;
                  border: none; cursor: pointer;">
-                    <i class="bi bi-pencil"></i>
-                </button>
-                <button class="delete-btn" style="background: none; border: none;
-                 cursor: pointer; color: #e74c3c; font-size: font-size: 1.2rem;">
-                    <i class="bi bi-trash"></i>
+                    <i class="bi bi-arrow-left"></i> Back
                 </button>
             </div>
-            <span style="width: 100%" class="nickname">"${p.nickname}"</span>`}
-        </div>
-        </div>
-        
-        <img src="${p.image.startsWith('data:') ? p.image : 'img/' + p.image}" alt="${p.name}" class="detail-image">
-        
-        <div class="plant-specs">
-            <div class="spec-row">
-                <span class="spec-label">Type:</span>
-                <span class="spec-value">
+    
+            <!-- Name und Bearbeiten-Button in einer Zeile -->
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h1 class="detail-title">${p.name} 
                     ${this.isEditing ?
-            `<input class="edit-input" value="${p.type}" data-field="type">` :
-            p.type}
-                </span>
+                `<input class="nickname-input" value="${p.nickname}" data-field="nickname">` :
+                `</h1>
+                <div>
+                    <button class="edit-btn" style="margin-right: 10px; background: none;
+                     border: none; cursor: pointer;">
+                        <i class="bi bi-pencil"></i>
+                    </button>
+                    <button class="delete-btn" style="background: none; border: none;
+                     cursor: pointer; color: #e74c3c; font-size: font-size: 1.2rem;">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
+                <span style="width: 100%" class="nickname">"${p.nickname}"</span>`}
+            </div>
             </div>
             
-            <div class="spec-row">
-                <span class="spec-label">Watering:</span>
-                <span class="spec-value">
-                    ${this.isEditing ?
-            `<input class="edit-input" value="${p.watering}" data-field="watering">` :
-            "every " + p.watering + " days"}
-                </span>
-            </div>
+            <img src="${p.image.startsWith('data:') ? p.image : 'img/' + p.image}" alt="${p.name}" class="detail-image">
             
-            <div class="spec-row">
-                <span class="spec-label">Light level:</span>
-                <span class="spec-value">
-                    ${this.isEditing ?
-            `<select class="edit-input" id="editLightLevel" data-field="light">
-               <option value="low" ${p.light === 'low' ? 'selected' : ''}>Low light</option>
-               <option value="medium" ${p.light === 'medium' ? 'selected' : ''}>Medium light</option>
-               <option value="high" ${p.light === 'high' ? 'selected' : ''}>Bright light</option>
-            </select>` :
-            p.light}
-                </span>
-            </div>
-            
-            <div class="watering-section">
+            <div class="plant-specs">
                 <div class="spec-row">
-                    <span class="spec-label">Last watered:</span>
+                    <span class="spec-label">Type:</span>
                     <span class="spec-value">
                         ${this.isEditing ?
-            `<input type="date" class="edit-input time-input" value="${p.lastWatered}" data-field="lastWatered">` :
-            `<span class="last-watered">${p.lastWatered}</span>`}
+                `<input class="edit-input" value="${p.type}" data-field="type">` :
+                p.type}
                     </span>
                 </div>
-                ${!this.isEditing ? `
-                <button class="water-now-btn">
-                    <i class="bi bi-droplet"></i> Water now
-                </button>
-                ` : ''}
+                
+                <div class="spec-row">
+                    <span class="spec-label">Watering:</span>
+                    <span class="spec-value">
+                        ${this.isEditing ?
+                `<input class="edit-input" value="${p.watering}" data-field="watering">` :
+                "every " + p.watering + " days"}
+                    </span>
+                </div>
+                
+                <div class="spec-row">
+                    <span class="spec-label">Light level:</span>
+                    <span class="spec-value">
+                        ${this.isEditing ?
+                `<select class="edit-input" id="editLightLevel" data-field="light">
+                   <option value="low" ${p.light === 'low' ? 'selected' : ''}>Low light</option>
+                   <option value="medium" ${p.light === 'medium' ? 'selected' : ''}>Medium light</option>
+                   <option value="high" ${p.light === 'high' ? 'selected' : ''}>Bright light</option>
+                </select>` :
+                p.light}
+                    </span>
+                </div>
+                
+                <div class="watering-section">
+                    <div class="spec-row">
+                        <span class="spec-label">Last watered:</span>
+                        <span class="spec-value">
+                            ${this.isEditing ?
+                `<input type="date" class="edit-input time-input" value="${this.formatDate(p.lastWater)}" data-field="lastWater">` :
+                `<span class="last-watered">${this.formatDate(p.lastWater)}</span>`}
+                        </span>
+                    </div>
+                    ${!this.isEditing ? `
+                    <button class="water-now-btn">
+                        <i class="bi bi-droplet"></i> Water now
+                    </button>
+                    ` : ''}
+                </div>
             </div>
-        </div>
-        
-        ${this.isEditing ? `
-        <div class="action-buttons">
-            <button class="save-btn save-cancel-delete">
-                <i class="bi bi-check"></i> Save
-            </button>
-            <button class="cancel-btn save-cancel-delete">
-                <i class="bi bi-x"></i> Cancel
-            </button>
-        </div>
-        ` : ''}
-    </section>
+            
+            ${this.isEditing ? `
+            <div class="action-buttons">
+                <button class="save-btn save-cancel-delete">
+                    <i class="bi bi-check"></i> Save
+                </button>
+                <button class="cancel-btn save-cancel-delete">
+                    <i class="bi bi-x"></i> Cancel
+                </button>
+            </div>
+            ` : ''}
+        </section>
     `;
     }
 
@@ -257,6 +258,15 @@ export default class MyPlantsComponent extends Plantikon_Component {
         const diffDays = diffTime / (1000 * 60 * 60 * 24);
         return diffDays < 2;
     }
+
+    formatDate(date) {
+        if (!date) return '';
+        const d = new Date(date);
+        if (isNaN(d)) return '';
+        return d.toISOString().split('T')[0];
+    }
+
+
 }
 
 customElements.define('myplants-component', MyPlantsComponent);
