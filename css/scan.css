@@ -20,8 +20,23 @@
     margin-top: 0;
 }
 
-.info-list{
+.cameraBtn {
+margin-top: 15px;
+}
 
+.noteInfo{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.output{
+    height: 0;
+}
+
+.noteInfo > * {
+    max-width: 500px;
 }
 
 .leftside,
@@ -107,9 +122,14 @@
     justify-content: center;
 }
 
-/*#video {*/
-/*    margin-right: 10px;*/
-/*}*/
+#video {
+    min-height: 50vh;
+    max-height: 50vh;
+}
+
+.camera{
+    background-color: black;
+}
 
 .choice > * {
     max-width: 200px;
