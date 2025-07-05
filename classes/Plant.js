@@ -13,7 +13,7 @@ export default class Plant {
             this.lastWater = new Date();
         }
 
-        this.light = light || null;
+        this.light = light || "medium";
         this.watering = watering || null;
     }
 

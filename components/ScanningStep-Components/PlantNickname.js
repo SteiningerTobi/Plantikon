@@ -6,11 +6,11 @@ import Plant from "../../classes/Plant.js";
 export default class NicknamePlant extends Plantikon_Component {
     constructor() {
         super();
-
+        this.result = null;
     }
 
     connectedCallback() {
-        console.log("i am a nickname component")
+        console.log("i am a nickname component" + this.result)
         this.innerHTML = this.template();
 
         this.photo = this.getAttribute("photo");
@@ -24,15 +24,9 @@ export default class NicknamePlant extends Plantikon_Component {
             const input = this.querySelector("#fplant")?.value?.trim();
             const nickname = input || "";
 
-            const plantSuggestion = this.result?.suggestions?.[0] || {};
-            const details = plantSuggestion.plant_details || {};
-
-            const name = plantSuggestion.plant_name || "Unknown";
-            const image = this.photo || "";
-            const type = details?.taxonomy?.genus || "type unknown";
-            const water = details?.water || "Unknown"
-            const light = details?.light || "Unknown"
-            const lastWater = new Date();
+            const name = this.result.plant_name || "Unknown";
+            const image = this.result.image || this.photo || "";
+            const type = this.result.genus || "type unknown";
 
             const newPlant = new Plant(
                 null,        // id wird generiert
@@ -40,9 +34,9 @@ export default class NicknamePlant extends Plantikon_Component {
                 nickname,
                 image,
                 type,
-                lastWater,        // lastWater
-                light,        // light
-                water         // watering
+                new Date(),        // lastWater
+                this.randomLight(),        // light
+                Math.floor(Math.random() * 15)         // watering
             );
             console.log(newPlant);
             console.log(window.plantikon.plants);
@@ -54,6 +48,17 @@ export default class NicknamePlant extends Plantikon_Component {
         });
     }
 
+    randomLight() {
+        const num = Math.floor(Math.random() * 3) + 1; // ergibt 1, 2 oder 3
+        switch (num) {
+            case 1:
+                return "low";
+            case 2:
+                return "medium";
+            case 3:
+                return "high";
+        }
+    }
 
     template() {
         return `
