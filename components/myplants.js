@@ -157,7 +157,7 @@ export default class MyPlantsComponent extends Plantikon_Component {
     galleryTemplate() {
         return /*html*/`
                <section id="main_content" class="my-plants-gallery">
-            <h1>My Plants :)</h1>
+            <h1 class="myPlantHeading">My Plants</h1>
             
             <div class="plants-grid">
                 ${window.plantikon.plants.map(plant => `

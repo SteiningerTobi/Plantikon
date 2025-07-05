@@ -17,8 +17,8 @@ export default class ImportantInfo extends Plantikon_Component {
             </div>
             <div class="info">
               <div>
-                Before taking the photo make sure:
-                <ul>
+                <strong>Before taking the photo make sure:</strong>
+                <ul class="info-list">
                   <li>Camera lens is clean</li>
                   <li>Plant is in the middle of the photo</li>
                   <li>No other plants are on the photo</li>
