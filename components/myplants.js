@@ -1,6 +1,7 @@
 'use strict';
 
 import Plantikon_Component from "../core/plantikon_component.js";
+import {updatePlantInFirebase} from "../js/db.js";
 
 export default class MyPlantsComponent extends Plantikon_Component {
     constructor() {
@@ -53,13 +54,13 @@ export default class MyPlantsComponent extends Plantikon_Component {
         this.setupEventListeners();
     }
 
-    saveChanges() {
+    async saveChanges() {
         if (!this.selectedPlant) return;
 
         this.querySelectorAll('[data-field]').forEach(input => {
             const field = input.dataset.field;
             if (field === 'lastWater') {
-                this.selectedPlant.updateLastWater(input.value); // ✅ Stelle sicher, es ist ein Date
+                this.selectedPlant[field] = input.value;
             } else {
                 this.selectedPlant[field] = input.value;
             }
@@ -68,11 +69,16 @@ export default class MyPlantsComponent extends Plantikon_Component {
         const plantIndex = window.plantikon.plants.findIndex(p =>
             p.name === this.selectedPlant.name && this.selectedPlant.nickname === p.nickname);
 
-        //
-        // // Update global plants array if exists
-        // if (window.plantikon) {
-        //     window.plantikon.plants = this.plants;
-        // }
+        if (plantIndex !== -1) {
+            window.plantikon.plants[plantIndex] = this.selectedPlant;
+
+            try {
+                await updatePlantInFirebase(this.selectedPlant); // ✅ Speichern in Firebase
+                console.log("Pflanze erfolgreich aktualisiert");
+            } catch (e) {
+                console.error("Fehler beim Aktualisieren in Firebase:", e);
+            }
+        }
 
         this.isEditing = false;
         this.render();
