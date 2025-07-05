@@ -93,3 +93,18 @@ export async function updatePlant(plant) {
     }
 }
 
+
+export async function updatePlantInFirebase(plant) {
+    if (!plant.id) {
+        console.error("Kein Plant-ID vorhanden – Update nicht möglich");
+        return;
+    }
+
+    try {
+        const docRef = doc(db, "plants", plant.id);
+        await setDoc(docRef, plant); // alternativ: plant.toJSON() falls du `.toJSON()` nutzt
+        console.log("Pflanze aktualisiert:", plant.id);
+    } catch (error) {
+        console.error("Fehler beim Aktualisieren der Pflanze:", error);
+    }
+}

@@ -1,6 +1,8 @@
 .errorImg {
     display: block;
     width: 50vw;
+    max-width: 300px;
+    max-height: auto;
     margin: auto auto 10pt auto;
     animation: floatDeadPlant 3s ease-in-out infinite;
 }

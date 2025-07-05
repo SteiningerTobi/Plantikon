@@ -13,7 +13,7 @@ export default class Plant {
             this.lastWater = new Date();
         }
 
-        this.light = light || null;
+        this.light = light || "medium";
         this.watering = watering || null;
     }
 
@@ -29,6 +29,12 @@ export default class Plant {
             watering: this.watering
         };
     }
+
+    updateLastWater(lastWater){
+        const date = new Date(lastWater);
+        this.lastWater = isNaN(date.getTime()) ? new Date() : date;
+    }
+
 
     static fromJSON(json) {
         return new Plant(

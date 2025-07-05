@@ -127,6 +127,57 @@ export default class PhotoComponent extends Plantikon_Component {
 
             // DAS IST DIE EIGENTLICHE FETCH LOGIK!, ANDERER BLOCK AuS DEV_GRÜNDEN
             // // 2. Request-Daten vorbereiten
+            const payload = {
+                api_key: "CqQ6n4PCyItrv5x48Ts7m0TEo1BXDY70kvZTvouwnnYMaRetuR",
+                images: [base64],
+                modifiers: ["crops_fast", "similar_images"],
+                plant_language: "en",
+                plant_details: [
+                    "common_names",
+                    "url",
+                    "name_authority",
+                    "wiki_description",
+                    "taxonomy",
+                    "synonyms"
+                ]
+            };
+
+            // 3. Fetch-Request senden
+            fetch('https://api.plant.id/v2/identify', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            })
+                .then(response => response.json())
+                .then(result => {
+                    console.log('Plant ID Result:', result);
+
+                    const plant = result?.suggestions?.[0];
+
+                    const cleanResult = {
+                        plant_name: plant.plant_name || "Unknown",
+                        common_names: plant.plant_details?.common_names || [],
+                        genus: plant.plant_details?.structured_name?.genus || "—"
+                        // ,description: plant.plant_details?.wiki_description?.value || ""
+                    };
+
+                    this.dispatchEvent(new CustomEvent('identificationComplete', {
+                        bubbles: true,
+                        detail: {
+                            photoData: this.savedPhoto,
+                            scanResult: cleanResult
+                        }
+                    }));
+
+                })
+                .catch(error => {
+                    console.error('Plant ID Error:', error);
+                });
+
+            //DAS IST DIE EIGENTLICHE FETCH LOGIK!, ANDERER BLOCK AuS DEV_GRÜNDEN
+            // 2. Request-Daten vorbereiten
             // const payload = {
             //     api_key: "CqQ6n4PCyItrv5x48Ts7m0TEo1BXDY70kvZTvouwnnYMaRetuR",
             //     images: [base64],
@@ -141,8 +192,10 @@ export default class PhotoComponent extends Plantikon_Component {
             //         "synonyms"
             //     ]
             // };
-            //
-            // // 3. Fetch-Request senden
+
+            // 3. Fetch-Request senden
+            // ... innerhalb takeAndSavePicture()
+
             // fetch('https://api.plant.id/v2/identify', {
             //     method: 'POST',
             //     headers: {
@@ -152,7 +205,27 @@ export default class PhotoComponent extends Plantikon_Component {
             // })
             //     .then(response => response.json())
             //     .then(result => {
-            //         console.log('Plant ID Result:', result);
+            //         console.log('🌱 Plant ID Result:', result);
+            //
+            //         const firstSuggestion = result?.suggestions?.[0];
+            //         if (!firstSuggestion) {
+            //             console.warn("⚠️ Keine gültige Pflanzen-Vorschläge vorhanden.");
+            //             return;
+            //         }
+            //
+            //         // // Falls plant_details fehlt, initialisieren
+            //         // if (!firstSuggestion.plant_details) {
+            //         //     firstSuggestion.plant_details = {};
+            //         // }
+            //         //
+            //         // // Dummywerte setzen, falls nicht vorhanden
+            //         // if (!firstSuggestion.plant_details.water) {
+            //         //     firstSuggestion.plant_details.water = Math.floor(Math.random() * 15); // int 0–14
+            //         // }
+            //         //
+            //         // if (!firstSuggestion.plant_details.light) {
+            //         //     firstSuggestion.plant_details.light = "medium";
+            //         // }
             //
             //         this.dispatchEvent(new CustomEvent('identificationComplete', {
             //             bubbles: true,
@@ -161,64 +234,80 @@ export default class PhotoComponent extends Plantikon_Component {
             //                 scanResult: result
             //             }
             //         }));
-            //
             //     })
             //     .catch(error => {
-            //         console.error('Plant ID Error:', error);
+            //         console.error('❌ Plant ID Error:', error);
             //     });
+
+
+
 //////////////////////////////////////////////////////////////////////////////////////////////////////
 //////////////////////////////////////////TESTING////////////////////////////////////////////////////
-            const USE_MOCK_DATA = true; // Für Entwicklung auf true setzen
-
-            const MOCK_RESULT = {
-                suggestions: [
-                    {
-                        id: "urn:lsid:ipni.org:names:65769-1",
-                        plant_name: "Leucojum vernum",
-                        plant_details: {
-                            common_names: ["Spring Snowflake"],
-                            taxonomy: {
-                                class: "Liliopsida",
-                                genus: "Leucojum",
-                                order: "Asparagales",
-                                family: "Amaryllidaceae",
-                                phylum: "Tracheophyta",
-                                kingdom: "Plantae"
-                            },
-                            structured_name:{
-                                genus: "Soletti Salzstange"
-                            },
-                            wiki_description: {
-                                value: "Leucojum vernum, called the spring snowflake, is a species of flowering plant in the family Amaryllidaceae...",
-                                citation: "https://en.wikipedia.org/wiki/Leucojum_vernum",
-                                license_name: "CC BY-SA 3.0",
-                                license_url: "https://creativecommons.org/licenses/by-sa/3.0/"
-                            },
-                            image: {
-                                value: "https://plant-id.ams3.cdn.digitaloceanspaces.com/knowledge_base/wikidata/d60/d603f30aac9292c673126a720eb7a48e01a9210e.jpg"
-                            }
-                        }
-                    }
-                ]
-            };
-
-            if (USE_MOCK_DATA) {
-                console.log("⚠️ MOCK-DATA active – skipping real API");
-
-                setTimeout(() => {
-                    this.dispatchEvent(new CustomEvent('identificationComplete', {
-                        bubbles: true,
-                        detail: {
-                            photoData: this.savedPhoto,
-                            scanResult: { suggestions: MOCK_RESULT.suggestions }
-                        }
-                    }));
-                }, 1000);
-            }
+//             const USE_MOCK_DATA = true; // Für Entwicklung auf true setzen
+//
+//             const MOCK_RESULT = {
+//                 suggestions: [
+//                     {
+//                         id: "urn:lsid:ipni.org:names:65769-1",
+//                         plant_name: "Leucojum vernum",
+//                         plant_details: {
+//                             common_names: ["Spring Snowflake"],
+//                             taxonomy: {
+//                                 class: "Liliopsida",
+//                                 genus: "Leucojum",
+//                                 order: "Asparagales",
+//                                 family: "Amaryllidaceae",
+//                                 phylum: "Tracheophyta",
+//                                 kingdom: "Plantae"
+//                             },
+//                             structured_name:{
+//                                 genus: "Soletti Salzstange"
+//                             },
+//                             wiki_description: {
+//                                 value: "Leucojum vernum, called the spring snowflake, is a species of flowering plant in the family Amaryllidaceae...",
+//                                 citation: "https://en.wikipedia.org/wiki/Leucojum_vernum",
+//                                 license_name: "CC BY-SA 3.0",
+//                                 license_url: "https://creativecommons.org/licenses/by-sa/3.0/"
+//                             },
+//                             image: {
+//                                 value: "https://plant-id.ams3.cdn.digitaloceanspaces.com/knowledge_base/wikidata/d60/d603f30aac9292c673126a720eb7a48e01a9210e.jpg"
+//                             },
+//                             water: 14,
+//                             light: "medium",
+//                         }
+//                     }
+//                 ]
+//             };
+//
+//             if (USE_MOCK_DATA) {
+//                 console.log("⚠️ MOCK-DATA active – skipping real API");
+//
+//                 setTimeout(() => {
+//                     this.dispatchEvent(new CustomEvent('identificationComplete', {
+//                         bubbles: true,
+//                         detail: {
+//                             photoData: this.savedPhoto,
+//                             scanResult: { suggestions: MOCK_RESULT.suggestions }
+//                         }
+//                     }));
+//                 }, 1000);
+//             }
 ///////////////////////////////////////////////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////////////////////////////////////
         } else {
             this.clearPhoto(canvas, photo, width, height);
+        }
+    }
+
+    randomLight() {
+        const num = Math.floor(Math.random() * 3) + 1; // ergibt 1, 2 oder 3
+        switch (num) {
+            case 1:
+                return "low";
+            case 2:
+                return "medium";
+            case 3:
+                return "high";
         }
     }
 

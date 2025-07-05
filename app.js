@@ -1,7 +1,7 @@
 'use strict';
 import myPlantikon from "./classes/MyPlantikon.js";
 import Plant from "./classes/Plant.js";
-import { loadPlantsFromFirestore } from "./js/db.js";
+import {loadPlantsFromFirebase} from "./js/db.js";
 
 const tplants = [
     new Plant(null, 'Bromelia', 'Jimmy', 'bromelia.jpg', 'cactus', '2023-06-20', 'high', '7'),
@@ -10,8 +10,6 @@ const tplants = [
     new Plant(null, 'Orchidee', 'Sarah', 'orchid.jpg', 'epiphyte', '2023-06-19', 'medium', '7')
 ];
 
-
-
 window.plantikon = new myPlantikon();
 for (const plant of tplants){
     window.plantikon.addPlant(plant);
@@ -19,8 +17,8 @@ for (const plant of tplants){
 
 //gehört das hier ihn?????
 //Plants aus firestore datenbank load
-loadPlantsFromFirestore().then(firestorePlants => {
-    for (const plant of firestorePlants){
+loadPlantsFromFirebase().then(firebasePlants => {
+    for (const plant of firebasePlants){
         window.plantikon.addPlant(plant);
     }
 
@@ -33,7 +31,6 @@ loadPlantsFromFirestore().then(firestorePlants => {
     console.error("Fehler beim Laden aus Firestore:", err);
 });
 
-
 import MyPlantsComponent from "/components/myplants.js";
 import WateringComponent from "/components/watering.js";
 import ScanningComponent from "/components/scanning.js";
@@ -41,7 +38,6 @@ import NotFoundComponent from "/components/notFound.js";
 
 import Plantikon_Router from '/core/plantikon_router.js';
 import Plantikon_Route from "/core/plantikon_route.js";
-
 
 const myRouter = new Plantikon_Router({
     container: document.getElementById("plantikonJS"),
