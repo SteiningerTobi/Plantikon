@@ -30,6 +30,12 @@ export default class Plant {
         };
     }
 
+    updateLastWater(lastWater){
+        const date = new Date(lastWater);
+        this.lastWater = isNaN(date.getTime()) ? new Date() : date;
+    }
+
+
     static fromJSON(json) {
         return new Plant(
             json.id,
