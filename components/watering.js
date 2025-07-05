@@ -7,86 +7,116 @@ export default class WateringComponent extends Plantikon_Component {
         super();
         this.text = 'Watering';
         this.currentDate = new Date();
-        this.wateredToday = {
-            'Liselotte': false,
-            'Jimmy': false
-        };
+        this.wateredPlants = [];
+        this.plantsWithUndo = new Set(); // Speichert alle Pflanzen mit sichtbarem Undo-Button
     }
 
-    getWateringStatus(lastWatered) {
-        const [day, month] = lastWatered.split('.');
-        const lastDate = new Date(this.currentDate.getFullYear(), month - 1, day);
-        const diffDays = Math.floor((this.currentDate - lastDate) / (1000 * 60 * 60 * 24));
-
-        // Für "overdue" immer rot, für "Water today" immer grün
-        return 'good'; // Wir überschreiben die Logik für diese spezielle Anforderung
+    connectedCallback() {
+        super.connectedCallback();
+        this.render();
+        this.setupEventListeners();
     }
 
-    waterPlant(plantName) {
-        this.wateredToday[plantName] = true;
+    waterPlant(plantId) {
+        if (!this.wateredPlants.includes(plantId)) {
+            this.wateredPlants.push(plantId);
+            this.plantsWithUndo.add(plantId); // Füge zur Undo-Liste hinzu
+            this.render();
+            this.setupEventListeners();
+        }
+    }
+
+    undoWatering(plantId) {
+        const index = this.wateredPlants.indexOf(plantId);
+        if (index > -1) {
+            this.wateredPlants.splice(index, 1);
+        }
+        this.plantsWithUndo.delete(plantId); // Entferne aus Undo-Liste
         this.render();
         this.setupEventListeners();
     }
 
     setupEventListeners() {
-        document.querySelectorAll('.water-btn').forEach(btn => {
+        // Water-Buttons
+        this.querySelectorAll('.water-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                const plantName = e.target.dataset.plant;
-                this.waterPlant(plantName);
+                const plantId = e.target.closest('button').dataset.plant;
+                this.waterPlant(plantId);
+            });
+        });
+
+        // Undo-Buttons
+        this.querySelectorAll('.undo-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const plantId = e.target.closest('button').dataset.plant;
+                this.undoWatering(plantId);
             });
         });
     }
 
     template() {
+        const plants = [
+            { id: 'sarah', name: 'Sarah (Orchidee)', info: 'due since: 30.6', isOverdue: true },
+            { id: 'kaktus', name: 'Mein kleiner grüner Kaktus (Cactus)', info: 'due since: 27.6', isOverdue: true },
+            { id: 'liselotte', name: 'Liselotte (Monstera)', info: 'last watered: 12.6', isOverdue: false },
+            { id: 'jimmy', name: 'Jimmy (Bromelia)', info: 'last watered: 17.6', isOverdue: false }
+        ];
+
         return /*html*/`
-        <section id="main_content" class="watering-container">
+        <section class="watering-container">
             <h1>${this.text}</h1>
             
             <div class="overdue-section">
                 <h2>overdue</h2>
                 <ul>
-                    <li class="status-overdue">
-                        <div class="status-indicator"></div>
-                        <div class="plant-info">
-                            Sarah (Orchidee)<br>
-                            <span class="due-date">due since: 30.6</span>
-                        </div>
-                    </li>
-                    <li class="status-overdue">
-                        <div class="status-indicator"></div>
-                        <div class="plant-info">
-                            Mein kleiner grüner Kaktus (Cactus)<br>
-                            <span class="due-date">due since: 27.6</span>
-                        </div>
-                    </li>
+                    ${plants
+            .filter(p => p.isOverdue)
+            .sort((a, b) => this.wateredPlants.includes(a.id) - this.wateredPlants.includes(b.id))
+            .map(p => `
+                        <li class="plant-item ${this.wateredPlants.includes(p.id) ? 'watered' : ''}">
+                            <div class="status-indicator overdue"></div>
+                            <div class="plant-info">
+                                ${p.name}<br>
+                                <span class="due-date">${p.info}</span>
+                            </div>
+                            ${!this.wateredPlants.includes(p.id) ? `
+                            <button class="water-btn" data-plant="${p.id}">
+                                <i class="bi bi-droplet"></i> Water
+                            </button>` :
+                this.plantsWithUndo.has(p.id) ? `
+                            <button class="undo-btn" data-plant="${p.id}">
+                                <i class="bi bi-arrow-counterclockwise"></i> Undo
+                            </button>` : ''}
+                        </li>
+                    `).join('')}
                 </ul>
             </div>
             
             <div class="today-section">
                 <h2>Water today</h2>
                 <ul>
-                    <li class="status-today ${this.wateredToday['Jim Jr.'] ? 'watered' : ''}">
-                        <div class="status-indicator"></div>
-                        <div class="plant-info">
-                            Liselotte (Monstera)<br>
-                            <span class="last-watered">last watered: 12.6</span>
-                        </div>
-                        <button class="water-btn" data-plant="Jim Jr.">
-                            <i class="bi bi-droplet"></i> Water
-                        </button>
-                    </li>
-                    <li class="status-today ${this.wateredToday['Charlie'] ? 'watered' : ''}">
-                        <div class="status-indicator"></div>
-                        <div class="plant-info">
-                            Jimmy (Bromelia)<br>
-                            <span class="last-watered">last watered: 17.6</span>
-                        </div>
-                        <button class="water-btn" data-plant="Charlie">
-                            <i class="bi bi-droplet"></i> Water
-                        </button>
-                    </li>
-                   
+                    ${plants
+            .filter(p => !p.isOverdue)
+            .sort((a, b) => this.wateredPlants.includes(a.id) - this.wateredPlants.includes(b.id))
+            .map(p => `
+                        <li class="plant-item ${this.wateredPlants.includes(p.id) ? 'watered' : ''}">
+                            <div class="status-indicator today"></div>
+                            <div class="plant-info">
+                                ${p.name}<br>
+                                <span class="last-watered">${p.info}</span>
+                            </div>
+                            ${!this.wateredPlants.includes(p.id) ? `
+                            <button class="water-btn" data-plant="${p.id}">
+                                <i class="bi bi-droplet"></i> Water
+                            </button>` :
+                this.plantsWithUndo.has(p.id) ? `
+                            <button class="undo-btn" data-plant="${p.id}">
+                                <i class="bi bi-arrow-counterclockwise"></i> Undo
+                            </button>` : ''}
+                        </li>
+                    `).join('')}
                 </ul>
             </div>
         </section>

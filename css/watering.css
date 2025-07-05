@@ -100,3 +100,44 @@
     display: none;
 }
 
+.watering-container .watered-section {
+    margin-bottom: 30px;
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.watering-container .status-watered::before {
+    background-color: #3498db; /* Blau für gegossene Pflanzen */
+}
+
+.watering-container .watered-time {
+    color: #3498db;
+    font-size: 0.9em;
+}
+
+.watering-container .watered-section h2 {
+    color: #3498db;
+}
+
+.watering-container .watered-section ul {
+    margin-top: 10px;
+}
+
+.undo-btn {
+    margin-left: auto;
+    background: #BEB1EC;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    animation: pulse 1.5s infinite;
+}
+
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
