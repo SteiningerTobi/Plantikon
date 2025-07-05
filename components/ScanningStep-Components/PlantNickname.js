@@ -76,11 +76,11 @@ export default class NicknamePlant extends Plantikon_Component {
                     </div>
                 </div>
 
-                <div class="input">
+                <div class="input nickname-input-area">
                     <div class="felder">
                         <div class="namefield">
-                            <label for="fplant">Please enter a nickname</label>
-                            <input class="inputfield" type="text" id="fplant" name="fplant" placeholder="z.B. Ben"><br><br>
+                            <label for="fplant" id="inputLabelNickname">Please enter a nickname</label>
+                            <input class="inputfield" type="text" id="fplant" name="fplant" placeholder="z.B. Ben">
                         </div>
                     </div>
                 </div>

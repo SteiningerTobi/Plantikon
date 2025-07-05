@@ -35,6 +35,21 @@ margin-top: 15px;
     height: 0;
 }
 
+#fplant{
+    width: calc(100% - 2 * 5px);
+    margin-top: 5px;
+}
+
+.confirmResultCTA{
+    font-weight: bold;
+    color: var(--danger-color);
+}
+
+.nickname-input-area{
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
 .noteInfo > * {
     max-width: 500px;
 }
@@ -119,12 +134,13 @@ margin-top: 15px;
 
 .felder{
     display: flex;
-    justify-content: center;
+    justify-content: start;
 }
 
 #video {
     min-height: 50vh;
     max-height: 50vh;
+    font-size: 1.2rem;
 }
 
 .camera{
@@ -143,9 +159,16 @@ margin-top: 15px;
 #preview {
     margin-top: 10px;
     max-width: 300px;
-
 }
 
 .next-btn {
+    margin-top: 20px;
+}
+
+#inputLabelNickname{
+    font-weight: bold;
+}
+
+.nickname-input-area{
     margin-top: 30px;
 }
