@@ -1,11 +1,14 @@
 'use strict';
 
 import Plantikon_Component from "../core/plantikon_component.js";
-import {updatePlantInFirebase} from "../js/db.js";
+import { updatePlant } from "../js/db.js";
+import Plant from "../classes/plant.js";
 
 export default class MyPlantsComponent extends Plantikon_Component {
     constructor() {
         super();
+        this.plants = [
+        ];
         this.selectedPlant = null;
         this.isEditing = false;
     }
@@ -60,24 +63,24 @@ export default class MyPlantsComponent extends Plantikon_Component {
         this.querySelectorAll('[data-field]').forEach(input => {
             const field = input.dataset.field;
             if (field === 'lastWater') {
-                this.selectedPlant[field] = input.value;
+                this.selectedPlant.updateLastWater(input.value); // ✅ Stelle sicher, es ist ein Date
             } else {
                 this.selectedPlant[field] = input.value;
             }
         });
 
-        const plantIndex = window.plantikon.plants.findIndex(p =>
-            p.name === this.selectedPlant.name && this.selectedPlant.nickname === p.nickname);
-
+        const plantIndex = window.plantikon.plants.findIndex(p => p.name === this.selectedPlant.name);
         if (plantIndex !== -1) {
-            window.plantikon.plants[plantIndex] = this.selectedPlant;
+            window.plantikon.plants[plantIndex] = Plant.fromJSON(this.selectedPlant);
+            await updatePlant(window.plantikon.plants[plantIndex]);
+        }
 
-            try {
-                await updatePlantInFirebase(this.selectedPlant); // ✅ Speichern in Firebase
-                console.log("Pflanze erfolgreich aktualisiert");
-            } catch (e) {
-                console.error("Fehler beim Aktualisieren in Firebase:", e);
-            }
+
+        try {
+            await updatePlant(window.plantikon.plants[plantIndex]);
+            console.log("Änderungen erfolgreich gespeichert!");
+        } catch (error) {
+            console.error("Fehler beim Speichern in Firestore:", error);
         }
 
         this.isEditing = false;
