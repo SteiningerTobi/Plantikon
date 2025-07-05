@@ -1,3 +1,6 @@
+import { savePlantToFirebase, loadPlantsFromFirebase, updatePlantInFirebase } from '../js/db.js';
+import Plant from "./Plant.js";
+
 export default class myPlantikon{
     constructor(plants, id) {
 
@@ -16,10 +19,11 @@ export default class myPlantikon{
         return this.plants.find(p => p.id === plantId) || null;
     }
 
-    updatePlant(updatedPlant) {
+    async updatePlant(updatedPlant) {
         const index = this.plants.findIndex(p => p.id === updatedPlant.id);
         if (index !== -1) {
             this.plants[index] = updatedPlant;
+            //await updatePlantInFirebase(updatedPlant);
         }
     }
 

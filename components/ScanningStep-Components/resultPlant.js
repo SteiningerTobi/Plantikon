@@ -21,13 +21,10 @@ export default class ResultPlant extends Plantikon_Component {
     renderResult() {
         if (!this._result || !this.photo) return;
 
-        const plant = this._result?.suggestions?.[0];
-        const details = plant?.plant_details || {};
-
-        const name = plant?.plant_name || "Unknown";
-        const desc = details?.wiki_description?.value || "No description available.";
-        const common = details?.common_names?.join(', ') || "—";
-        const genus = details?.structured_name?.genus || "—";
+        const name = this._result.plant_name || "Unknown";
+        // const desc = this._result.description || "No description available.";
+        const common = (this._result.common_names || []).join(', ') || "—";
+        const genus = this._result.genus || "—";
 
         const resultBox = this.querySelector("#resultBox");
         if (!resultBox) return;
@@ -39,8 +36,7 @@ export default class ResultPlant extends Plantikon_Component {
         <div class="namefield">
             <p><strong>Detected name:</strong> ${name}</p>
             <p><strong>Common names:</strong> ${common}</p>
-            <p><strong>Description:</strong> ${desc}</p>
-            <p><strong>Genus:</strong> ${genus}</p>
+            <p><strong>Type:</strong> ${genus}</p>
         </div>
     `;
     }

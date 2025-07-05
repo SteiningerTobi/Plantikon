@@ -40,10 +40,6 @@ export default class Intro_Step extends Plantikon_Component {
         const textInput = this.querySelector("#fplanttext");
         const nextButton = this.querySelector(".next-btn");
 
-        // this.querySelector(".back-btn").addEventListener("click", () => {
-        //     this.dispatchEvent(new CustomEvent('goBack', { bubbles: true }));
-        // });
-
         nextButton.addEventListener("click", () => {
             const nameValue = nameInput.value.trim();
             const textValue = textInput.value.trim();
