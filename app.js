@@ -3,17 +3,17 @@ import myPlantikon from "./classes/MyPlantikon.js";
 import Plant from "./classes/Plant.js";
 import {loadPlantsFromFirebase} from "./js/db.js";
 
-const tplants = [
-    new Plant(null, 'Bromelia', 'Jimmy', 'bromelia.jpg', 'cactus', '2023-06-20', 'high', '7'),
-    new Plant(null, 'Monstera', 'Liselotte', 'monstera.jpg', 'tropical', '2023-06-18', 'medium', '4'),
-    new Plant(null, 'Cactus', 'Mein kleiner grüner Kaktus', 'cactus.jpg', 'desert', '2023-06-01', 'high', '20'),
-    new Plant(null, 'Orchidee', 'Sarah', 'orchid.jpg', 'epiphyte', '2023-06-19', 'medium', '7')
-];
-
+// const tplants = [
+//     new Plant(null, 'Bromelia', 'Jimmy', 'bromelia.jpg', 'cactus', '2023-06-20', 'high', '7'),
+//     new Plant(null, 'Monstera', 'Liselotte', 'monstera.jpg', 'tropical', '2023-06-18', 'medium', '4'),
+//     new Plant(null, 'Cactus', 'Mein kleiner grüner Kaktus', 'cactus.jpg', 'desert', '2023-06-01', 'high', '20'),
+//     new Plant(null, 'Orchidee', 'Sarah', 'orchid.jpg', 'epiphyte', '2023-06-19', 'medium', '7')
+// ];
+//
 window.plantikon = new myPlantikon();
-for (const plant of tplants){
-    window.plantikon.addPlant(plant);
-}
+// for (const plant of tplants){
+//     window.plantikon.addPlant(plant);
+// }
 
 //gehört das hier ihn?????
 //Plants aus firestore datenbank load
