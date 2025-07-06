@@ -189,7 +189,6 @@ export default class MyPlantsComponent extends Plantikon_Component {
                     <img src="${plant.image.startsWith('data:') ? plant.image : 'img/' + plant.image}" alt="${plant.name}" class="plant-image">
                         <div class="plant-info plant-names">
                             <div class="plant-name">${plant.name}</div>
-                            <div class="plant-nickname">&nbsp;-&nbsp;</div>
                             <div class="plant-nickname">"${plant.nickname}"</div>
                         </div>
                     </div>

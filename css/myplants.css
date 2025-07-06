@@ -47,6 +47,7 @@ h1 {
 
 .plant-names {
     display: flex;
+    flex-flow: column;
     justify-content: start;
 }
 
