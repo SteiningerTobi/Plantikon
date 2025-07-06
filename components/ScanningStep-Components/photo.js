@@ -29,7 +29,7 @@ export default class PhotoComponent extends Plantikon_Component {
                     </div>
                 </div>
                 
-                <div class="info buttons">
+                <div class="info buttons cameraBtn">
                     <button id="startbutton" class="Obutton">Take photo</button>
                 </div>
             </div>
@@ -128,7 +128,7 @@ export default class PhotoComponent extends Plantikon_Component {
             // DAS IST DIE EIGENTLICHE FETCH LOGIK!, ANDERER BLOCK AuS DEV_GRÜNDEN
             // // 2. Request-Daten vorbereiten
             const payload = {
-                api_key: "CqQ6n4PCyItrv5x48Ts7m0TEo1BXDY70kvZTvouwnnYMaRetuR",
+                api_key: "b389Wq5yvOlUXlELznGbCBabP81Zo0udIC4zQgd05ZXaxmGRD3",
                 images: [base64],
                 modifiers: ["crops_fast", "similar_images"],
                 plant_language: "en",

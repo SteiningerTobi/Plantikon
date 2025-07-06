@@ -20,36 +20,37 @@ export default class Info_Step extends Plantikon_Component {
             
             <div class="input felder">
                <div class="textinput">
+                  <div class="upload-wrapper">
+                        <div>
+                            <img id="preview" src="" alt="Preview" style="font-size: 0" class="hidden"/>
+                        </div>
+                        <button class="upload-btn Obutton" id="uploadButton">Upload Image</button>
+                        <input type="file" id="fileInput" accept="image/*" style="display: none;" />
+                    </div>
+                    <hr>
                     <div>
                         <label for="fplant">Please enter the official name of the Plant: </label>
-                        <input class="inputfield" type="text" id="fplant" name="fplant" placeholder="z.B. Monstera"><br><br>
+                        <input class="inputfield fplant-input" type="text" id="fplant" name="fplant" placeholder="z.B. Monstera"><br><br>
                     </div>
                     <div>
                         <label for="fname">Please enter the nickname you want to give the Plant: </label>
-                        <input class="inputfield" type="text" id="fname" name="fname" placeholder="z.B. Ben"><br><br>
+                        <input class="inputfield fplant-input" type="text" id="fname" name="fname" placeholder="z.B. Ben"><br><br>
                     </div>
                     <div>
                         <label for="ftype">Please enter the plant type: </label>
-                        <input class="inputfield" type="text" id="ftype" name="ftype" placeholder="z.B. cactus"><br><br>
+                        <input class="inputfield fplant-input" type="text" id="ftype" name="ftype" placeholder="z.B. cactus"><br><br>
                     </div>
                     <div>
                         <label for="fwater">Please enter the number of days between watering: </label>
-                        <input class="inputfield" min="0" max="unset" type="number" id="fwater" name="fwater" placeholder="days between watering"><br><br>
+                        <input class="inputfield fplant-input" min="0" max="unset" type="number" id="fwater" name="fwater" placeholder="days between watering"><br><br>
                     </div>
                     <div>
                         <label for="flight">Please enter how bright the place where the plant stands should be: </label>
-                        <select class="inputfield" id="flight" name="flight">
+                        <select class="inputfield fplant-input" id="flight" name="flight">
                             <option value="low">Low light</option>
                             <option value="medium">Medium light</option>
                             <option value="high">Bright light</option>
-                        </select><br><br>
-                    </div>
-                    <div>
-                        <button class="upload-btn Obutton" id="uploadButton">Bild hochladen</button>
-                        <input type="file" id="fileInput" accept="image/*" style="display: none;" />
-                        <div>
-                            <img id="preview" src="" alt="Preview" />
-                        </div>
+                        </select><br>
                     </div>
               </div>
             </div>
@@ -80,6 +81,9 @@ export default class Info_Step extends Plantikon_Component {
         fileInput.addEventListener("change", async () => {
             const file = fileInput.files[0];
             if (file) {
+                const altImg = document.getElementById("preview");
+                altImg.classList.remove("hidden")
+
                 // Verkleinern & komprimieren
                 const resizedBase64 = await this.resizeImage(file, 300, 300, 0.7);
                 preview.src = resizedBase64;

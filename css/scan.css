@@ -20,8 +20,69 @@
     margin-top: 0;
 }
 
-.info-list{
+.cameraBtn {
+margin-top: 15px;
+}
 
+.noteInfo{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.output{
+    height: 0;
+}
+
+#fplant{
+    width: calc(98% - 2 * 5px);
+    margin-top: 5px;
+}
+
+.upload-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.hidden {
+    display: none;
+}
+
+.upload-btn{
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 20px;
+}
+
+.fplant-input{
+    margin-top: 15px;
+    width: calc(98% - 2 * 5px);
+    font-size: 1rem;
+}
+
+select{
+    color: #6c757d;
+}
+
+input{
+    border: #6c757d 1px solid;
+}
+
+.confirmResultCTA{
+    font-weight: bold;
+    color: var(--danger-color);
+}
+
+.nickname-input-area{
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+.noteInfo > * {
+    max-width: 500px;
 }
 
 .leftside,
@@ -104,12 +165,22 @@
 
 .felder{
     display: flex;
-    justify-content: center;
+    justify-content: start;
 }
 
-/*#video {*/
-/*    margin-right: 10px;*/
-/*}*/
+#video {
+    min-height: 50vh;
+    max-height: 50vh;
+    font-size: 1.2rem;
+}
+
+.back-btn{
+    border: none;
+}
+
+.camera{
+    background-color: black;
+}
 
 .choice > * {
     max-width: 200px;
@@ -123,9 +194,19 @@
 #preview {
     margin-top: 10px;
     max-width: 300px;
-
+    max-height: 100px;
+    margin-bottom: 5px;
 }
 
 .next-btn {
+    margin-top: 20px;
+}
+
+#inputLabelNickname{
+    font-weight: bold;
+}
+
+.nickname-input-area{
     margin-top: 30px;
+    width: 100%;
 }

@@ -31,7 +31,7 @@ export default class ResultPlant extends Plantikon_Component {
 
         resultBox.innerHTML = `
         <div class="image-preview">
-            <img src="${this.photo}" alt="Scanned plant" style="max-width: 100%; border-radius: 8px;" />
+            <img src="${this.photo}" alt="Scanned plant" style="max-width: 100%; min-width: 100%; border-radius: 8px;" />
         </div>
         <div class="namefield">
             <p><strong>Detected name:</strong> ${name}</p>
@@ -54,7 +54,7 @@ export default class ResultPlant extends Plantikon_Component {
                 <div class="">
                 <div id="resultBox"></div>
                 <div class="namefield">
-                    <label for="fplant">Please check if this plant is the correct one!</label>
+                    <label for="fplant" class="confirmResultCTA">Please check if this plant is the correct one!</label>
                 </div>
             </div>
 
