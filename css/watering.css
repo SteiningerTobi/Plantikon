@@ -69,10 +69,6 @@
     animation: pulse 1.5s infinite;
 }
 
-.water-btn:hover {
-    background-color: #2980b9;
-}
-
 .undo-btn {
     background: #BEB1EC;
     color: white;
@@ -113,7 +109,7 @@
 }
 
 .watered-section h2 {
-    color: #3498db;
+    color: #BEB1EC;
 }
 
 .watered-section ul {
