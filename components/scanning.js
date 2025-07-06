@@ -2,11 +2,11 @@
 
 import Plantikon_Component from "../core/plantikon_component.js";
 import './ScanningStep-Components/importantInfo.js';
-import './ScanningStep-Components/Intro_Step.js';
-import './ScanningStep-Components/inputInfo.js';
-import './ScanningStep-Components/photo.js';
-import './ScanningStep-Components/PlantNickname.js'
-import './ScanningStep-Components/outro.js'
+import './ScanningStep-Components/introStep.js';
+import './ScanningStep-Components/manuallyInput.js';
+import './ScanningStep-Components/photoStep.js';
+import './ScanningStep-Components/nicknameStep.js'
+import './ScanningStep-Components/outroStep.js'
 import './ScanningStep-Components/loadingAnimation.js';
 import {savePlantToFirebase} from "../js/db.js";
 

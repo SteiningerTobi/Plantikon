@@ -2,7 +2,7 @@
 
 import Plantikon_Component from "../../core/plantikon_component.js";
 import "./loadingAnimation.js";
-import "./resultPlant.js";
+import "./resultStep.js";
 
 export default class PhotoComponent extends Plantikon_Component {
     constructor() {
