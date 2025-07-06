@@ -35,17 +35,23 @@
 
 .status-indicator {
     width: 3px;
-    height: 24px;
+    height: 30px;
+    background-color: white;
     margin-right: 12px;
     flex-shrink: 0;
 }
 
+.watering-plant-item{
+    align-items: stretch;
+}
+
 .status-indicator.overdue {
-    background-color: #ff5252;
+    border-left: #ff5252 5px solid;
 }
 
 .status-indicator.today {
-    background-color: #4caf50;
+    border-left: #4caf50 5px solid;
+
 }
 
 .plant-info {
@@ -90,8 +96,9 @@
 
 .watered-section {
     margin-bottom: 30px;
-    background-color: #f8f9fa;
-    padding: 15px;
+    /*background-color: #f8f9fa;*/
+    padding-top: 15px;
+    padding-bottom: 15px;
     border-radius: 8px;
 }
 
@@ -118,6 +125,7 @@
 
 .watered .status-indicator {
     animation: fadeIn 0.3s ease-out;
+    border-left: blue 5px solid;
 }
 
 @keyframes fadeIn {
