@@ -13,9 +13,11 @@ export default class PhotoComponent extends Plantikon_Component {
 
     template() {
         return `
-             <button class="back-btn">
+             <div class="centralContainer">
+                  <button class="back-btn">
                     <i class="bi bi-arrow-left"></i> Back
-             </button>
+                  </button>
+            </div>
             <div class="contentarea">
                 <h1 class="note">Take Photo</h1>
                 <div class="note">
@@ -124,7 +126,6 @@ export default class PhotoComponent extends Plantikon_Component {
 
             const base64 = data.replace(/^data:image\/(png|jpeg);base64,/, '');
 
-            // DAS IST DIE EIGENTLICHE FETCH LOGIK!, ANDERER BLOCK AuS DEV_GRÜNDEN
             // 2. Request-Daten vorbereiten
             const payload = {
                 api_key: "b389Wq5yvOlUXlELznGbCBabP81Zo0udIC4zQgd05ZXaxmGRD3",
@@ -174,71 +175,6 @@ export default class PhotoComponent extends Plantikon_Component {
                 .catch(error => {
                     console.error('Plant ID Error:', error);
                 });
-
-            //DAS IST DIE EIGENTLICHE FETCH LOGIK!, ANDERER BLOCK AuS DEV_GRÜNDEN
-            // 2. Request-Daten vorbereiten
-            // const payload = {
-            //     api_key: "CqQ6n4PCyItrv5x48Ts7m0TEo1BXDY70kvZTvouwnnYMaRetuR",
-            //     images: [base64],
-            //     modifiers: ["crops_fast", "similar_images"],
-            //     plant_language: "en",
-            //     plant_details: [
-            //         "common_names",
-            //         "url",
-            //         "name_authority",
-            //         "wiki_description",
-            //         "taxonomy",
-            //         "synonyms"
-            //     ]
-            // };
-
-            // 3. Fetch-Request senden
-            // ... innerhalb takeAndSavePicture()
-
-            // fetch('https://api.plant.id/v2/identify', {
-            //     method: 'POST',
-            //     headers: {
-            //         'Content-Type': 'application/json'
-            //     },
-            //     body: JSON.stringify(payload)
-            // })
-            //     .then(response => response.json())
-            //     .then(result => {
-            //         console.log('🌱 Plant ID Result:', result);
-            //
-            //         const firstSuggestion = result?.suggestions?.[0];
-            //         if (!firstSuggestion) {
-            //             console.warn("⚠️ Keine gültige Pflanzen-Vorschläge vorhanden.");
-            //             return;
-            //         }
-            //
-            //         // // Falls plant_details fehlt, initialisieren
-            //         // if (!firstSuggestion.plant_details) {
-            //         //     firstSuggestion.plant_details = {};
-            //         // }
-            //         //
-            //         // // Dummywerte setzen, falls nicht vorhanden
-            //         // if (!firstSuggestion.plant_details.water) {
-            //         //     firstSuggestion.plant_details.water = Math.floor(Math.random() * 15); // int 0–14
-            //         // }
-            //         //
-            //         // if (!firstSuggestion.plant_details.light) {
-            //         //     firstSuggestion.plant_details.light = "medium";
-            //         // }
-            //
-            //         this.dispatchEvent(new CustomEvent('identificationComplete', {
-            //             bubbles: true,
-            //             detail: {
-            //                 photoData: this.savedPhoto,
-            //                 scanResult: result
-            //             }
-            //         }));
-            //     })
-            //     .catch(error => {
-            //         console.error('❌ Plant ID Error:', error);
-            //     });
-
-
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////
 //////////////////////////////////////////TESTING////////////////////////////////////////////////////

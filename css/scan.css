@@ -202,6 +202,9 @@ input{
     margin-top: 20px;
 }
 
+.centralContainer{
+    max-width: 600px;
+}
 
 #inputLabelNickname{
     font-weight: bold;
