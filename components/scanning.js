@@ -10,7 +10,6 @@ import './ScanningStep-Components/outroStep.js'
 import './ScanningStep-Components/loadingAnimation.js';
 import {savePlantToFirebase} from "../js/db.js";
 
-
 export default class ScanningComponent extends Plantikon_Component {
     constructor() {
         super();
@@ -160,7 +159,6 @@ export default class ScanningComponent extends Plantikon_Component {
                 location.hash = '#/404';
         }
     }
-
 }
 
 customElements.define('scanning-component', ScanningComponent);
