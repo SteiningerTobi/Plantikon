@@ -19,7 +19,7 @@ export default class Info_Step extends Plantikon_Component {
             </div>
             
             <div class="input felder">
-               <div class="textinput">
+               <div class="textinput centered">
                   <div class="upload-wrapper">
                         <div>
                             <img id="preview" src="" alt="Preview" style="font-size: 0" class="hidden"/>
@@ -27,7 +27,7 @@ export default class Info_Step extends Plantikon_Component {
                         <button class="upload-btn Obutton" id="uploadButton">Upload Image</button>
                         <input type="file" id="fileInput" accept="image/*" style="display: none;" />
                     </div>
-                    <hr>
+                    <br>
                     <div>
                         <label for="fplant">Please enter the official name of the Plant: </label>
                         <input class="inputfield fplant-input" type="text" id="fplant" name="fplant" placeholder="z.B. Monstera"><br><br>

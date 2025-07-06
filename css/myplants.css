@@ -38,6 +38,11 @@ h1 {
     border-bottom: 1px solid #eee;
 }
 
+.centered {
+    margin-left: auto;
+    margin-right: auto;
+}
+
 .plant-info {
     padding-bottom: 10px;
     padding-left: 10px;
