@@ -62,9 +62,11 @@ export default class NicknamePlant extends Plantikon_Component {
 
     template() {
         return `
-            <button class="back-btn">
+             <div class="centralContainer">
+                  <button class="back-btn">
                     <i class="bi bi-arrow-left"></i> Back
-            </button>
+                  </button>
+            </div>
             <div class="header">
                 <h1 class="note">Plant Name</h1>
             </div>
