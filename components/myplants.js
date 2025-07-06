@@ -5,7 +5,9 @@ import Plant from "../classes/Plant.js";
 import './ScanningStep-Components/loadingAnimation.js';
 
 import {updatePlantInFirebase, deletePlantFromFirebase } from "../js/db.js";
-
+/**
+ * Component for displaying and managing user's plant collection
+ */
 export default class MyPlantsComponent extends Plantikon_Component {
     constructor() {
         super();
@@ -16,7 +18,6 @@ export default class MyPlantsComponent extends Plantikon_Component {
         this.isLoading = true;
 
     }
-
 
     async connectedCallback() {
         super.connectedCallback();
@@ -58,7 +59,7 @@ export default class MyPlantsComponent extends Plantikon_Component {
         this.selectedPlant.lastWater = today;
 
         const plantIndex = window.plantikon.plants.findIndex(p => p.name === this.selectedPlant.name
-        && this.selectedPlant.nickname === p.nickname);
+            && this.selectedPlant.nickname === p.nickname);
         if (plantIndex !== -1) {
             window.plantikon.plants[plantIndex].updateLastWater(today);
 
@@ -111,8 +112,8 @@ export default class MyPlantsComponent extends Plantikon_Component {
         this.setupEventListeners();
     }
 
+    // Sets up all interactive elements
     setupEventListeners() {
-        // Suchfunktion
         const searchInput = this.querySelector('#plantSearch');
         if (searchInput) {
             searchInput.addEventListener('input', (e) => {
@@ -189,8 +190,7 @@ export default class MyPlantsComponent extends Plantikon_Component {
         return /*html*/`
             <section id="main_content" class="my-plants-gallery">
                 <h1 class="myPlantHeading">My Plants🪴</h1>
-                
-                <!-- Suchfeld -->
+               
                 <div class="search-container">
                     <input type="text" id="plantSearch" placeholder="Search..." class="search-input">
                     <i class="bi bi-search search-icon"></i>
@@ -230,8 +230,8 @@ export default class MyPlantsComponent extends Plantikon_Component {
             <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 20px;">
                 <h1 class="detail-title">${p.name} 
                     ${this.isEditing ?
-                `<input class="nickname-input" value="${p.nickname}" data-field="nickname">` :
-                `</h1>
+            `<input class="nickname-input" value="${p.nickname}" data-field="nickname">` :
+            `</h1>
                 <div>
                     <button class="edit-btn" style="margin-right: 10px; background: none;
                      border: none; cursor: pointer;">
@@ -253,8 +253,8 @@ export default class MyPlantsComponent extends Plantikon_Component {
                     <span class="spec-label">Type:</span>
                     <span class="spec-value">
                         ${this.isEditing ?
-                `<input class="edit-input" value="${p.type}" data-field="type">` :
-                p.type}
+            `<input class="edit-input" value="${p.type}" data-field="type">` :
+            p.type}
                     </span>
                 </div>
                 
@@ -262,8 +262,8 @@ export default class MyPlantsComponent extends Plantikon_Component {
                     <span class="spec-label">Watering:</span>
                     <span class="spec-value">
                         ${this.isEditing ?
-                `<input class="edit-input" type="number" value="${p.watering}" data-field="watering">` :
-                "every " + p.watering + " days"}
+            `<input class="edit-input" type="number" value="${p.watering}" data-field="watering">` :
+            "every " + p.watering + " days"}
                     </span>
                 </div>
                 
@@ -271,12 +271,12 @@ export default class MyPlantsComponent extends Plantikon_Component {
                     <span class="spec-label">Light level:</span>
                     <span class="spec-value">
                         ${this.isEditing ?
-                `<select class="edit-input" id="editLightLevel" data-field="light">
+            `<select class="edit-input" id="editLightLevel" data-field="light">
                    <option value="low" ${p.light === 'low' ? 'selected' : ''}>Low light</option>
                    <option value="medium" ${p.light === 'medium' ? 'selected' : ''}>Medium light</option>
                    <option value="high" ${p.light === 'high' ? 'selected' : ''}>Bright light</option>
                 </select>` :
-                p.light}
+            p.light}
                     </span>
                 </div>
                 
@@ -285,8 +285,8 @@ export default class MyPlantsComponent extends Plantikon_Component {
                         <span class="spec-label">Last watered:</span>
                         <span class="spec-value">
                             ${this.isEditing ?
-                `<input type="date" class="edit-input time-input" value="${this.formatDate(p.lastWater)}" data-field="lastWater">` :
-                `<span class="last-watered">${this.formatDate(p.lastWater)}</span>`}
+            `<input type="date" class="edit-input time-input" value="${this.formatDate(p.lastWater)}" data-field="lastWater">` :
+            `<span class="last-watered">${this.formatDate(p.lastWater)}</span>`}
                         </span>
                     </div>
                     ${!this.isEditing ? `

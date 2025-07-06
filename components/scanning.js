@@ -10,6 +10,10 @@ import './ScanningStep-Components/outroStep.js'
 import './ScanningStep-Components/loadingAnimation.js';
 import {savePlantToFirebase} from "../js/db.js";
 
+/**
+ * Multi-step plant scanning/adding component
+ * Manages the scanning workflow from photo capture to plant saving
+ */
 export default class ScanningComponent extends Plantikon_Component {
     constructor() {
         super();
@@ -21,6 +25,8 @@ export default class ScanningComponent extends Plantikon_Component {
             inputData: null,
             nickname: '',
         };
+
+        // Handle successful plant identification
         this.addEventListener('identificationComplete', (e) => {
             this.state.photoData = e.detail.photoData;
             this.state.scanResult = e.detail.scanResult;

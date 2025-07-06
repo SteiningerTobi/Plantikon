@@ -2,6 +2,10 @@
 
 import Plantikon_Component from "../../core/plantikon_component.js";
 
+/**
+ * Displays plant identification results and allows user confirmation.
+ * Shows scanned plant image with detected name, common names, and type.
+ */
 export default class ResultPlant extends Plantikon_Component {
     constructor() {
         super();

@@ -2,6 +2,10 @@
 
 import Plantikon_Component from "../../core/plantikon_component.js";
 
+/**
+ * Displays important photo guidelines before plant identification.
+ * Handles navigation events (back/continue).
+ */
 export default class ImportantInfo extends Plantikon_Component {
     constructor() {
         super();
@@ -38,6 +42,7 @@ export default class ImportantInfo extends Plantikon_Component {
     connectedCallback() {
         this.innerHTML = this.template();
 
+        // Event handlers for navigation
         this.querySelector('.okay-btn').addEventListener('click', () => {
             this.dispatchEvent(new CustomEvent('goPhoto', { bubbles: true }));
         });

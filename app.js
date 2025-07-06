@@ -2,7 +2,10 @@
 import myPlantikon from "./classes/MyPlantikon.js";
 import {loadPlantsFromFirebase} from "./js/db.js";
 
-
+/**
+ * Plantikon App Entry Point
+ * Handles initialization and routing
+ */
 window.plantikon = new myPlantikon();
 
 loadPlantsFromFirebase().then(firebasePlants => {

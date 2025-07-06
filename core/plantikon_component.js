@@ -1,3 +1,7 @@
+/**
+ * Base component class for all Plantikon components
+ * Provides core rendering functionality and lifecycle hooks
+ */
 export default class Plantikon_Component extends HTMLElement {
 
     constructor() {

@@ -3,6 +3,9 @@ import { getFirestore, collection, addDoc, getDocs, setDoc, doc, deleteDoc } fro
 
 import Plant from '../classes/Plant.js';
 
+/**
+ Firebase Service for Plantikon - Plant CRUD Operations
+ */
 const firebaseConfig = {
     apiKey: "AIzaSyAHhVq2wbofMFT-uWunKSL1RY3-Q3psnjo",
     authDomain: "plantikon-f765d.firebaseapp.com",

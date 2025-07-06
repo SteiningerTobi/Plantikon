@@ -3,6 +3,11 @@
 import Plantikon_Component from "../../core/plantikon_component.js";
 import Plant from "../../classes/Plant.js";
 
+/**
+ * Form for collecting plant details with image upload.
+ * Handles form validation, image processing, and plant creation.
+ */
+
 export default class Info_Step extends Plantikon_Component {
     constructor() {
         super();
@@ -68,105 +73,118 @@ export default class Info_Step extends Plantikon_Component {
     connectedCallback() {
         this.innerHTML = this.template();
 
+        // Navigation events
         this.querySelector(".back-btn").addEventListener("click", () => {
             this.dispatchEvent(new CustomEvent('goBack', { bubbles: true }));
         });
 
+        // Image upload handling
         const uploadButton = this.querySelector("#uploadButton");
         const fileInput = this.querySelector("#fileInput");
         const preview = this.querySelector("#preview");
 
-        uploadButton.addEventListener("click", () => {
-            fileInput.click();
-        });
+        uploadButton.addEventListener("click", () => fileInput.click());
 
         fileInput.addEventListener("change", async () => {
             const file = fileInput.files[0];
             if (file) {
-                const altImg = document.getElementById("preview");
-                altImg.classList.remove("hidden")
-
-                const resizedBase64 = await this.resizeImage(file, 300, 300, 0.7);
-                preview.src = resizedBase64;
+                preview.classList.remove("hidden");
+                preview.src = await this.resizeImage(file);
             }
         });
 
+        // Form submission
         this.querySelector(".next-btn").addEventListener("click", () => {
-            const nameValue = this.querySelector("#fplant").value.trim();
-            const nicknameValue = this.querySelector("#fname").value.trim();
-            const typeValue = this.querySelector("#ftype").value.trim();
-            const waterValue = this.querySelector("#fwater").value.trim();
-            const lightValue = this.querySelector("#flight").value.trim();
-            const preview = this.querySelector("#preview");
+            const formData = this.getFormData();
+            if (!formData.valid) return;
 
-            if (!nameValue) {
-                alert("Please enter the official name of the plant before proceeding.");
-                return;
-            }
-
-            const today = new Date();
-
-            let imageName = "../../img/cactus.png";
-            if (preview && preview.src && preview.src.startsWith("data:")) {
-                imageName = preview.src;
-            }
-
-            const newPlant = new Plant(
-                crypto.randomUUID(),
-                nameValue,
-                nicknameValue || "unknown",
-                imageName,
-                typeValue || "unknown",
-                today,
-                lightValue || "unknown",
-                waterValue || "unknown"
-            );
-
-            console.log("New Plant object:", newPlant);
-
-            this.dispatchEvent(new CustomEvent("plantAdded", {
-                bubbles: true,
-                detail: { plant: newPlant }
-            }));
+            const newPlant = this.createPlant(formData);
+            this.dispatchPlantAddedEvent(newPlant);
         });
     }
 
-    async resizeImage(file, maxWidth = 300, maxHeight = 300, quality = 0.7) {
-        return new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const img = new Image();
-                img.onload = function() {
-                    const canvas = document.createElement("canvas");
-                    let width = img.width;
-                    let height = img.height;
+    getFormData() {
+        const nameValue = this.querySelector("#fplant").value.trim();
+        if (!nameValue) {
+            alert("Please enter the official name of the plant before proceeding.");
+            return { valid: false };
+        }
 
-                    if (width > height) {
-                        if (width > maxWidth) {
-                            height = Math.round(height * (maxWidth / width));
-                            width = maxWidth;
-                        }
-                    } else {
-                        if (height > maxHeight) {
-                            width = Math.round(width * (maxHeight / height));
-                            height = maxHeight;
-                        }
-                    }
+        return {
+            valid: true,
+            name: nameValue,
+            nickname: this.querySelector("#fname").value.trim(),
+            type: this.querySelector("#ftype").value.trim(),
+            water: this.querySelector("#fwater").value.trim(),
+            light: this.querySelector("#flight").value.trim(),
+            image: this.getPreviewImage()
+        };
+    }
+
+    getPreviewImage() {
+        const preview = this.querySelector("#preview");
+        return (preview?.src?.startsWith("data:"))
+            ? preview.src
+            : "../../img/cactus.png";
+    }
+
+    createPlant({ name, nickname, type, water, light, image }) {
+        return new Plant(
+            crypto.randomUUID(),
+            name,
+            nickname || "unknown",
+            image,
+            type || "unknown",
+            new Date(),
+            light || "unknown",
+            water || "unknown"
+        );
+    }
+
+    dispatchPlantAddedEvent(plant) {
+        this.dispatchEvent(new CustomEvent("plantAdded", {
+            bubbles: true,
+            detail: { plant }
+        }));
+    }
+
+    async resizeImage(file, maxWidth = 300, maxHeight = 300, quality = 0.7) {
+        return new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement("canvas");
+                    const { width, height } = this.calculateDimensions(img, maxWidth, maxHeight);
 
                     canvas.width = width;
                     canvas.height = height;
-                    const ctx = canvas.getContext("2d");
-                    ctx.drawImage(img, 0, 0, width, height);
-
-                    const dataUrl = canvas.toDataURL("image/jpeg", quality);
-                    resolve(dataUrl);
+                    canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+                    resolve(canvas.toDataURL("image/jpeg", quality));
                 };
-                img.onerror = reject;
                 img.src = e.target.result;
             };
-            reader.onerror = reject;
             reader.readAsDataURL(file);
         });
+    }
+
+    calculateDimensions(img, maxWidth, maxHeight) {
+        let width = img.width;
+        let height = img.height;
+
+        if (width > height) {
+            if (width > maxWidth) {
+                height = Math.round(height * (maxWidth / width));
+                width = maxWidth;
+            }
+        } else {
+            if (height > maxHeight) {
+                width = Math.round(width * (maxHeight / height));
+                height = maxHeight;
+            }
+        }
+
+        return { width, height };
     }
 }
 

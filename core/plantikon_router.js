@@ -1,5 +1,9 @@
 'use strict'
-
+/**
+ * Client-side router handling navigation, route matching,
+ * lifecycle hooks (onRouteEnter/Leave), and auto UI updates.
+ * Includes 404 fallback handling.
+ */
 export default class Plantikon_Router {
     constructor({ container, routes = [], slugHome = '/', slugNotFound = '/404' }){
         this.container = container;

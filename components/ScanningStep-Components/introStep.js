@@ -2,6 +2,10 @@
 
 import Plantikon_Component from "../../core/plantikon_component.js";
 
+/**
+ * Initial step for adding a new plant (scan vs manual entry).
+ * Maintains user input state between navigation.
+ */
 export default class Intro_Step extends Plantikon_Component {
     constructor() {
         super();

@@ -3,6 +3,10 @@
 import Plantikon_Component from "../../core/plantikon_component.js";
 import Plant from "../../classes/Plant.js";
 
+/**
+ * Component for assigning a nickname to a newly scanned plant.
+ * Handles plant creation with randomized default values for missing attributes.
+ */
 export default class NicknamePlant extends Plantikon_Component {
     constructor() {
         super();

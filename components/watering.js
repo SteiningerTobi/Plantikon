@@ -1,9 +1,13 @@
 'use strict';
 
 import Plantikon_Component from "../core/plantikon_component.js";
-import {updatePlantInFirebase, deletePlantFromFirebase } from "../js/db.js";
+import {updatePlantInFirebase} from "../js/db.js";
 import './ScanningStep-Components/loadingAnimation.js';
 
+/**
+ * Component for managing plant watering schedule
+ * Shows overdue, due today, and already watered plants
+ */
 export default class WateringComponent extends Plantikon_Component {
     constructor() {
         super();
@@ -47,6 +51,7 @@ export default class WateringComponent extends Plantikon_Component {
         return lastWaterDate.toDateString() === today.toDateString();
     }
 
+    // Water a plant and update Firebase
     async waterPlant(plantId) {
         if (!this.wateredPlants.includes(plantId)) {
             this.wateredPlants.push(plantId);

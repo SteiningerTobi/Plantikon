@@ -4,6 +4,10 @@ import Plantikon_Component from "../../core/plantikon_component.js";
 import "./loadingAnimation.js";
 import "./resultStep.js";
 
+/**
+ * Camera component for capturing plant photos and identifying them via Plant.id API.
+ * Handles camera streaming, photo capture, and API communication.
+ */
 export default class PhotoComponent extends Plantikon_Component {
     constructor() {
         super();

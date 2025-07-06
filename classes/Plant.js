@@ -1,3 +1,7 @@
+/**
+ * Represents a plant entity with hydration tracking.
+ * Supports JSON serialization and date validation.
+ */
 export default class Plant {
     constructor(id, name, nickname, image, type, lastWater, light, watering) {
         this.id = id || crypto.randomUUID();

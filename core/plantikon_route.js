@@ -1,5 +1,8 @@
 'use strict'
-
+/**
+ * Route class for handling navigation within Plantikon
+ * Manages route matching and component rendering
+ */
 export default class Plantikon_Route {
     constructor({slug, name, component}) {
         this.slug = slug;

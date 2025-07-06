@@ -2,6 +2,9 @@
 
 import Plantikon_Component from "../core/plantikon_component.js";
 
+/**
+ * 404-style component shown when route isn't found
+ */
 export default class NotFoundComponent extends Plantikon_Component {
     constructor() {
         super();

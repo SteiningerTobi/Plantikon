@@ -1,3 +1,7 @@
+/**
+ * Service Worker - Offline Caching (v3)
+ * Network-first strategy with static asset caching
+ */
 
 const CACHE_NAME = "kwm-cache-v3";
 const CACHED_URLS = [

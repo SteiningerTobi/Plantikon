@@ -1,5 +1,9 @@
 import PhotoComponent from "./photoStep.js";
 
+/**
+ * Displays a loading animation with logo and dot animation.
+ * Used during processing/loading states.
+ */
 export default class LoadingAnimation extends HTMLElement {
     constructor() {
         super();
