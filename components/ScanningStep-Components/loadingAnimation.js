@@ -1,4 +1,4 @@
-import PhotoComponent from "./photo.js";
+import PhotoComponent from "./photoStep.js";
 
 export default class LoadingAnimation extends HTMLElement {
     constructor() {
