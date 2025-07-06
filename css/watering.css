@@ -7,8 +7,7 @@
 
 .watering-container h1 {
     color: #2c3e50;
-    margin-bottom: 20px;
-    margin-top: 0;
+    margin: 0 0 20px 0;
 }
 
 .watering-container h2 {
@@ -31,42 +30,34 @@
 .watering-container li {
     padding: 8px 0 8px 15px;
     border-bottom: 1px solid #eee;
-    position: relative;
     display: flex;
     align-items: center;
+    position: relative;
 }
 
-/* Rote Striche für overdue */
-.watering-container li.status-overdue::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 4px;
-    background-color: #e74c3c; /* Rot */
+.status-indicator {
+    width: 3px;
+    height: 24px;
+    margin-right: 12px;
+    flex-shrink: 0;
 }
 
-/* Grüne Striche für Water today */
-.watering-container li.status-today::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 4px;
-    background-color: #2ecc71; /* Grün */
+.status-indicator.overdue {
+    background-color: #ff5252;
 }
 
-.watering-container .plant-info {
+.status-indicator.today {
+    background-color: #4caf50;
+}
+
+.plant-info {
     flex-grow: 1;
 }
 
-.watering-container .water-btn {
-    background-color: #3498db;
-    color: white;
-    border: none;
+.water-btn, .undo-btn {
+    margin-left: auto;
     padding: 5px 10px;
+    border: none;
     border-radius: 4px;
     cursor: pointer;
     display: flex;
@@ -74,16 +65,27 @@
     gap: 5px;
 }
 
-.watering-container .water-btn:hover {
+.water-btn {
+    background-color: #3498db;
+    color: white;
+    animation: pulse 1.5s infinite;
+}
+
+.water-btn:hover {
     background-color: #2980b9;
 }
 
-.watering-container .due-date {
+.undo-btn {
+    background: #BEB1EC;
+    color: white;
+}
+
+.due-date {
     color: #e74c3c;
     font-size: 0.9em;
 }
 
-.watering-container .last-watered {
+.last-watered {
     color: #7f8c8d;
     font-size: 0.9em;
 }
@@ -92,52 +94,46 @@
     margin-bottom: 30px;
 }
 
-.watering-container li.watered {
-    opacity: 0.6;
-}
-
-.watering-container li.watered .water-btn {
-    display: none;
-}
-
-.watering-container .watered-section {
+.watered-section {
     margin-bottom: 30px;
     background-color: #f8f9fa;
     padding: 15px;
     border-radius: 8px;
 }
 
-.watering-container .status-watered::before {
-    background-color: #3498db; /* Blau für gegossene Pflanzen */
+.watered {
+    opacity: 0.6;
 }
 
-.watering-container .watered-time {
+.watered .water-btn {
+    display: none;
+}
+
+.watered-time {
     color: #3498db;
     font-size: 0.9em;
 }
 
-.watering-container .watered-section h2 {
+.watered-section h2 {
     color: #3498db;
 }
 
-.watering-container .watered-section ul {
+.watered-section ul {
     margin-top: 10px;
 }
 
-.undo-btn {
-    margin-left: auto;
-    background: #BEB1EC;
-    color: white;
-    border: none;
-    padding: 6px 12px;
-    border-radius: 4px;
-    cursor: pointer;
-    animation: pulse 1.5s infinite;
+.watered .status-indicator {
+    animation: fadeIn 0.3s ease-out;
 }
 
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateX(-5px); }
+    to { opacity: 1; transform: translateX(0); }
+}
 
 @keyframes pulse {
     0% { transform: scale(1); }
-    50% { transform: scale(1.05); }
+    50% { transform: scale(1.02); }
     100% { transform: scale(1); }
 }
+
