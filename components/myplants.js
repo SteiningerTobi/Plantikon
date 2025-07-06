@@ -112,6 +112,18 @@ export default class MyPlantsComponent extends Plantikon_Component {
     }
 
     setupEventListeners() {
+        // Suchfunktion
+        const searchInput = this.querySelector('#plantSearch');
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+                this.querySelectorAll('.plant-card').forEach(card => {
+                    const searchableText = card.dataset.searchable;
+                    card.style.display = searchableText.includes(searchTerm) ? 'block' : 'none';
+                });
+            });
+        }
+
         if (!this.selectedPlant) {
             this.querySelectorAll('.plant-card').forEach(card => {
                 card.addEventListener('click', (e) => {
@@ -175,21 +187,30 @@ export default class MyPlantsComponent extends Plantikon_Component {
 
     galleryTemplate() {
         return /*html*/`
-               <section id="main_content" class="my-plants-gallery">
-            <h1 class="myPlantHeading">My Plants 🪴</h1>
-            
-            <div class="plants-grid">
-                ${window.plantikon.plants.map(plant => `
-                    <div class="plant-card" data-plant='${JSON.stringify(plant)}'>
-                    <img src="${plant.image.startsWith('data:') ? plant.image : 'img/' + plant.image}" alt="${plant.name}" class="plant-image">
-                        <div class="plant-info plant-names">
-                            <div class="plant-name">${plant.name}</div>
-                            <div class="plant-nickname">"${plant.nickname}"</div>
+            <section id="main_content" class="my-plants-gallery">
+                <h1 class="myPlantHeading">My Plants🪴</h1>
+                
+                <!-- Suchfeld -->
+                <div class="search-container">
+                    <input type="text" id="plantSearch" placeholder="Search..." class="search-input">
+                    <i class="bi bi-search search-icon"></i>
+                </div>
+                
+                <div class="plants-grid">
+                    ${window.plantikon.plants.map(plant => `
+                        <div class="plant-card" data-plant='${JSON.stringify(plant)}' 
+                             data-searchable="${plant.name.toLowerCase()} ${plant.nickname.toLowerCase()}">
+                            <img src="${plant.image.startsWith('data:') ? plant.image : 'img/' + plant.image}" 
+                                 alt="${plant.name}" class="plant-image">
+                            <div class="plant-info plant-names">
+                                <div class="plant-name">${plant.name}</div>
+                                
+                                <div class="plant-nickname">"${plant.nickname}"</div>
+                            </div>
                         </div>
-                    </div>
-                `).join('')}
-            </div>
-        </section>
+                    `).join('')}
+                </div>
+            </section>
         `;
     }
 
@@ -288,6 +309,29 @@ export default class MyPlantsComponent extends Plantikon_Component {
             ` : ''}
         </section>
     `;
+    }
+
+    async deletePlant() {
+        if (!this.selectedPlant) return;
+
+        if (confirm(`Möchten Sie "${this.selectedPlant.nickname}" wirklich löschen?`)) {
+            const plantIndex = window.plantikon.plants.findIndex(p =>
+                p.name === this.selectedPlant.name &&
+                p.nickname === this.selectedPlant.nickname
+            );
+
+            if (plantIndex !== -1) {
+                try {
+                    await deletePlantFromFirebase(window.plantikon.plants[plantIndex].id);
+                    console.log("Pflanze in Firestore gelöscht");
+                } catch (error) {
+                    console.error("Fehler beim Löschen aus Firestore:", error);
+                }
+
+                window.plantikon.plants.splice(plantIndex, 1);
+                this.closeDetails();
+            }
+        }
     }
 
     isRecentlyWatered(dateString) {
