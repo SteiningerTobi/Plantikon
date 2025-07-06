@@ -3,6 +3,8 @@
 import Plantikon_Component from "../core/plantikon_component.js";
 //import { updatePlant } from "../js/db.js";
 import Plant from "../classes/Plant.js";
+import './ScanningStep-Components/loadingAnimation.js';
+
 import {updatePlantInFirebase, deletePlantFromFirebase } from "../js/db.js";
 
 export default class MyPlantsComponent extends Plantikon_Component {
@@ -12,12 +14,29 @@ export default class MyPlantsComponent extends Plantikon_Component {
         ];
         this.selectedPlant = null;
         this.isEditing = false;
+        this.isLoading = true;
+
     }
 
-    connectedCallback() {
+
+    async connectedCallback() {
         super.connectedCallback();
+        this.isLoading = true;
+        this.render();
+
+        await this.loadPlants();
+
+        this.isLoading = false;
         this.render();
         this.setupEventListeners();
+    }
+
+    async loadPlants() {
+        // Falls du hier aus Firestore lädst, z.B.:
+        // window.plantikon.plants = await fetchPlantsFromFirebase();
+
+        // Beispiel: falls window.plantikon.plants schon existiert, einfach warten (Simulation)
+        return new Promise(resolve => setTimeout(resolve, 500)); // Dummy-Wartezeit
     }
 
     showDetails(plant) {
@@ -124,11 +143,16 @@ export default class MyPlantsComponent extends Plantikon_Component {
     }
 
     template() {
+        if (this.isLoading) {
+            return `<loading-animation></loading-animation>`;
+        }
+
         if (this.selectedPlant) {
             return this.plantDetailTemplate();
         }
         return this.galleryTemplate();
     }
+
 
     async deletePlant() {
         if (!this.selectedPlant) return;
