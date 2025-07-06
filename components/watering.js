@@ -59,8 +59,7 @@ export default class WateringComponent extends Plantikon_Component {
 
             const plant = window.plantikon.plants.find(p => p.id === plantId);
             if (plant) {
-                const today = new Date().toISOString().split('T')[0];
-                plant.lastWater = today;
+                plant.lastWater = new Date();
 
                 try {
                     await updatePlantInFirebase(plant);
@@ -100,31 +99,6 @@ export default class WateringComponent extends Plantikon_Component {
 
         this.render();
         this.setupEventListeners();
-    }
-
-    async waterPlant(plantId) {
-        if (!this.wateredPlants.includes(plantId)) {
-            const plant = window.plantikon.plants.find(p => p.id === plantId);
-            if (plant) {
-                // Speichere das originale lastWater-Datum
-                plant._originalLastWater = plant.lastWater;
-
-                const today = new Date().toISOString().split('T')[0];
-                plant.lastWater = today;
-
-                try {
-                    await updatePlantInFirebase(plant);
-                    console.log("Wasser-Datum aktualisiert.");
-                } catch (error) {
-                    console.error("Fehler beim Aktualisieren:", error);
-                }
-            }
-
-            this.wateredPlants.push(plantId);
-            this.plantsWithUndo.add(plantId);
-            this.render();
-            this.setupEventListeners();
-        }
     }
 
     getYesterdayDate() {
@@ -202,9 +176,9 @@ export default class WateringComponent extends Plantikon_Component {
                 <ul>
                     ${overduePlants
             .map(p => `
-                        <li class="plant-item">
+                        <li class="plant-item watering-plant-item">
                             <div class="status-indicator overdue"></div>
-                            <div class="plant-info">
+                            <div class="plant-info noPad">
                                 ${p.nickname ? `"${p.nickname}" (${p.name})` : p.name}<br>
                                 <span class="due-date">${this.getWateringInfo(p)}</span>
                             </div>
@@ -220,11 +194,10 @@ export default class WateringComponent extends Plantikon_Component {
             <div class="today-section">
                 <h2>Water today</h2>
                 <ul>
-                    ${todayPlants
-            .map(p => `
+                    ${todayPlants.map(p => `
                         <li class="plant-item">
                             <div class="status-indicator today"></div>
-                            <div class="plant-info">
+                            <div class="plant-info noPad">
                                 ${p.nickname ? `"${p.nickname}" (${p.name})` : p.name}<br>
                                 <span class="last-watered">${this.getWateringInfo(p)}</span>
                             </div>
@@ -238,17 +211,16 @@ export default class WateringComponent extends Plantikon_Component {
             </div>
 
             <div class="watered-section">
-                <h2>Already watered today</h2>
+                <h2>Happily hydrated</h2>
                 <ul>
-                    ${wateredTodayPlants
-            .map(p => `
+                    ${wateredTodayPlants.map(p => `
                         <li class="plant-item watered">
                             <div class="status-indicator watered"></div>
-                            <div class="plant-info">
+                            <div class="plant-info noPad">
                                 ${p.nickname ? `"${p.nickname}" (${p.name})` : p.name}<br>
                                 <span class="watered-date">watered today</span>
                             </div>
-                            <button class="undo-btn" data-plant="${p.id}">
+                            <button class="undo-btn" data-plant="${p.id}" disabled style="display: none;">
                                 <i class="bi bi-arrow-counterclockwise"></i> Undo
                             </button>
                         </li>
