@@ -36,7 +36,7 @@ self.addEventListener("install", function(event) {
     );
 })
 
-// Network first, falling back to cache strategy
+
 self.addEventListener("fetch", function(event) {
     if (event.request.url.includes("firestore.googleapis.com")) {
         return;

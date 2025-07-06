@@ -57,7 +57,6 @@ export default class ScanningComponent extends Plantikon_Component {
             await savePlantToFirebase(plant.toJSON());
             console.log("Speichern fertig!");
 
-            // Weiter mit UI
             this.state.step = 'outro';
             this.state.prev = '';
             this.state.scanResult = null;
@@ -66,26 +65,6 @@ export default class ScanningComponent extends Plantikon_Component {
             this.state.photoData = null;
             this.render();
         });
-
-
-
-
-
-        // this.addEventListener('identificationConfirm', (e) => {
-        //     this.state.prev = 'result';
-        //     this.state.step = 'nickname';
-        //     console.log(this.state.step)
-        //     this.render();
-        //
-        //     setTimeout(() => {
-        //         const resultElement = this.querySelector('result-plant');
-        //         if (resultElement) {
-        //             resultElement.result = this.state.scanResult;
-        //         } else {
-        //             console.warn("result-plant not found after render.");
-        //         }
-        //     }, 0);
-        // });
 
     }
 
@@ -97,11 +76,7 @@ export default class ScanningComponent extends Plantikon_Component {
         console.log("Leaving ScanningComponent");
         this.state = {
              step: 'intro',
-        //     prev: '',
-        //     photoData: null,
-        //     scanResult: null,
-        //     inputData: null,
-        //     nickname: '',
+
         };
     }
 
@@ -165,7 +140,6 @@ export default class ScanningComponent extends Plantikon_Component {
             case 'photo':
                 this.state.prev = 'info';
                 return `<photo-component></photo-component>`;
-            //case 'confirm': return `<step-confirm photo="${this.state.photoData}"></step-confirm>`;
             case 'loading':
                 return `<loading-animation></loading-animation>`;
             case 'result':
@@ -186,46 +160,6 @@ export default class ScanningComponent extends Plantikon_Component {
                 location.hash = '#/404';
         }
     }
-
-
-
-
-
-// template() {
-    //     if (this.state.view === 'choice') {
-    //         return /*html*/`
-    //             <div class="header">
-    //               <h1>Add new Plant &#127793;</h1>
-    //             </div>
-    //             <div class="header">
-    //               <p id="quest">How do you want to add a new plant?</p>
-    //             </div>
-    //             <div class="choice">
-    //               <div class="leftside">
-    //                 <button class="left icon">
-    //                     <i class="bi green_icons bi-camera left"></i>
-    //                 </i></button>
-    //                 <p class="iconfont left">scan plant</p>
-    //               </div>
-    //               <div class="rightside">
-    //                 <button class="right icon">
-    //                     <i class="bi green_icons bi-hand-index right"></i>
-    //                 </button>
-    //                 <p class="iconfont right">add manually</p>
-    //               </div>
-    //             </div>
-    //         `;
-    //     }
-    //     if (this.state.view === 'important') {
-    //         return `<important-info></important-info>`;
-    //     }
-    //     if (this.state.view === 'input') {
-    //         return `<input-info></input-info>`;
-    //     }
-    //     if (this.state.view === 'photo') {
-    //         return `<photo-component></photo-component>`;
-    //     }
-    // }
 
 }
 

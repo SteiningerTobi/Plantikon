@@ -48,5 +48,4 @@ export default class Plantikon_observable extends Set {
     }
 }
 
-// Convenience shorthand method
 export const obs = (value) => new Plantikon_observable(value);
