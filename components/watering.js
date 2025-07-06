@@ -173,7 +173,7 @@ export default class WateringComponent extends Plantikon_Component {
             .map(p => `
                         <li class="plant-item watering-plant-item">
                             <div class="status-indicator overdue"></div>
-                            <div class="plant-info">
+                            <div class="plant-info noPad">
                                 ${p.nickname ? `"${p.nickname}" (${p.name})` : p.name}<br>
                                 <span class="due-date">${this.getWateringInfo(p)}</span>
                             </div>
@@ -192,7 +192,7 @@ export default class WateringComponent extends Plantikon_Component {
                     ${todayPlants.map(p => `
                         <li class="plant-item">
                             <div class="status-indicator today"></div>
-                            <div class="plant-info">
+                            <div class="plant-info noPad">
                                 ${p.nickname ? `"${p.nickname}" (${p.name})` : p.name}<br>
                                 <span class="last-watered">${this.getWateringInfo(p)}</span>
                             </div>
@@ -211,7 +211,7 @@ export default class WateringComponent extends Plantikon_Component {
                     ${wateredTodayPlants.map(p => `
                         <li class="plant-item watered">
                             <div class="status-indicator watered"></div>
-                            <div class="plant-info">
+                            <div class="plant-info noPad">
                                 ${p.nickname ? `"${p.nickname}" (${p.name})` : p.name}<br>
                                 <span class="watered-date">watered today</span>
                             </div>
