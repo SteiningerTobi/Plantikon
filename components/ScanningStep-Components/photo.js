@@ -1,19 +1,18 @@
 'use strict';
 
 import Plantikon_Component from "../../core/plantikon_component.js";
-//import ScanningModel from "../../models/scanning_model";
 import "./loadingAnimation.js";
 import "./resultPlant.js";
 
 export default class PhotoComponent extends Plantikon_Component {
     constructor() {
         super();
-        this.savedPhoto = null; // Hier speichern wir das Foto
+        this.savedPhoto = null;
 
     }
 
     template() {
-        return /*html*/`
+        return `
              <button class="back-btn">
                     <i class="bi bi-arrow-left"></i> Back
              </button>
@@ -50,7 +49,7 @@ export default class PhotoComponent extends Plantikon_Component {
 
         navigator.mediaDevices
             .getUserMedia({
-                video: { facingMode: "environment" },// Rückkamera
+                video: { facingMode: "environment" },
                 audio: false
             })
             .then((stream) => {
@@ -112,21 +111,21 @@ export default class PhotoComponent extends Plantikon_Component {
             const data = canvas.toDataURL("image/png");
             photo.setAttribute("src", data);
 
-            // Foto direkt speichern
+
             this.savedPhoto = data;
             console.log("Saved photo:", this.savedPhoto);
 
-            // Kamera stoppen
+
             this.stopCamera();
 
-            // Zuerst Loading Animation anzeigen
+
             this.innerHTML = `<loading-animation></loading-animation>`;
 
-            // 1. Bild als Base64 vorbereiten
+
             const base64 = data.replace(/^data:image\/(png|jpeg);base64,/, '');
 
             // DAS IST DIE EIGENTLICHE FETCH LOGIK!, ANDERER BLOCK AuS DEV_GRÜNDEN
-            // // 2. Request-Daten vorbereiten
+            // 2. Request-Daten vorbereiten
             const payload = {
                 api_key: "b389Wq5yvOlUXlELznGbCBabP81Zo0udIC4zQgd05ZXaxmGRD3",
                 images: [base64],

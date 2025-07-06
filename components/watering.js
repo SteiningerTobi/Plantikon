@@ -8,7 +8,7 @@ export default class WateringComponent extends Plantikon_Component {
         this.text = 'Watering 🌧️';
         this.currentDate = new Date();
         this.wateredPlants = [];
-        this.plantsWithUndo = new Set(); // Speichert alle Pflanzen mit sichtbarem Undo-Button
+        this.plantsWithUndo = new Set();
     }
 
     connectedCallback() {
@@ -20,7 +20,7 @@ export default class WateringComponent extends Plantikon_Component {
     waterPlant(plantId) {
         if (!this.wateredPlants.includes(plantId)) {
             this.wateredPlants.push(plantId);
-            this.plantsWithUndo.add(plantId); // Füge zur Undo-Liste hinzu
+            this.plantsWithUndo.add(plantId);
             this.render();
             this.setupEventListeners();
         }
@@ -31,13 +31,12 @@ export default class WateringComponent extends Plantikon_Component {
         if (index > -1) {
             this.wateredPlants.splice(index, 1);
         }
-        this.plantsWithUndo.delete(plantId); // Entferne aus Undo-Liste
+        this.plantsWithUndo.delete(plantId);
         this.render();
         this.setupEventListeners();
     }
 
     setupEventListeners() {
-        // Water-Buttons
         this.querySelectorAll('.water-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -64,7 +63,7 @@ export default class WateringComponent extends Plantikon_Component {
             { id: 'jimmy', name: 'Jimmy (Bromelia)', info: 'last watered: 17.6', isOverdue: false }
         ];
 
-        return /*html*/`
+        return `
         <section class="watering-container">
             <h1>${this.text}</h1>
             

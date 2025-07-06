@@ -29,14 +29,14 @@ export default class NicknamePlant extends Plantikon_Component {
             const type = this.result.genus || "type unknown";
 
             const newPlant = new Plant(
-                null,        // id wird generiert
+                null,
                 name,
                 nickname,
                 image,
                 type,
-                new Date(),        // lastWater
-                this.randomLight(),        // light
-                Math.floor(Math.random() * 15)         // watering
+                new Date(),
+                this.randomLight(),
+                Math.floor(Math.random() * 15)
             );
             console.log(newPlant);
             console.log(window.plantikon.plants);

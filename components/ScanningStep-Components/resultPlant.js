@@ -22,7 +22,6 @@ export default class ResultPlant extends Plantikon_Component {
         if (!this._result || !this.photo) return;
 
         const name = this._result.plant_name || "Unknown";
-        // const desc = this._result.description || "No description available.";
         const common = (this._result.common_names || []).join(', ') || "—";
         const genus = this._result.genus || "—";
 
@@ -42,7 +41,7 @@ export default class ResultPlant extends Plantikon_Component {
     }
 
     template() {
-        return /*html*/`
+        return `
              <button class="back-btn">
                     <i class="bi bi-arrow-left"></i> Back
              </button>

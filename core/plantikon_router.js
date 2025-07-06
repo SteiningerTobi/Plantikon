@@ -35,37 +35,12 @@ export default class Plantikon_Router {
                 this.activeRoute = matchedRoute;
                 this.activeRoute.displayRoute(this.container);
 
-                // Wait for DOM to render before calling onRouteEnter
                 setTimeout(() => {
                     const newComp = this.container.querySelector(this._getTagName(this.activeRoute.component));
                     if (newComp?.onRouteEnter) {
                         newComp.onRouteEnter();
                     }
                 }, 0);
-
-            // let activeComp;
-            // switch (this.activeRoute.slug){
-            //     case '/plants':
-            //         activeComp = document.getElementsByTagName('myplants-component')[0];
-            //         break;
-            //     case '/scanning':
-            //         activeComp = document.getElementsByTagName('scanning-component')[0];
-            //         activeComp.state = {
-            //             step: 'intro',
-            //             prev: '',
-            //             photoData: null,
-            //             scanResult: null,
-            //             inputData: null,
-            //             nickname: '',
-            //         }
-            //         activeComp.render();
-            //         break;
-            //     case '/watering':
-            //         activeComp = document.getElementsByTagName('watering-component');
-            //         break
-            //     default:
-            //         break
-            // }
 
             this.navigateTo(this.activeRoute.slug);
             this.markLocation(this.activeRoute.slug);
@@ -98,10 +73,9 @@ export default class Plantikon_Router {
         window.addEventListener("hashchange", this.changeView.bind(this));
 
         if (!window.location.hash || window.location.hash === "#" || window.location.hash === "#/") {
-            this.navigateTo(this.slugHome); // leitet auf /plants weiter
+            this.navigateTo(this.slugHome);
         } else {
             this.changeView();
         }
     }
-
 }

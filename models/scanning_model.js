@@ -1,4 +1,3 @@
-// ScanningModel.js
 'use strict';
 
 export default class Scanning_model {

@@ -1,7 +1,6 @@
 'use strict';
 
 import Plantikon_Component from "../core/plantikon_component.js";
-//import { updatePlant } from "../js/db.js";
 import Plant from "../classes/Plant.js";
 import './ScanningStep-Components/loadingAnimation.js';
 
@@ -32,11 +31,8 @@ export default class MyPlantsComponent extends Plantikon_Component {
     }
 
     async loadPlants() {
-        // Falls du hier aus Firestore lädst, z.B.:
-        // window.plantikon.plants = await fetchPlantsFromFirebase();
 
-        // Beispiel: falls window.plantikon.plants schon existiert, einfach warten (Simulation)
-        return new Promise(resolve => setTimeout(resolve, 500)); // Dummy-Wartezeit
+        return new Promise(resolve => setTimeout(resolve, 1000));
     }
 
     showDetails(plant) {
@@ -66,7 +62,6 @@ export default class MyPlantsComponent extends Plantikon_Component {
         if (plantIndex !== -1) {
             window.plantikon.plants[plantIndex].updateLastWater(today);
 
-            // 🔥 Firebase-Update hinzufügen:
             try {
                 await updatePlantInFirebase(window.plantikon.plants[plantIndex]);
                 console.log("Wasser-Datum erfolgreich in Firestore aktualisiert.");
@@ -223,9 +218,8 @@ export default class MyPlantsComponent extends Plantikon_Component {
         const p = this.selectedPlant;
         if (!p) return this.galleryTemplate();
         console.log("DEBUG DATE", p.lastWater, this.formatDate(p.lastWater));
-        return /*html*/`
+        return `
         <section id="main_content" class="plant-detail">
-            <!-- Back Button oben -->
             <div style="margin-bottom: 20px;">
                 <button class="back-btn" style="background: none;
                  border: none; cursor: pointer;">
@@ -233,7 +227,6 @@ export default class MyPlantsComponent extends Plantikon_Component {
                 </button>
             </div>
     
-            <!-- Name und Bearbeiten-Button in einer Zeile -->
             <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 20px;">
                 <h1 class="detail-title">${p.name} 
                     ${this.isEditing ?
