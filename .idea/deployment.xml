@@ -7,6 +7,10 @@
           <mappings>
             <mapping deploy="/plantikon" local="$PROJECT_DIR$" web="/" />
           </mappings>
+          <excludedPaths>
+            <excludedPath path="/node_modules" />
+            <excludedPath path="/.vite" />
+          </excludedPaths>
         </serverdata>
       </paths>
     </serverData>
