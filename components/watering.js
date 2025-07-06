@@ -5,7 +5,7 @@ import Plantikon_Component from "../core/plantikon_component.js";
 export default class WateringComponent extends Plantikon_Component {
     constructor() {
         super();
-        this.text = 'Watering';
+        this.text = 'Watering 🌧️';
         this.currentDate = new Date();
         this.wateredPlants = [];
         this.plantsWithUndo = new Set(); // Speichert alle Pflanzen mit sichtbarem Undo-Button
