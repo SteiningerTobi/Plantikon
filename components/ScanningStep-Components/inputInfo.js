@@ -9,7 +9,7 @@ export default class Info_Step extends Plantikon_Component {
     }
 
     template() {
-        return /*html*/`
+        return `
             <button class="back-btn">
                 <i class="bi bi-arrow-left"></i> Back
             </button>
@@ -84,7 +84,6 @@ export default class Info_Step extends Plantikon_Component {
                 const altImg = document.getElementById("preview");
                 altImg.classList.remove("hidden")
 
-                // Verkleinern & komprimieren
                 const resizedBase64 = await this.resizeImage(file, 300, 300, 0.7);
                 preview.src = resizedBase64;
             }

@@ -23,7 +23,6 @@ export default class myPlantikon{
         const index = this.plants.findIndex(p => p.id === updatedPlant.id);
         if (index !== -1) {
             this.plants[index] = updatedPlant;
-            //await updatePlantInFirebase(updatedPlant);
         }
     }
 

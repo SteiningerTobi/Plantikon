@@ -8,7 +8,7 @@ export default class Outro extends Plantikon_Component {
     }
 
     template() {
-        return /*html*/`
+        return `
             <div class="header">
               <h1>Plant successfully added &#127793;</h1>
             </div>

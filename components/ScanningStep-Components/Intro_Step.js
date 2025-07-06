@@ -5,11 +5,11 @@ import Plantikon_Component from "../../core/plantikon_component.js";
 export default class Intro_Step extends Plantikon_Component {
     constructor() {
         super();
-        this.savedInput = null; // Hier speichern wir die Daten
+        this.savedInput = null;
     }
 
     template() {
-        return /*html*/`
+        return `
             <div class="header">
               <h1>Add new Plant &#127793;</h1>
             </div>
@@ -38,34 +38,7 @@ export default class Intro_Step extends Plantikon_Component {
 
         const nameInput = this.querySelector("#fplant");
         const textInput = this.querySelector("#fplanttext");
-    //     const nextButton = this.querySelector(".next-btn");
-    //
-    //     nextButton.addEventListener("click", () => {
-    //         const nameValue = nameInput.value.trim();
-    //         const textValue = textInput.value.trim();
-    //
-    //         // Check ob Pflichtfeld (Name) ausgefüllt ist
-    //         if (!nameValue) {
-    //             alert("Please enter the official name of the plant before proceeding.");
-    //             return;
-    //         }
-    //
-    //         // Objekt erstellen
-    //         this.savedInput = {
-    //             plantName: nameValue,
-    //             plantDetails: textValue
-    //         };
-    //
-    //         console.log("Saved input:", this.savedInput);
-    //
-    //         // Event dispatchen
-    //         this.dispatchEvent(new CustomEvent('inputSaved', {
-    //             bubbles: true,
-    //             detail: {
-    //                 plantData: this.savedInput
-    //             }
-    //         }));
-    //     });
+
     }
 }
 
